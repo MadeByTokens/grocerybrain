@@ -1,0 +1,36 @@
+# Status and handoff
+
+Last updated 2026-12-23. **Read this first when picking the work up again**, then [PLAN.md](PLAN.md).
+
+## Where we are
+- Steps done: market research, plan, and step 1 (data check, [report](STEP1_REPORT.md)).
+- The project has two parts joined by a [data contract](../contract/README.md): [frontend](../frontend/README.md) and
+  [backend](../backend/README.md). A first working website with 50 foods runs locally.
+- Test site: <https://www.madebytokens.com/grocerybrain/>, hidden from search engines while it is a test. Every push to `main` that
+  changes `frontend/` publishes it.
+- The history before the public version is kept in `private/` on the maintainer's computer, out of git: **needs a backup**.
+- **Next: 3 to 5 older people try the website** on a phone.
+
+## The website so far
+Pick a province and a food; see the average price, compare a price you see, what you get for $1, price history, foods usually
+cheaper this month, the "wrong price at the till" card, a comparison of any two packs (sauce left out), tips on what to watch for, and, only on the phone: saved prices, a kitchen check, a shopping list, and "I'm buying it". Still missing: French, swaps, printable sheets, the
+"high in" limits, the lessons, a recorded voice. Not tested yet: real phones, screen readers, offline use on the real address.
+
+## Facts that shape everything
+- Basic foods are ready. Packaged foods lack nutrition in 28 to 50% of cases, so they start as a checked list.
+- Averages give the price level; the CPI gives movement. Seasons are calculated per province, and not shown for basics with
+  little swing.
+- "Usual price" from Project Hammer works, for online prices around Toronto. 81% of sales look genuine by our 50% rule.
+- Facts with source, place and date; never "fake", "good deal" or a health score.
+- Raw data stays private and out of git (`data/raw/`, about 1 GB, on one computer only: **needs a backup**).
+
+## Waiting for the owner
+1. Try the website and say what to change.
+2. Who are the 3 to 5 older testers?
+3. Whether to buy `grocerybrain.ca`. (Name and logo are chosen: [NAME.md](NAME.md).)
+4. Whether to draft messages to Lowtein, Project Hammer and Open Prices. Nothing has been sent.
+
+## Known gaps
+- Legal points come from one research report: get a lawyer's view. Quebec's privacy law is unresolved.
+- Swap groups, printable sheets, French texts and the "high in" limits are not made yet.
+- Not tested: other cities, in-store against online prices, whether people understand the wording.

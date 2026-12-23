@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grocery Brain</title>
+<meta name="description" content="Know your groceries: Canadian food prices and what you get for your money, in plain words.">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/app-icon-180.png">
+<link rel="manifest" href="app.webmanifest">
+<meta name="robots" content="noindex"> <!-- test version: remove at launch -->
+<meta name="theme-color" content="#2e7d4f">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><a href="#/" class="logo"><img src="img/logo.svg" alt="Grocery Brain, start page" width="200" height="85"></a><button id="read" type="button" hidden>🔊 Read it to me</button></header>
+<p class="test">Test version. Please do not rely on it yet.</p>
+<main id="main" tabindex="-1"><p>Loading…</p></main>
+<nav aria-label="Move around"><button id="back" type="button">← Back</button><a href="#/">Start again</a></nav>
+<footer><p>Free and not for profit. Not connected to any store.</p><p><a href="#/about">Where the numbers come from</a></p></footer>
+<noscript>This page needs JavaScript to show prices.</noscript>
+<script type="module" src="app.js"></script>
+</body>
+</html>

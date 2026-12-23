@@ -1,0 +1,804 @@
+{
+ "contract": 1,
+ "release": "2026-12-23",
+ "languages": [
+  "en"
+ ],
+ "regions": [
+  {
+   "id": "canada",
+   "name": {
+    "en": "Canada"
+   }
+  },
+  {
+   "id": "prince-edward-island",
+   "name": {
+    "en": "Prince Edward Island"
+   }
+  },
+  {
+   "id": "nova-scotia",
+   "name": {
+    "en": "Nova Scotia"
+   }
+  },
+  {
+   "id": "new-brunswick",
+   "name": {
+    "en": "New Brunswick"
+   }
+  },
+  {
+   "id": "quebec",
+   "name": {
+    "en": "Quebec"
+   }
+  },
+  {
+   "id": "ontario",
+   "name": {
+    "en": "Ontario"
+   }
+  },
+  {
+   "id": "manitoba",
+   "name": {
+    "en": "Manitoba"
+   }
+  },
+  {
+   "id": "saskatchewan",
+   "name": {
+    "en": "Saskatchewan"
+   }
+  },
+  {
+   "id": "alberta",
+   "name": {
+    "en": "Alberta"
+   }
+  },
+  {
+   "id": "british-columbia",
+   "name": {
+    "en": "British Columbia"
+   }
+  },
+  {
+   "id": "yukon",
+   "name": {
+    "en": "Yukon"
+   }
+  },
+  {
+   "id": "newfoundland-and-labrador",
+   "name": {
+    "en": "Newfoundland and Labrador"
+   }
+  },
+  {
+   "id": "northwest-territories",
+   "name": {
+    "en": "Northwest Territories"
+   }
+  }
+ ],
+ "groups": [
+  {
+   "id": "fruit",
+   "name": {
+    "en": "Fruit"
+   },
+   "picture": "🍎"
+  },
+  {
+   "id": "vegetables",
+   "name": {
+    "en": "Vegetables"
+   },
+   "picture": "🥕"
+  },
+  {
+   "id": "dairy",
+   "name": {
+    "en": "Milk, eggs and butter"
+   },
+   "picture": "🥛"
+  },
+  {
+   "id": "meat",
+   "name": {
+    "en": "Meat, fish and tofu"
+   },
+   "picture": "🍗"
+  },
+  {
+   "id": "grains",
+   "name": {
+    "en": "Bread, rice and pasta"
+   },
+   "picture": "🍞"
+  },
+  {
+   "id": "cupboard",
+   "name": {
+    "en": "Cans and cupboard"
+   },
+   "picture": "🥫"
+  },
+  {
+   "id": "frozen",
+   "name": {
+    "en": "Frozen"
+   },
+   "picture": "❄️"
+  }
+ ],
+ "foods": [
+  {
+   "id": "milk",
+   "name": {
+    "en": "Milk"
+   },
+   "picture": "🥛",
+   "group": "dairy",
+   "has_price": true
+  },
+  {
+   "id": "eggs",
+   "name": {
+    "en": "Eggs"
+   },
+   "picture": "🥚",
+   "group": "dairy",
+   "has_price": true
+  },
+  {
+   "id": "butter",
+   "name": {
+    "en": "Butter"
+   },
+   "picture": "🧈",
+   "group": "dairy",
+   "has_price": true
+  },
+  {
+   "id": "cheese",
+   "name": {
+    "en": "Cheese (block)"
+   },
+   "picture": "🧀",
+   "group": "dairy",
+   "has_price": true
+  },
+  {
+   "id": "yogurt",
+   "name": {
+    "en": "Yogurt"
+   },
+   "picture": "🥣",
+   "group": "dairy",
+   "has_price": true
+  },
+  {
+   "id": "margarine",
+   "name": {
+    "en": "Margarine"
+   },
+   "picture": "🧈",
+   "group": "dairy",
+   "has_price": true
+  },
+  {
+   "id": "apples",
+   "name": {
+    "en": "Apples"
+   },
+   "picture": "🍎",
+   "group": "fruit",
+   "has_price": true
+  },
+  {
+   "id": "bananas",
+   "name": {
+    "en": "Bananas"
+   },
+   "picture": "🍌",
+   "group": "fruit",
+   "has_price": true
+  },
+  {
+   "id": "oranges",
+   "name": {
+    "en": "Oranges"
+   },
+   "picture": "🍊",
+   "group": "fruit",
+   "has_price": true
+  },
+  {
+   "id": "grapes",
+   "name": {
+    "en": "Grapes"
+   },
+   "picture": "🍇",
+   "group": "fruit",
+   "has_price": true
+  },
+  {
+   "id": "pears",
+   "name": {
+    "en": "Pears"
+   },
+   "picture": "🍐",
+   "group": "fruit",
+   "has_price": true
+  },
+  {
+   "id": "strawberries",
+   "name": {
+    "en": "Strawberries"
+   },
+   "picture": "🍓",
+   "group": "fruit",
+   "has_price": true
+  },
+  {
+   "id": "avocados",
+   "name": {
+    "en": "Avocados"
+   },
+   "picture": "🥑",
+   "group": "fruit",
+   "has_price": true
+  },
+  {
+   "id": "potatoes",
+   "name": {
+    "en": "Potatoes"
+   },
+   "picture": "🥔",
+   "group": "vegetables",
+   "has_price": true
+  },
+  {
+   "id": "sweet-potatoes",
+   "name": {
+    "en": "Sweet potatoes"
+   },
+   "picture": "🍠",
+   "group": "vegetables",
+   "has_price": true
+  },
+  {
+   "id": "carrots",
+   "name": {
+    "en": "Carrots"
+   },
+   "picture": "🥕",
+   "group": "vegetables",
+   "has_price": true
+  },
+  {
+   "id": "onions",
+   "name": {
+    "en": "Onions"
+   },
+   "picture": "🧅",
+   "group": "vegetables",
+   "has_price": true
+  },
+  {
+   "id": "tomatoes",
+   "name": {
+    "en": "Tomatoes"
+   },
+   "picture": "🍅",
+   "group": "vegetables",
+   "has_price": true
+  },
+  {
+   "id": "peppers",
+   "name": {
+    "en": "Sweet peppers"
+   },
+   "picture": "🫑",
+   "group": "vegetables",
+   "has_price": true
+  },
+  {
+   "id": "broccoli",
+   "name": {
+    "en": "Broccoli"
+   },
+   "picture": "🥦",
+   "group": "vegetables",
+   "has_price": true
+  },
+  {
+   "id": "cabbage",
+   "name": {
+    "en": "Cabbage"
+   },
+   "picture": "🥬",
+   "group": "vegetables",
+   "has_price": true
+  },
+  {
+   "id": "celery",
+   "name": {
+    "en": "Celery"
+   },
+   "picture": "🌿",
+   "group": "vegetables",
+   "has_price": true
+  },
+  {
+   "id": "cucumbers",
+   "name": {
+    "en": "Cucumbers"
+   },
+   "picture": "🥒",
+   "group": "vegetables",
+   "has_price": true
+  },
+  {
+   "id": "lettuce",
+   "name": {
+    "en": "Lettuce (romaine)"
+   },
+   "picture": "🥗",
+   "group": "vegetables",
+   "has_price": true
+  },
+  {
+   "id": "mushrooms",
+   "name": {
+    "en": "Mushrooms"
+   },
+   "picture": "🍄",
+   "group": "vegetables",
+   "has_price": true
+  },
+  {
+   "id": "chicken-breast",
+   "name": {
+    "en": "Chicken breast"
+   },
+   "picture": "🍗",
+   "group": "meat",
+   "has_price": true
+  },
+  {
+   "id": "chicken-thighs",
+   "name": {
+    "en": "Chicken thighs"
+   },
+   "picture": "🍗",
+   "group": "meat",
+   "has_price": true
+  },
+  {
+   "id": "whole-chicken",
+   "name": {
+    "en": "Whole chicken"
+   },
+   "picture": "🐔",
+   "group": "meat",
+   "has_price": true
+  },
+  {
+   "id": "ground-beef",
+   "name": {
+    "en": "Ground beef"
+   },
+   "picture": "🥩",
+   "group": "meat",
+   "has_price": true
+  },
+  {
+   "id": "pork-loin",
+   "name": {
+    "en": "Pork loin"
+   },
+   "picture": "🥩",
+   "group": "meat",
+   "has_price": true
+  },
+  {
+   "id": "bacon",
+   "name": {
+    "en": "Bacon"
+   },
+   "picture": "🥓",
+   "group": "meat",
+   "has_price": true
+  },
+  {
+   "id": "salmon",
+   "name": {
+    "en": "Salmon"
+   },
+   "picture": "🐟",
+   "group": "meat",
+   "has_price": true
+  },
+  {
+   "id": "tofu",
+   "name": {
+    "en": "Tofu"
+   },
+   "picture": "🍲",
+   "group": "meat",
+   "has_price": true
+  },
+  {
+   "id": "bread",
+   "name": {
+    "en": "White bread"
+   },
+   "picture": "🍞",
+   "group": "grains",
+   "has_price": true
+  },
+  {
+   "id": "rice",
+   "name": {
+    "en": "White rice"
+   },
+   "picture": "🍚",
+   "group": "grains",
+   "has_price": true
+  },
+  {
+   "id": "pasta",
+   "name": {
+    "en": "Pasta (dry)"
+   },
+   "picture": "🍝",
+   "group": "grains",
+   "has_price": true
+  },
+  {
+   "id": "flour",
+   "name": {
+    "en": "White flour"
+   },
+   "picture": "🌾",
+   "group": "grains",
+   "has_price": true
+  },
+  {
+   "id": "canned-tuna",
+   "name": {
+    "en": "Canned tuna"
+   },
+   "picture": "🥫",
+   "group": "cupboard",
+   "has_price": true
+  },
+  {
+   "id": "canned-salmon",
+   "name": {
+    "en": "Canned salmon"
+   },
+   "picture": "🥫",
+   "group": "cupboard",
+   "has_price": true
+  },
+  {
+   "id": "canned-tomatoes",
+   "name": {
+    "en": "Canned tomatoes"
+   },
+   "picture": "🥫",
+   "group": "cupboard",
+   "has_price": true
+  },
+  {
+   "id": "baked-beans",
+   "name": {
+    "en": "Canned baked beans"
+   },
+   "picture": "🥫",
+   "group": "cupboard",
+   "has_price": true
+  },
+  {
+   "id": "lentils",
+   "name": {
+    "en": "Dried lentils"
+   },
+   "picture": "🫘",
+   "group": "cupboard",
+   "has_price": true
+  },
+  {
+   "id": "dried-beans",
+   "name": {
+    "en": "Dried beans"
+   },
+   "picture": "🫘",
+   "group": "cupboard",
+   "has_price": true
+  },
+  {
+   "id": "peanut-butter",
+   "name": {
+    "en": "Peanut butter"
+   },
+   "picture": "🥜",
+   "group": "cupboard",
+   "has_price": true
+  },
+  {
+   "id": "sugar",
+   "name": {
+    "en": "White sugar"
+   },
+   "picture": "🥄",
+   "group": "cupboard",
+   "has_price": true
+  },
+  {
+   "id": "coffee",
+   "name": {
+    "en": "Ground coffee"
+   },
+   "picture": "☕",
+   "group": "cupboard",
+   "has_price": true
+  },
+  {
+   "id": "mixed-vegetables",
+   "name": {
+    "en": "Frozen mixed vegetables"
+   },
+   "picture": "🥕",
+   "group": "frozen",
+   "has_price": true
+  },
+  {
+   "id": "frozen-peas",
+   "name": {
+    "en": "Frozen peas"
+   },
+   "picture": "🫛",
+   "group": "frozen",
+   "has_price": true
+  },
+  {
+   "id": "french-fries",
+   "name": {
+    "en": "Frozen french fries"
+   },
+   "picture": "🍟",
+   "group": "frozen",
+   "has_price": true
+  },
+  {
+   "id": "chicken-nuggets",
+   "name": {
+    "en": "Chicken nuggets"
+   },
+   "picture": "🍗",
+   "group": "frozen",
+   "has_price": false
+  }
+ ],
+ "sources": {
+  "prices": {
+   "name": "Statistics Canada, average retail prices, table 18-10-0245-01",
+   "url": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1810024501",
+   "licence": "Statistics Canada Open Licence",
+   "credit": "They do not endorse this project.",
+   "data_until": "2026-10"
+  },
+  "movement": {
+   "name": "Statistics Canada, Consumer Price Index, table 18-10-0004",
+   "url": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1810000401",
+   "licence": "Statistics Canada Open Licence",
+   "credit": "They do not endorse this project.",
+   "data_until": "2026-11"
+  },
+  "nutrition": {
+   "name": "Health Canada, Canadian Nutrient File",
+   "url": "https://food-nutrition.canada.ca/cnf-fce/",
+   "licence": "Open Government Licence - Canada",
+   "credit": "They do not endorse this project.",
+   "data_until": null
+  }
+ },
+ "files": {
+  "foods/milk.json": {
+   "sha256": "3d4c117264bd8f555efeb1691c2036468babb4efec9d5074489f5085bdb31e67"
+  },
+  "foods/eggs.json": {
+   "sha256": "eff553ff8bd4e68f0de5c66dd081c9636a941e1e62bf1476d7b6dc476a756d45"
+  },
+  "foods/butter.json": {
+   "sha256": "e200cdd0ffdac461c0c30af5e361260779394005d48bf10437aed7ac7c052c2e"
+  },
+  "foods/cheese.json": {
+   "sha256": "7c0b8ba6188445915b0cce1bc500219de56f123a87be75cf5e7c16873012daea"
+  },
+  "foods/yogurt.json": {
+   "sha256": "c8a732f763cf44c7701ba06e77bdbb5c0d996116ace76fbd6d583ac2fab69a1d"
+  },
+  "foods/margarine.json": {
+   "sha256": "c37f7f6baba2b5db9813f00b3ced6754e908cc5405b6dd4d1a983fe600f73ada"
+  },
+  "foods/apples.json": {
+   "sha256": "f08733fa4548722d966fb113f932d0a2b4a6134d125a4405d23e86cdd4715788"
+  },
+  "foods/bananas.json": {
+   "sha256": "fdbde88e14d645b94f911d79b0b8236e6ea2fb29d7835b545db5a852940af9e6"
+  },
+  "foods/oranges.json": {
+   "sha256": "a906d2db627ecb617129018375dd9f7c49fa1af91bfde8987d3a667e90004243"
+  },
+  "foods/grapes.json": {
+   "sha256": "53205ac5b846201820c3b97f51cd13f7fa82b65b3bbcd126f42a2d06e636f3ed"
+  },
+  "foods/pears.json": {
+   "sha256": "4bbbf15a67e20b1f47c7b0a0d938532073a235a0fed61d838a07c34dc2d07fd0"
+  },
+  "foods/strawberries.json": {
+   "sha256": "4fca61e0673f0be522b8c245c414da9756acb37fbdacac5a24d7fda6453f7716"
+  },
+  "foods/avocados.json": {
+   "sha256": "c5531a74f1855530c2a7bfe85ea0767d2468adabd74abb6ada18d655aaa9c437"
+  },
+  "foods/potatoes.json": {
+   "sha256": "7f684c0c8c4b363d4be62996935461a22bf131d71b38ad66418fe188740db21d"
+  },
+  "foods/sweet-potatoes.json": {
+   "sha256": "a08b60884e55b609d180220240a84f6f975c0e05798718e0b4ef1c8122722af3"
+  },
+  "foods/carrots.json": {
+   "sha256": "73b617eafb449cc79cf1bf187adcb71e1c2b3fd5368c8b6637eb76e9dcd591de"
+  },
+  "foods/onions.json": {
+   "sha256": "8e94a7c94ede889138b2973df23db4f654815b185198b699ef2c753157c1972c"
+  },
+  "foods/tomatoes.json": {
+   "sha256": "94e101a89e6ca8614d931e64b0809e1569737a9750707a87106efc6985795c9b"
+  },
+  "foods/peppers.json": {
+   "sha256": "d11d611631437f6c03bc085570ce8ecbb7ef837751df3e70c7ed9e8fd262589f"
+  },
+  "foods/broccoli.json": {
+   "sha256": "db7c8e0dd0ddf7c098e0b9234ae2350862404ff49aee618ca5b4c32628f696a6"
+  },
+  "foods/cabbage.json": {
+   "sha256": "ed0477476afe29fc66a65869821c36756378d2589f38f50f29a5966a484d70ee"
+  },
+  "foods/celery.json": {
+   "sha256": "6cf2b861edfb229a9797da29e2ce97c276b602f023eeff79ead07b0c07e4fc7e"
+  },
+  "foods/cucumbers.json": {
+   "sha256": "ca1568d9464858f3a8ddae014138ef56f11f66d1a0fc651939145a353b505f77"
+  },
+  "foods/lettuce.json": {
+   "sha256": "2277af8ea6e971b5beb785ecef9305ff982cb3cc5217460773791fdb7619d9e8"
+  },
+  "foods/mushrooms.json": {
+   "sha256": "a5d3e9aa90aeff6fbbc0fb4b54847cedd8f8f27d24feeb84bf5016c8ba8aa9bd"
+  },
+  "foods/chicken-breast.json": {
+   "sha256": "35302da15a649df73cec1e94c3bf0e9728e0048643b6c19b8b8316be685a980b"
+  },
+  "foods/chicken-thighs.json": {
+   "sha256": "2d7976670ed2e774ae062d9c5e13666bfee2a64684b30482d9c35daa51526a28"
+  },
+  "foods/whole-chicken.json": {
+   "sha256": "1147601e404c8d563cd28f8be3dbcc73bea0ccbac2e720dba6c75d34eaa1f793"
+  },
+  "foods/ground-beef.json": {
+   "sha256": "e20cbd61717ff03b3e7524240ec814f9640da87fbabcb6e5cc712bdde7931cca"
+  },
+  "foods/pork-loin.json": {
+   "sha256": "59447d0546bcb3b3d569f25311796fa4fd40b12710338210ce41baad354bf61a"
+  },
+  "foods/bacon.json": {
+   "sha256": "58b6df2950a8251057b1161ffa16b73de9b5ee7b733e4c2641298b2d8bd0503a"
+  },
+  "foods/salmon.json": {
+   "sha256": "e5c663f9676f2467995d35f53215c350c9a69890986d51856e9233e76986b473"
+  },
+  "foods/tofu.json": {
+   "sha256": "ef9f7b7922c1c6b8af3b5f438d032e4479872fe663064b410930c48f7b4a94ca"
+  },
+  "foods/bread.json": {
+   "sha256": "15c84328532cfb28e1c715f219c6484458b4e6ee515d7eb6f1b220b8e52e4924"
+  },
+  "foods/rice.json": {
+   "sha256": "1e6e613b3c5c68b4190e1a24ad68ad9607451f72b8625c9bb920176e9de14ab9"
+  },
+  "foods/pasta.json": {
+   "sha256": "68fa98352a567ef9b83cb91291f02f3d70d0fbb3bf7358072283347e4212b735"
+  },
+  "foods/flour.json": {
+   "sha256": "5794e57a3435730fc6d58839c16bbc67648d1839e3a14ef13382044e8825abaa"
+  },
+  "foods/canned-tuna.json": {
+   "sha256": "7f15540c9f6ab5d234c4658c8660f01f2ffdf3b86955016b8d586e1a9aa5f183"
+  },
+  "foods/canned-salmon.json": {
+   "sha256": "c5be9bc76c15853ebb90da4c7309e61218359da600d3bca4354eb6db25c1ab83"
+  },
+  "foods/canned-tomatoes.json": {
+   "sha256": "2774e832af3fd11d21ab863685f0e527ebf7e74e0b128a9a193582eb49f47c24"
+  },
+  "foods/baked-beans.json": {
+   "sha256": "9e514ce7aa82468405bde5cae8d0cd5731917b04302d91487cd8d49d78965177"
+  },
+  "foods/lentils.json": {
+   "sha256": "5d9dbc7e2d238bfaa266e8c7530e7386bb4ee517c3e4a660917ab6c57f2a9b4d"
+  },
+  "foods/dried-beans.json": {
+   "sha256": "f29f512181b23c332c74b5db98913d11f226b6ef700e0581d3e153b6796c016f"
+  },
+  "foods/peanut-butter.json": {
+   "sha256": "60e583cf622871cc53b00cb93e83f1e5f500d430bc801defc83b4065bd2caa76"
+  },
+  "foods/sugar.json": {
+   "sha256": "6ac5313e00cedac892e7a3a1fd3ae20ef074aeb505954632385327fb5d09f131"
+  },
+  "foods/coffee.json": {
+   "sha256": "162c4b815aa79e79e6c537c2143f440ddd5064406a88cd2172283ea26021157c"
+  },
+  "foods/mixed-vegetables.json": {
+   "sha256": "ce86618e871577431d95eb1bc6630a59a0c68971eda3a3a0fa09cc117141dae3"
+  },
+  "foods/frozen-peas.json": {
+   "sha256": "8dedc4e469ce35563f51ee292091898e876f766feb87e9687087b8ec831cc5cf"
+  },
+  "foods/french-fries.json": {
+   "sha256": "2f1886aec3693b29a65b12e0c7c1459dea2171cf4d622882c5e7a2cfe7efe826"
+  },
+  "foods/chicken-nuggets.json": {
+   "sha256": "72353679d96dbf6a8f27fb5c09a3132f4451bca948012c6970afaad305c9ec8f"
+  },
+  "regions/canada.json": {
+   "sha256": "82050464aad2797c2c9ef614abc032e73445e3bf61d1304b730677456d0979a8"
+  },
+  "regions/prince-edward-island.json": {
+   "sha256": "7b3bcfc90e2ec1e871be254a7c68c6ae7621a75ae5346cd8cef714ff45cbef5d"
+  },
+  "regions/nova-scotia.json": {
+   "sha256": "76383958b2d7772887f68ee8bbcc6ed21b0973439ac83c232d770398cf5ce83a"
+  },
+  "regions/new-brunswick.json": {
+   "sha256": "89eedace328f735873d1ab00e94815b0c85bcfefade9732de3dabea5de13803c"
+  },
+  "regions/quebec.json": {
+   "sha256": "5e9de0f5c14c0801421f6d7a812517d0125746629238bcdec8182fac02481baa"
+  },
+  "regions/ontario.json": {
+   "sha256": "fac18c11fdbda804deb9f1b3507307bda8634b818c025e44f59ebb8920279cde"
+  },
+  "regions/manitoba.json": {
+   "sha256": "7252d98ce6bd3f08c33bac070b07e623ede9d6544545b6760e561d7d65f32084"
+  },
+  "regions/saskatchewan.json": {
+   "sha256": "ef729cc390ee4f7fdc9254abd24e910e026f5a44416578636fa4a4bc8f44b488"
+  },
+  "regions/alberta.json": {
+   "sha256": "47dc5ffd8b01d8a8d26e3866c3bf24900f5d85ee85d53bdef8d223ca4e5c31d5"
+  },
+  "regions/british-columbia.json": {
+   "sha256": "eab25301ea63f77cd0edf98b5f3fd81d147059786b65c2f91c8bed9b3e638ba7"
+  },
+  "regions/yukon.json": {
+   "sha256": "a7e763c6f0f543c8e24c1434741b6a27d54f94fc59471e7d60f0845f8513e73d"
+  },
+  "regions/newfoundland-and-labrador.json": {
+   "sha256": "5dee174811c65871a819aee51874898032009b348d5b6ad460b425dad890274f"
+  },
+  "regions/northwest-territories.json": {
+   "sha256": "62497cf2d4f14d6e604b2151ce2b38868b451a79965197650556ae08e0a6cc0c"
+  }
+ }
+}

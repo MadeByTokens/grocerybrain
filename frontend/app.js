@@ -1,0 +1,365 @@
+import { DATA_URL, CONTRACT } from "./config.js";
+import * as mine from "./mine.js";
+import * as K from "./kitchen.js";
+import * as P from "./packs.js";
+
+const LANG = "en", MONTHS = "January February March April May June July August September October November December".split(" ");
+const SAME = 0.05, OLD_DAYS = 200, LB = 453.59237;       // within 5% counts as "about the same"
+const $ = id => document.getElementById(id);
+const t = x => x[LANG] ?? Object.values(x)[0];
+const money = n => "$" + n.toFixed(2);
+const pct = n => Math.round(Math.abs(n) * 100) + "%";
+const when = m => `${MONTHS[+m.slice(5) - 1]} ${m.slice(0, 4)}`;
+const old = m => (Date.now() - new Date(m + "-01T12:00")) / 864e5 > OLD_DAYS;
+const list = a => a.length < 2 ? a.join("") : a.slice(0, -1).join(", ") + " and " + a.at(-1);
+
+/** Make an element. Text is always added as text, never as HTML. */
+function h(tag, props = {}, ...kids) {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(props)) k in e ? (e[k] = v) : e.setAttribute(k, v);
+  e.append(...kids.flat().filter(k => k != null && k !== false)); return e;
+}
+const p = (...k) => h("p", {}, ...k), link = (href, text, cls = "btn") => h("a", { href, className: cls }, text);
+
+let release, region = mine.getText("region");
+const files = new Map();
+/** Each data file is read once per visit; a failed one is tried again next time. */
+function load(path) {
+  if (!files.has(path)) { const f = read(path); files.set(path, f); f.catch(() => files.delete(path)); }
+  return files.get(path);
+}
+async function read(path) {
+  const v = release ? "?v=" + release.files[path].sha256.slice(0, 10) : "";
+  const r = await fetch(DATA_URL + path + v, release ? {} : { cache: "no-cache" });
+  if (!r.ok) throw new Error(path); return r.json();
+}
+const place = id => t(release.regions.find(r => r.id === id).name);
+/** The person's region if we have it, otherwise Canada, otherwise nothing. */
+const pick = by => by[region] ? [by[region], place(region)] : by.canada ? [by.canada, "Canada"] : [];
+const source = id => { const s = release.sources[id]; return h("p", { className: "small" }, "Source: ", link(s.url, s.name, ""), "."); };
+const noData = what => h("p", { className: "big" }, `We don't know ${what}.`);
+
+const tile = f => h("li", {}, h("a", { href: "#/food/" + f.id, className: "btn" }, h("span", { ariaHidden: "true" }, f.picture), t(f.name)));
+const usual = () => { const k = mine.kitchen(); return release.foods.filter(f => f.has_price && k[f.id] && !k[f.id].skip); };
+const plain = x => x.toLowerCase().normalize("NFD").replace(/\p{M}/gu, "");
+function home() {
+  const my = usual(), box = h("input", { id: "find", type: "search", autocomplete: "off", placeholder: "For example butter" }), found = h("div", { role: "status" }), rest = h("div", {},
+    my.length > 0 && [h("h2", {}, "My usual foods"), h("ul", { className: "list foods" }, my.map(tile))],
+    release.groups?.length ? [h("h2", {}, my.length ? "All foods" : "Or choose a group"), h("ul", { className: "list foods" }, release.groups.map(g => h("li", {}, h("a", { href: "#/group/" + g.id, className: "btn" }, h("span", { ariaHidden: "true" }, g.picture), t(g.name)))))] : h("ul", { className: "list foods" }, release.foods.map(tile)));
+  box.oninput = () => { const q = plain(box.value.trim()), a = release.foods.filter(f => plain(t(f.name)).includes(q)); rest.hidden = !!q;
+    found.replaceChildren(...(!q ? [] : a.length ? [h("ul", { className: "list foods" }, a.map(tile))] : [p("We don't have this food yet. Try a shorter word.")])); };
+  return ["Know your groceries", h("h1", {}, h("label", { htmlFor: "find", className: "title" }, "Which food?")), box, found, rest,
+    h("h2", {}, "At home"),
+    h("ul", { className: "list" }, h("li", {}, link("#/list", "🛒 My shopping list")), h("li", {}, link("#/kitchen", "🏠 My kitchen")), h("li", {}, link("#/mine", "📒 Prices I've seen"))),
+    h("h2", {}, "More help"),
+    h("ul", { className: "list" }, h("li", {}, link("#/packs", "⚖️ Compare two packs")), h("li", {}, link("#/watch", "👀 What to watch for")), h("li", {}, link("#/season", "🗓️ What is usually cheaper this month?")), h("li", {}, link("#/till", "🧾 The price was wrong at the till"))),
+    p("Prices for: ", h("strong", {}, place(region)), ". ", link("#/region", "Change", ""))];
+}
+function group(id) {
+  const g = release.groups?.find(x => x.id === id); if (!g) return home();
+  return [t(g.name), h("h1", {}, t(g.name)), h("ul", { className: "list foods" }, release.foods.filter(f => f.group === id).map(tile))];
+}
+/** Choose which foods the kitchen check asks about. */
+function chooseUsual() {
+  const k = mine.kitchen(), groups = release.groups?.length ? release.groups : [{ id: undefined, name: { en: "Foods" } }];
+  const pickOne = f => { const b = h("button", { type: "button", onclick: async () => {
+      const on = b.getAttribute("aria-pressed") !== "true", d = await load(`foods/${f.id}.json`); if (!mine.keep(f.id, { ...kitchenFood(d), skip: !on })) return b.after(failed());
+      if (!on) mine.dontWant(f.id); set(on); } }), set = on => { b.setAttribute("aria-pressed", on); b.replaceChildren(h("span", { ariaHidden: "true" }, on ? "✅" : f.picture), t(f.name)); };
+    set(!!k[f.id] && !k[f.id].skip); return h("li", {}, b); };
+  return ["What do you usually buy?", h("h1", {}, "What do you usually buy?"), p("Tap the foods you buy often. We only ask about these. You can change it any time."),
+    groups.map(g => [h("h2", {}, t(g.name)), h("ul", { className: "list foods" }, release.foods.filter(f => f.has_price && f.group === g.id).map(pickOne))]),
+    h("p", { className: "stick" }, h("a", { href: "#/check", className: "btn main" }, "Done: check what I have"))];
+}
+function regions() {
+  return ["Where do you shop?", h("h1", {}, "Where do you shop?"), h("ul", { className: "list" }, release.regions.map(r => h("li", {},
+    h("button", { type: "button", onclick: () => { region = r.id; mine.setText("region", r.id); location.hash = "#/"; if (!location.hash.slice(2)) show(); } }, r.id === "canada" ? "All of Canada" : t(r.name)))))];
+}
+function trend(d) {
+  const [m, where] = pick(d.movement); if (!m || m.year_change == null) return null;
+  const c = m.year_change, a = `The price of ${t(d.name).toLowerCase()} in ${where} is`;
+  return Math.abs(c) < .01 ? `${a} about the same as a year ago.` : `${a} ${pct(c)} ${c > 0 ? "higher" : "lower"} than a year ago.`;
+}
+const notes = d => { const now = new Date().toISOString().slice(0, 10);
+  return d.notes.filter(n => n.from <= now && now <= n.until && (!n.regions.length || n.regions.includes(region)))
+    .map(n => h("div", { className: "box" }, p(t(n.text)), h("p", { className: "small" }, "Source: ", link(n.source_url, n.source_name, "")))); };
+
+const day = iso => { const [y, m, d] = iso.split("-"); return `${MONTHS[m - 1]} ${+d}, ${y}`; };
+/** The person's saved prices for this food, worked out for the usual pack so they can be compared. Newest first. */
+const seen = d => d.pack ? mine.all().filter(e => e.food === d.id && e.unit === d.pack.unit).map(e => ({ ...e, same: e.cost / e.amount * d.pack.amount })) : [];
+const seenText = e => `${money(e.same)}${e.store ? " at " + e.store : ""}, ${day(e.date)}`;
+const lowest = a => a.reduce((x, y) => y.same < x.same ? y : x);
+function seenBox(d) {
+  const a = seen(d); if (!a.length) return null;
+  return h("div", { className: "box" }, h("h2", {}, "Prices you saved"), p(`For ${t(d.pack.label)}:`), h("ul", {}, a.slice(0, 3).map(e => h("li", {}, seenText(e)))),
+    a.length > 1 && p(h("strong", {}, "Lowest you saved: "), seenText(lowest(a)) + "."), link("#/mine", "See all my prices", ""));
+}
+const failed = () => h("p", { className: "err", role: "status" }, "This phone did not let us save. You may be in a private window.");
+const round = (x, to) => Math.round(x / to) * to;
+/** An amount in words. Loose food in kg and lb; the rest in packs, or counted (3 avocados). */
+function quantity(a, d) {
+  if (d.pack.loose) return a < 950 ? `about ${Math.max(50, round(a, 50))} g (${(a / LB).toFixed(1)} lb)` : `about ${(a / 1000).toFixed(1)} kg (${(a / LB).toFixed(1)} lb)`;
+  const n = a / d.pack.amount, q = Math.round(n * 2) / 2;
+  if (d.pack.one && d.pack.amount === 1) return n < .4 ? `less than half of ${t(d.pack.label)}` : `about ${q || .5} ${t(q > 1 ? d.pack.many : d.pack.one)}`;
+  return n < .4 ? `less than half a pack (${t(d.pack.label)})` : `about ${q || .5} ${q > 1 ? "packs of" : "pack of"} ${t(d.pack.label)}`;
+}
+/** How much to buy to have enough for this many weeks, or null if we don't know how fast it is used. */
+const needed = (f, d, size, w) => { if (!f.rate) return null; const a = f.rate * w - K.now(f, mine.today()).total; if (a < size * .05) return "you probably already have enough";
+  if (d.pack.loose) return `you need ${quantity(a, d)} more`; const n = Math.ceil(a / size - .05); return `you need ${n} more ${n === 1 ? "pack" : "packs"} of this size`; };
+const weeks = w => { const n = Math.round(w); return w < .9 ? "less than a week" : w > 52 ? "more than a year" : `about ${n} ${n === 1 ? "week" : "weeks"}`; };
+const stockText = (n, d) => n.packs < .05 ? "You probably have none left." : `You probably still have ${quantity(n.total, d)}${n.weeks ? `, enough for ${weeks(n.weeks)}` : ""}.`;
+const BEST = "https://inspection.canada.ca/en/food-labels/labelling/consumers/date-labels-food";
+const LASTS = [["A few days", .5], ["1 week", 1], ["2 weeks", 2], ["3 weeks", 3], ["1 month", 4.35], ["2 months", 8.7], ["3 months", 13], ["6 months", 26]];
+const lastsSelect = (id, first) => h("select", { id }, h("option", { value: "" }, first), LASTS.map(([l, w]) => h("option", { value: w }, l)));
+const kitchenFood = d => mine.kitchen()[d.id] ?? K.empty(t(d.name), d.pack.unit, d.pack.amount);
+
+/** After comparing: remember the price, or buy it (which also updates the kitchen and the list). */
+function saveBox(d, cost, size, count) {
+  const amount = size * count, store = h("input", { id: "store", autocomplete: "off", maxLength: 40 }), box = h("div", {}), done = (...k) => { box.replaceChildren(...k.filter(Boolean)); box.tabIndex = -1; box.focus(); };
+  const savePrice = () => mine.add({ food: d.id, name: t(d.name), cost, amount, unit: d.pack.unit, store: store.value.trim() });
+  function buying() {
+    const f = kitchenFood(d), loose = !!d.pack.loose, lb = Math.abs(size - LB) < 1, how = h("input", { id: "howmany", inputMode: "decimal", value: loose ? "" : String(count) });
+    const unit = loose && h("select", { id: "unit" }, [["kg", 1000], ["lb", LB], ["g", 1]].map(([l, v]) => h("option", { value: v, selected: l === (lb ? "lb" : "kg") }, l)));
+    const best = h("input", { id: "best", type: "date" }), lasts = f.rate ? null : lastsSelect("lasts", "I don't know"), say = h("div", { role: "status" }), today = mine.today();
+    /** What is being bought: the size of one, and how many. Loose food counts as one piece of any weight. */
+    const bought = () => { const n = parseFloat(how.value.trim().replace(",", ".")); if (!/^\d*[.,]?\d+$/.test(how.value.trim()) || !(n > 0)) return null;
+      return loose ? n * +unit.value < 50000 ? [n * +unit.value, 1] : null : Number.isInteger(n) && n < 100 ? [size, n] : null; };
+    const date = () => K.isDate(best.value) ? best.value : null, w = () => lasts?.value ? +lasts.value : null;
+    const preview = () => {
+      const b = bought(), x = b && K.plan({ ...f, rate: f.rate ?? (w() && b[0] / w()) }, b[0] * b[1], date(), today), out = [];
+      if (x) out.push(p(h("strong", {}, `You would have enough for ${weeks(x.weeks)}.`)));
+      if (x?.late) out.push(p(`You would probably finish it around ${day(x.done)}. That is after the best before date. You could buy less, or freeze some if it freezes well.`));
+      if (date() && date() < today) out.push(p("That date has already passed. Please check it."));
+      if (b && b[1] > 1) out.push(p("Do you have room for it at home?")); say.replaceChildren(...(out.length ? [h("div", { className: "box" }, out)] : []));
+    };
+    for (const e of [how, unit, best, lasts]) if (e) e.oninput = preview;
+    const one = needed(f, d, size, 1), two = needed(f, d, size, 2);
+    done(h("h2", {}, `Buying ${t(d.name).toLowerCase()}`),
+      f.rate && h("div", {}, p(`You usually use ${quantity(f.rate, d)} in a week.`), h("ul", {}, h("li", {}, `For 1 week: ${one}.`), h("li", {}, `For 2 weeks: ${two}.`))),
+      h("label", { htmlFor: "howmany" }, loose ? "How much? Look at the scale or the label." : "How many packs?"), how, loose && h("label", { htmlFor: "unit" }, "In:"), unit,
+      h("label", { htmlFor: "best" }, "Best before date on the pack (you can skip this)"), best,
+      lasts && h("label", { htmlFor: "lasts" }, loose ? "How long will this amount last at your home?" : "How long does one pack last at your home?"), lasts, say,
+      p(h("button", { type: "button", className: "main", onclick: () => {
+        const b = bought(); if (!b) return say.replaceChildren(h("p", { className: "err" }, loose ? "Please type the weight, for example 1.2." : "Please type how many packs, for example 1."));
+        const g = K.buy(kitchenFood(d), { id: mine.newId(), amount: b[0], count: b[1], best: date(), lasts: w() }, today);
+        if (!savePrice() || !mine.keep(d.id, g)) return done(failed()); mine.dontWant(d.id);
+        done(p(h("strong", {}, "Added to your kitchen.")), p(stockText(K.now(g, today), d)), h("ul", { className: "list" }, h("li", {}, link("#/list", "🛒 Back to my list")), h("li", {}, link("#/kitchen", "🏠 See my kitchen"))));
+      } }, "Add to my kitchen"))); preview();
+  }
+  box.append(h("h2", {}, "What will you do?"), h("label", { htmlFor: "store" }, "Which store? (you can leave this empty)"), store,
+    h("p", {}, h("button", { type: "button", className: "main", onclick: buying }, "🛒 I'm buying it")),
+    h("p", {}, h("button", { type: "button", onclick: () => savePrice() ? done(h("div", {}, p(h("strong", {}, "Saved on this phone.")), seenBox(d))) : done(failed()) }, "💾 Just save the price")),
+    h("p", { className: "small" }, "It stays on this phone. Anyone using this phone can see it."));
+  return box;
+}
+const details = foods => Promise.all(foods.map(f => load(`foods/${f.id}.json`)));
+/** One question per screen. Each answer updates the kitchen and the shopping list together. */
+async function check(id) {
+  const k = mine.kitchen(), foods = release.foods.filter(f => f.has_price && (k[f.id] && !k[f.id].skip || f.id === id)), i = Math.max(0, foods.findIndex(d => d.id === id));
+  if (!foods.length) return chooseUsual();
+  const [d] = await details([foods[i]]);
+  const f = mine.kitchen()[d.id], name = t(d.name), next = foods[i + 1] ? `#/check/${foods[i + 1].id}` : "#/list", go = () => { location.hash = next; };
+  const say = (what, wanted) => () => { const ok = mine.keep(d.id, K.answer(kitchenFood(d), what, mine.today(), mine.newId())) && (wanted ? mine.want(name, d.id) : mine.dontWant(d.id)); ok ? go() : $("main").append(failed()); };
+  return [`Do you have ${name.toLowerCase()}?`, h("p", { className: "small" }, `${i + 1} of ${foods.length}`), h("h1", {}, h("span", { ariaHidden: "true" }, release.foods.find(x => x.id === d.id).picture + " "), `Do you have ${name.toLowerCase()}?`),
+    f?.asOf && p(stockText(K.now(f, mine.today()), d)),
+    h("ul", { className: "list" }, h("li", {}, h("button", { type: "button", onclick: say("enough", false) }, "✅ Yes, enough")), h("li", {}, h("button", { type: "button", onclick: say("little", true) }, "🤏 Only a little: put it on my list")),
+      h("li", {}, h("button", { type: "button", onclick: say("none", true) }, "❌ No: put it on my list")), h("li", {}, h("button", { type: "button", onclick: go }, "I'm not sure, skip it")),
+      h("li", {}, h("button", { type: "button", onclick: () => { mine.dontWant(d.id); mine.keep(d.id, { ...kitchenFood(d), skip: true }) ? go() : $("main").append(failed()); } }, "We don't usually buy this")))];
+}
+async function shopping() {
+  const a = mine.list(), msg = h("p", { role: "status" }), foods = await details(release.foods.filter(f => f.has_price && a.some(e => e.food === f.id))), box = h("textarea", { id: "more", rows: 2 });
+  const redo = async text => { await show(); const m = $("main").querySelector("[role=status]"); if (m) m.textContent = text; };
+  return ["My shopping list", h("h1", {}, "My shopping list"), h("p", { className: "noprint" }, h("a", { href: "#/check", className: "btn main" }, "👀 Check what I have at home")), msg,
+    a.length ? h("ul", { className: "saved" }, a.map(e => { const d = foods.find(x => x.id === e.food);
+      return h("li", {}, h("span", {}, h("strong", {}, e.name), d && [h("br"), link(`#/food/${d.id}/compare`, "Check the price", "noprint")]), h("button", { type: "button", className: "noprint", ariaLabel: `Got it: ${e.name}`, onclick: () => {
+        if (d) mine.keep(d.id, K.buy(kitchenFood(d), { id: mine.newId(), amount: d.pack.amount, count: 1 }, mine.today())); mine.got(e.id);
+        redo(d ? `${e.name}: added ${t(d.pack.label)} to your kitchen.` : `${e.name}: done.`); } }, "✔ Got it")); })) : p("Your list is empty."),
+    h("form", { className: "noprint", onsubmit: ev => { ev.preventDefault(); const names = box.value.split(/[\n,;]+/).map(x => x.replace(/^[\s\-*•\[\]✔]+/, "").trim()).filter(Boolean); if (!names.length) return box.focus();
+      const ok = names.every(x => { const m = release.foods.find(f => f.has_price && plain(t(f.name)) === plain(x)); return mine.want(m ? t(m.name) : x, m?.id); }); redo(ok ? `Added ${names.length}.` : "This phone did not let us save."); } },
+      h("label", { htmlFor: "more" }, "Add something. You can also paste a whole list."), box, p(h("button", { type: "submit" }, "Add"))),
+    a.length > 0 && h("p", { className: "noprint" }, h("button", { type: "button", onclick: () => print() }, "🖨️ Print my list"))];
+}
+async function myKitchen() {
+  const today = mine.today(), k = mine.kitchen(), rows = (await details(usual().filter(f => k[f.id].asOf))).map(d => ({ d, f: k[d.id], n: K.now(k[d.id], today) }));
+  const act = (d, f) => { mine.keep(d.id, f) ? show() : $("main").append(failed()); };
+  const soon = rows.flatMap(({ d, n }) => n.lots.filter(l => l.best && !l.frozen && K.weeksBetween(today, l.best) <= 2).map(l => ({ d, l }))).sort((a, b) => a.l.best.localeCompare(b.l.best));
+  return ["My kitchen", h("h1", {}, "My kitchen"), p("These are guesses, from what you bought and how long it lasts you. The kitchen check puts them right."), h("p", {}, h("a", { href: "#/check", className: "btn main" }, "👀 Check what I have at home")),
+    soon.length > 0 && h("div", { className: "box" }, h("h2", {}, "Use first"), h("ul", {}, soon.map(({ d, l }) => h("li", {}, `${t(d.name)}: best before ${day(l.best)}${l.best < today ? " (passed)" : ""}`))),
+      h("p", { className: "small" }, "A best before date is about freshness, not safety, and only counts for unopened packs. Food that spoils easily should be stored well and eaten quickly: it can make you sick even if it looks fine. ", link(BEST, "Source: Canadian Food Inspection Agency", ""), ".")),
+    rows.length ? rows.map(({ d, f, n }) => { const s = lastsSelect(`l-${d.id}`, f.rate ? `${weeks(d.pack.amount / f.rate)} (our guess now)` : "I don't know"); s.onchange = () => s.value && act(d, { ...K.answer(f, "keep", today), rate: d.pack.amount / +s.value });
+      return h("section", {}, h("h2", {}, t(d.name)), p(stockText(n, d)),
+        n.lots.some(l => l.best || l.frozen) && h("ul", { className: "saved" }, n.lots.filter(l => l.best || l.frozen).map(l => h("li", {}, h("span", {}, l.frozen ? "In the freezer" : `Best before ${day(l.best)}`), !l.frozen && h("button", { type: "button", ariaLabel: `I froze it: ${t(d.name)}, best before ${day(l.best)}`, onclick: () => act(d, K.freeze(f, l.id, today)) }, "❄️ I froze it")))),
+        h("label", { htmlFor: s.id }, `How long does ${t(d.pack.label)} last at your home?`), s, f.rate && h("p", { className: "small" }, `That is ${quantity(f.rate, d)} in a week.`),
+        h("p", { className: "row" }, n.packs >= .05 && h("button", { type: "button", onclick: () => { mine.want(t(d.name), d.id); act(d, K.answer(f, "none", today, mine.newId())); } }, "All gone: put it on my list"),
+          n.packs < .5 && h("button", { type: "button", onclick: () => act(d, K.answer(f, "enough", today, mine.newId())) }, "I still have some"))); }) : p("Nothing here yet. Start with the kitchen check, or press “I'm buying it” after comparing a price."),
+    p(link("#/usual", "Choose the foods I usually buy", "")),
+    p(link("#/mine", "Save a copy, or delete everything", ""))];
+}
+async function myPrices() {
+  const a = mine.all(), any = a.length > 0 || mine.list().length > 0 || Object.keys(mine.kitchen()).length > 0, body = [], msg = h("p", { role: "status" }), again = () => show();
+  for (const id of [...new Set(a.map(e => e.food))]) {
+    const known = release.foods.some(f => f.id === id), d = known && await load(`foods/${id}.json`), rows = a.filter(e => e.food === id), usable = d ? seen(d) : [];
+    body.push(h("h2", {}, rows[0].name), usable.length > 1 && p(h("strong", {}, "Lowest: "), `${seenText(lowest(usable))} (for ${t(d.pack.label)}).`),
+      h("ul", { className: "saved" }, rows.map(e => { const u = usable.find(x => x.id === e.id), what = u ? seenText(u) : `${money(e.cost)}${e.store ? " at " + e.store : ""}, ${day(e.date)}`;
+        return h("li", {}, h("span", {}, what), h("button", { type: "button", ariaLabel: `Delete ${rows[0].name}, ${what}`, onclick: () => { mine.remove(e.id); again(); } }, "Delete")); })));
+  }
+  const file = h("input", { type: "file", id: "file", accept: ".json,application/json", onchange: async () => {
+    try { const n = mine.load(await file.files[0].text()); await again(); $("main").querySelector("[role=status]").textContent = n ? `Added ${n} saved ${n === 1 ? "thing" : "things"}.` : "Nothing new in that file."; }
+    catch { msg.textContent = "That file is not a copy from Grocery Brain."; } } });
+  return ["Prices I've seen", h("h1", {}, "Prices I've seen"), msg, a.length ? body : p("Nothing saved yet. Pick a food, compare a price, then press “Save this price”."),
+    h("h2", {}, "Keep them safe"), p("Your prices, kitchen and shopping list are only on this phone. They can disappear if the browser is cleared, or after a week or so without visits on some phones. Save a copy if they matter to you."),
+    any && p(h("button", { type: "button", onclick: () => { const u = URL.createObjectURL(new Blob([mine.copy()], { type: "application/json" })); h("a", { href: u, download: "my-grocery-brain.json" }).click(); setTimeout(() => URL.revokeObjectURL(u), 1e4); } }, "Save a copy")),
+    h("label", { htmlFor: "file" }, "Bring back a saved copy"), file,
+    any && p(h("button", { type: "button", onclick: () => { if (confirm("Delete all your prices, your kitchen and your list? This cannot be undone.")) { mine.clear(); again(); } } }, "Delete everything"))];
+}
+
+function food(d) {
+  const [x, where] = pick(d.price), name = t(d.name);
+  return [name, h("h1", {}, name),
+    x ? h("p", { className: "big" }, `${money(x.average)} for ${t(d.pack.label)}, on average, in ${where} in ${when(x.month)}.`) : noData("the average price of this food"),
+    x && old(x.month) && p("This price is old. Prices may have changed."),
+    trend(d) ? p(trend(d)) : x && p("We don't know how much this price changed: there is no official index for this food."), notes(d), seenBox(d),
+    h("ul", { className: "list" },
+      x && h("li", {}, h("a", { href: `#/food/${d.id}/compare`, className: "btn main" }, "🏷️ Compare with the price I see")),
+      d.nutrition && h("li", {}, link(`#/food/${d.id}/inside`, x ? "🥄 What do I get for my money?" : "🥄 What is in it?")),
+      Object.keys(d.movement).length > 0 && h("li", {}, link(`#/food/${d.id}/history`, "📈 Did the price go up?")))];
+}
+function compare(d) {
+  const [x, where] = pick(d.price), name = t(d.name); if (!x) return [name, noData("the average price")];
+  if (old(x.month)) return [name, h("h1", {}, name), p(`Our last average price is from ${when(x.month)}. That is too old to compare.`)];
+  const u = d.pack.unit, sizes = [[t(d.pack.label), d.pack.amount]];
+  if (u === "g") sizes.push(["1 kg", 1000], ["1 lb", LB], ["100 g", 100]); if (u === "ml") sizes.push(["1 litre", 1000], ["2 litres", 2000]); if (u === "each" && d.pack.amount === 12) sizes.push([`18 ${t(d.pack.many)}`, 18], [`30 ${t(d.pack.many)}`, 30]);
+  const uniq = sizes.filter((s, i) => sizes.findIndex(z => z[1] === s[1]) === i), unit = { g: "grams (g)", ml: "millilitres (ml)", each: d.pack.many ? t(d.pack.many) : "" }[u], loose = !!d.pack.loose;
+  const price = h("input", { id: "price", inputMode: "decimal", autocomplete: "off", placeholder: "For example 5.99" }), count = h("input", { id: "count", inputMode: "numeric", value: "1" });
+  const size = h("select", { id: "size" }, uniq.map(([l, a]) => h("option", { value: a }, l)), h("option", { value: "other" }, "Another size"));
+  const other = h("input", { id: "other", inputMode: "decimal", autocomplete: "off" }), otherBox = h("div", { hidden: true }, h("label", { htmlFor: "other" }, `How many ${unit} in one pack?`), other);
+  size.onchange = () => { otherBox.hidden = size.value !== "other"; };
+  const out = h("div", { role: "status" }), keep = h("div", {}), read = i => { const s = i.value.trim().replace("$", "").replace(",", "."); return /^\d*\.?\d+$|^\d+\.$/.test(s) ? parseFloat(s) : NaN; };
+  const form = h("form", { noValidate: true, onsubmit: e => {
+    e.preventDefault(); keep.replaceChildren(); const cost = read(price), one = size.value === "other" ? read(other) : +size.value, many = read(count), amount = one * many;
+    if (!(cost > 0) || !(amount > 0)) return out.replaceChildren(h("p", { className: "err" }, !(cost > 0) ? "Please type the price, for example 5.99." : "Please type the size and how many, using numbers only."));
+    const same = cost / amount * d.pack.amount, diff = same / x.average - 1, before = seen(d);
+    if (diff > 4 || diff < -.8) return out.replaceChildren(h("p", { className: "err" }, "That is very far from the usual price. Please check the price and the size."));
+    out.replaceChildren(h("div", { className: "box" },
+      h("p", { className: "big" }, Math.abs(diff) <= SAME ? `About the same as the average in ${where} in ${when(x.month)}.` : `${pct(diff)} ${diff > 0 ? "higher" : "lower"} than the average in ${where} in ${when(x.month)}.`),
+      p(`Your price works out to ${money(same)} for ${t(d.pack.label)}. The average was ${money(x.average)}.`),
+      mine.kitchen()[d.id]?.asOf && p(stockText(K.now(mine.kitchen()[d.id], mine.today()), d)),
+      before.length > 0 && p(`The lowest price you saved was ${seenText(lowest(before))}.`),
+      !loose && amount > d.pack.amount * 1.5 && p("Buying more only saves money if you use it all.")));
+    keep.replaceChildren(saveBox(d, cost, one, Number.isInteger(many) ? many : 1)); out.scrollIntoView({ block: "nearest" });
+  } }, h("label", { htmlFor: "price" }, "What price do you see?"), price, h("label", { htmlFor: "size" }, "The price is for:"), size, otherBox,
+    !loose && h("label", { htmlFor: "count" }, "How many for that price? (for “2 for $7”, type 2)"), !loose && count, h("p", {}, h("button", { type: "submit", className: "main" }, "Compare")));
+  return [`Compare ${name}`, h("h1", {}, `${name}: compare a price`), form, out, keep, h("p", { className: "small" }, "The average mixes brands, stores and sales. Organic or special kinds often cost more."), source(x.source)];
+}
+function inside(d) {
+  const [x, where] = pick(d.price), n = d.nutrition, name = t(d.name), N = [["protein_g", "Protein", "g"], ["fibre_g", "Fibre", "g"], ["energy_kcal", "Calories", ""], ["sugars_g", "Sugar", "g"], ["saturated_fat_g", "Saturated fat", "g"], ["sodium_mg", "Salt (sodium)", "mg"]];
+  const rows = (o, keys) => h("table", {}, h("tbody", {}, N.filter(k => keys.includes(k[0])).map(([k, l, s]) => h("tr", {}, h("th", { scope: "row" }, l), h("td", {}, o[k] == null ? "We don't know" : `${o[k] < 10 ? Math.round(o[k] * 10) / 10 : Math.round(o[k])} ${s}`)))));
+  return [`Inside ${name}`, h("h1", {}, name),
+    x?.per_dollar && [h("h2", {}, "What you get for $1"), rows(x.per_dollar, ["protein_g", "fibre_g", "energy_kcal"]), h("p", { className: "small" }, `Estimate, at the average price in ${where} in ${when(x.month)}. Peels and bones are not taken out.`)],
+    h("h2", {}, "What is in 100 grams"), n ? [rows(n.per_100g, N.map(k => k[0])), h("p", { className: "small" }, `For: ${n.described_as.replace(/\.$/, "")}. Brands differ, so check the label.`), source(n.source)] : noData("what is in it")];
+}
+function history(d) {
+  const [m, where] = pick(d.movement), name = t(d.name); if (!m) return [name, noData("how this price changed")];
+  const W = 600, H = 260, a = m.index, lo = Math.min(...a, 100) * .95, hi = Math.max(...a) * 1.03, X = i => 10 + i * (W - 20) / (a.length - 1), Y = v => H - 30 - (v - lo) / (hi - lo) * (H - 50);
+  const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg"), add = (tag, at, text) => { const e = document.createElementNS(svg.namespaceURI, tag); for (const k in at) e.setAttribute(k, at[k]); if (text) e.textContent = text; svg.append(e); };
+  const total = a.at(-1) / 100 - 1, said = `Since ${when(m.since)}, the price of ${name.toLowerCase()} in ${where} went ${total >= 0 ? "up" : "down"} ${pct(total)}.`;
+  for (const [k, v] of Object.entries({ viewBox: `0 0 ${W} ${H}`, class: "chart", role: "img", "aria-label": said })) svg.setAttribute(k, v);
+  add("line", { x1: 10, x2: W - 10, y1: Y(100), y2: Y(100), stroke: "#8a8299", "stroke-dasharray": "6 6" });
+  add("polyline", { points: a.map((v, i) => `${X(i).toFixed(1)},${Y(v).toFixed(1)}`).join(" "), fill: "none", stroke: "#226b41", "stroke-width": 5, "stroke-linejoin": "round" });
+  add("text", { x: 10, y: H - 6, "font-size": 20, fill: "#2b2140" }, m.since.slice(0, 4)); add("text", { x: W - 10, y: H - 6, "font-size": 20, "text-anchor": "end", fill: "#2b2140" }, m.month.slice(0, 4));
+  const s = pick(d.season);
+  return [`${name}: price history`, h("h1", {}, name), h("p", { className: "big" }, said), trend(d) && p(trend(d)), svg, h("p", { className: "small" }, `The dotted line is the price level in ${when(m.since)}.`),
+    s[0] && p(`In ${s[1]}, the price is usually lowest around ${MONTHS[s[0].cheapest_month - 1]} and highest around ${MONTHS[s[0].dearest_month - 1]}.`), source(m.source)];
+}
+async function season() {
+  const month = new Date().getMonth(), get = async id => (await load(`regions/${id}.json`)); let r = await get(region), where = place(region), rows = r.usually_cheaper[month + 1];
+  if (!Object.values(r.usually_cheaper).some(a => a.length)) { r = await get("canada"); where = "Canada"; rows = r.usually_cheaper[month + 1]; }
+  return [`Usually cheaper in ${MONTHS[month]}`, h("h1", {}, `Usually cheaper in ${MONTHS[month]}`),
+    rows.length ? [p(`In ${where}, these foods usually cost less in ${MONTHS[month]} than in the rest of the year.`), h("table", {}, h("tbody", {}, rows.map(x => h("tr", {}, h("th", { scope: "row" }, t(x.name)), h("td", {}, `about ${pct(x.below)} less`)))))] : p("No food has a clear pattern this month."),
+    p("This comes from past years. This year can be different, so check the price."), source(r.source)];
+}
+/** Two packs of any product, from what the person types. Nothing is saved, and no data of ours is needed. */
+const NET = "https://inspection.canada.ca/en/food-labels/labelling/industry/net-quantity";
+function packs() {
+  const side = (n, name) => {
+    const id = x => x + n, num = (x, eg) => h("input", { id: id(x), inputMode: "decimal", autocomplete: "off", placeholder: `For example ${eg}` });
+    const price = num("price", "9.99"), count = h("input", { id: id("count"), inputMode: "numeric", autocomplete: "off", value: "1" }), amount = num("amount", "750"), more = num("more", "100");
+    const unit = h("select", { id: id("unit") }, [["g", "grams (g)"], ["kg", "kilograms (kg)"], ["lb", "pounds (lb)"], ["ml", "millilitres (ml)"], ["L", "litres (L)"]].map(([v, l]) => h("option", { value: v }, l)));
+    const extra = h("select", { id: id("extra") }, [["no", "No, only the food"], ["known", "Yes, I see how much"], ["unknown", "Yes, but not how much"]].map(([v, l]) => h("option", { value: v }, l)));
+    const small = () => P.UNITS[unit.value][0], moreLabel = h("label", { htmlFor: id("more") }), moreBox = h("div", { hidden: true }, moreLabel, more);
+    const sync = () => { moreBox.hidden = extra.value !== "known"; moreLabel.textContent = `How much is the sauce or other extra, in ${small() === "g" ? "grams (g)" : "millilitres (ml)"}?`; }; unit.onchange = extra.onchange = sync; sync();
+    const errors = { price: "please type the price, for example 9.99.", count: "please type how many packs you get for that price, for example 1.", amount: "please type the amount on the label, using numbers only.", extra: "please type how much is sauce or other extra, using numbers only.", "too much extra": "the sauce or other extra can't be as much as the whole pack. Please check." };
+    return { name, view: h("fieldset", {}, h("legend", {}, name), h("label", { htmlFor: id("price") }, "What price do you see?"), price, h("label", { htmlFor: id("count") }, "How many packs for that price? (for “3 for $5”, type 3)"), count, h("label", { htmlFor: id("amount") }, "Amount on the label of one pack"), amount,
+        h("label", { htmlFor: id("unit") }, "The amount is in:"), unit, h("label", { htmlFor: id("extra") }, "Does that amount include something else, like sauce?"), extra, moreBox),
+      get() { const r = P.pack({ cost: P.number(price.value), count: P.number(count.value), amount: P.number(amount.value, unit.value), unit: unit.value, extra: extra.value, extraAmount: P.number(more.value, small()) }); return { ...r, extra: extra.value, name, error: r.error && `${name}: ${errors[r.error]}` }; } };
+  };
+  const sides = [side("A", "Pack A"), side("B", "Pack B")], out = h("div", { role: "status" });
+  const form = h("form", { noValidate: true, oninput: () => out.replaceChildren(), onsubmit: e => {
+    e.preventDefault(); const [a, b] = sides.map(s => s.get()), v = !a.error && !b.error && P.versus(a, b), wrong = a.error ?? b.error ?? (v.kinds && "One pack is in grams and the other in millilitres, so we can't compare them.");
+    if (wrong) return out.replaceChildren(h("p", { className: "err" }, wrong));
+    const per = "100\u00a0" + a.kind, high = v.less === "a" ? b : a, low = v.less === "a" ? a : b, far = Math.max(a.per100, b.per100) / Math.min(a.per100, b.per100) > 5;
+    out.replaceChildren(h("div", { className: "box" },
+      h("p", { className: "big" }, v.unknown ? "We can't tell which one costs less for the food you want." : v.same ? `Both cost about the same for ${per} of the food.` : `${low.name} costs less for ${per} of the food.`),
+      h("div", { className: "two" }, [a, b].map(x => h("div", {}, h("h2", {}, x.name), h("p", { className: "big" }, x.per100 < .01 ? "less than $0.01" : money(x.per100)), p(x.atLeast ? `for ${per} of everything in the pack` : `for ${per} of the food`),
+        x.atLeast && p(h("strong", {}, "We don't know how much is sauce or other extra."), " So the food alone costs more than this.")))),
+      v.less && !far && p(`${high.name} costs ${v.atLeast ? "at least " : ""}${pct(v.by)} more for ${per} of the food.`),
+      (a.extra === "known" || b.extra === "known") && !a.atLeast && !b.atLeast && p("We count only the food, not the sauce or other extra."),
+      p("Price is not everything. Check the ingredients too."),
+      far && h("p", { className: "err" }, "These two are very far apart. Please check the prices and amounts."))); out.scrollIntoView({ block: "nearest" });
+  } }, sides.map(s => s.view), h("p", {}, h("button", { type: "submit", className: "main" }, "Compare")));
+  return ["Compare two packs", h("h1", {}, "Compare two packs"), p("Works for any product. Look at the price and the amount on each pack."), p("If a label gives two amounts, such as food and sauce, type only the amount of the food you want."), form, out,
+    h("p", { className: "small" }, "The rules let some labels give one amount for food and sauce together. Source: ", link(NET, "Canadian Food Inspection Agency", ""), ". Checked December 2026."),
+    h("p", { className: "small" }, "What you type here is not saved.")];
+}
+/** Short tips. Each says what to do and has a source we read: docs/WATCH_OUT.md. No brands, and no guesses about why. */
+function watch() {
+  const CFIA = "https://inspection.canada.ca/en/food-labels/labelling/industry/", tip = (title, action, why, url, name) => h("section", {}, h("h3", {}, title), p(h("strong", {}, action)), p(why), h("p", { className: "small" }, "Source: ", link(url, name, ""), "."));
+  return ["What to watch for", h("h1", {}, "What to watch for"),
+    h("h2", {}, "Size and price"), h("div", { className: "box" }, h("p", { className: "big" }, "Don't trust the size of the box."), p("A big box can hold less than you think. Compare the price for 100 g."), p(link("#/packs", "⚖️ Compare two packs"))),
+    h("h2", {}, "What is inside"), p("The price can't show you these. Read the label."),
+    tip("The recipe can change", "Read the ingredients again, even on food you know.", "The ingredients list starts with what there is most of. When a recipe changes, the list must change too, but the company does not have to tell you in any other way.", "https://www.cbc.ca/lite/story/1.7021544", "CBC News"),
+    tip("“Made with real fruit”", "Look for the fruit in the ingredients list.", "These words mean there is some real fruit. They do not say how much. It can also be a powder or a concentrate.", CFIA + "composition-and-quality", "Canadian Food Inspection Agency"),
+    tip("“Multigrain” and “whole wheat”", "If you want whole grain, look for the words “whole grain”.", "Multigrain only means more than one grain. Whole wheat flour in Canada may have some of the grain removed. It is still a nutritious choice, with more fibre than white bread.", "https://www.canada.ca/en/health-canada/services/canada-food-guide/resources/healthy-eating-recommendations/eat-a-variety/whole-grain/get-facts.html", "Health Canada"),
+    tip("Meat with added water", "Look for words like “water added” or “meat protein” near the name.", "Some meat has water added. You pay for that water too, so a low price per kg may not be as low as it looks.", CFIA + "meat-and-poultry-products", "Canadian Food Inspection Agency"),
+    h("p", { className: "small" }, "Checked December 2026.")];
+}
+function till() {
+  const qc = region === "quebec", max = qc ? "$15" : "$10";
+  return ["Wrong price at the till", h("h1", {}, "The price was wrong at the till"), p(`For ${qc ? "Quebec" : "stores outside Quebec that joined the Scanner Price Accuracy Code"}.`),
+    h("div", { className: "box" }, h("p", { className: "big" }, "Show this to the cashier:"), p("“This item scanned higher than the price on the shelf."),
+      p(qc ? "Please use the Price Accuracy Policy." : "Does this store follow the Scanner Price Accuracy Code? If so, please use it."),
+      p(`If the right price is ${max} or less, the item is free. If it is more, I pay the right price minus ${max}.”`)),
+    h("h2", {}, "Good to know"),
+    p(qc ? "This is a rule in Quebec for stores that scan prices. If you buy several of the same item, only one is free or discounted. Some things are not covered, such as clothes and items without a barcode." : "The Code is voluntary, so not every store follows it. Some items are not covered, such as items with their own price sticker."),
+    p("If the cashier says no, ask politely for the manager. Keep your receipt."),
+    h("p", { className: "small" }, "Source: ", qc ? link("https://www.opc.gouv.qc.ca/en/consumer/topic/price-discount/store/higher-price/price-accuracy-policy", "Office de la protection du consommateur", "") : link("https://competition-bureau.canada.ca/en/node/131", "Competition Bureau Canada", ""), ". Checked December 2026. This is not legal advice."),
+    h("p", { className: "noprint" }, h("button", { type: "button", onclick: () => print() }, "🖨️ Print this card"))];
+}
+function about() {
+  return ["Where the numbers come from", h("h1", {}, "Where the numbers come from"), p(`This data was put together on ${release.release}.`),
+    Object.values(release.sources).map(s => [h("h2", {}, s.name), p(s.data_until && `Goes up to ${when(s.data_until)}. `, link(s.url, "See the source", ""), `. ${s.licence}. ${s.credit}`)]),
+    h("h2", {}, "Your privacy"), p("What you type is never sent to us. Your province, and the prices, kitchen and list you choose to save, are kept only on your phone. ", link("#/mine", "See or delete them", ""), ".")];
+}
+
+let turn = 0;
+async function show() {
+  const mine = ++turn, [page, id, sub] = location.hash.replace(/^#\//, "").split("/"); let view;
+  speechSynthesis?.cancel();
+  try {
+    if (!release) { const r = await load("release.json"); if (r.contract !== CONTRACT) throw new Error("contract"); release ??= r; }
+    if (!release.regions.some(r => r.id === region)) region = null;
+    if (!region || page === "region") view = regions();
+    else if (page === "food" && release.foods.some(f => f.id === id)) view = ({ compare, inside, history }[sub] ?? food)(await load(`foods/${id}.json`));
+    else view = await ({ group, usual: chooseUsual, packs, watch, season, till, about, check, mine: myPrices, kitchen: myKitchen, list: shopping }[page] ?? home)(id);
+  } catch (e) {
+    console.error(e); view = ["Something went wrong", h("h1", {}, "We can't show this right now"), p("Check your signal, then try again."), h("button", { type: "button", className: "main", onclick: show }, "Try again")];
+  }
+  if (mine !== turn) return;                              // the person already moved on
+  const [title, ...body] = view, flat = body.flat(3).filter(Boolean);
+  document.title = title + " | Grocery Brain"; $("main").replaceChildren(...flat); $("back").hidden = !page; scrollTo(0, 0); if (page) $("main").focus({ preventScroll: true });
+}
+$("back").onclick = () => { const a = location.hash.split("/"); if (a[1] === "check" && a[2]) return window.history.back(); location.hash = a.length > 3 ? a.slice(0, 3).join("/") : "#/"; };
+if ("speechSynthesis" in window) { $("read").hidden = false; $("read").onclick = () => {
+  if (speechSynthesis.speaking) return speechSynthesis.cancel();
+  const s = new SpeechSynthesisUtterance($("main").innerText.replace(/\p{Extended_Pictographic}\uFE0F?/gu, "")); s.lang = "en-CA"; s.rate = .9; speechSynthesis.speak(s); }; }
+addEventListener("hashchange", show); show();
+if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js");

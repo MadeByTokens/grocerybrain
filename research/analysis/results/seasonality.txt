@@ -1,0 +1,19 @@
+foods 110 swing>=15%: 26  <5%: 38
+Strawberries, 454 grams            swing 63% low m5 -24% (8/8 yrs) high m12 +39% (9/9)
+Romaine lettuce, unit              swing 50% low m7 -31% (9/9 yrs) high m12 +19% (9/9)
+Tomatoes, per kilogram             swing 50% low m6 -17% (8/8 yrs) high m1 +32% (9/9)
+Squash, per kilogram               swing 46% low m10 -28% (9/9 yrs) high m6 +18% (8/8)
+Peppers, per kilogram              swing 42% low m9 -28% (9/9 yrs) high m1 +14% (9/9)
+Cucumber, unit                     swing 41% low m6 -19% (8/8 yrs) high m1 +22% (9/9)
+Cantaloupe, unit                   swing 41% low m8 -23% (9/9 yrs) high m11 +18% (8/9)
+Iceberg lettuce, unit              swing 40% low m7 -20% (9/9 yrs) high m11 +20% (9/9)
+Potatoes, 4.54 kilograms           swing 39% low m10 -24% (9/9 yrs) high m6 +15% (8/8)
+Celery, unit                       swing 37% low m9 -26% (9/9 yrs) high m6 +11% (8/8)
+Carrots, 1.36 kilograms            swing 36% low m11 -17% (9/9 yrs) high m6 +19% (8/8)
+Grapes, per kilogram               swing 33% low m10 -15% (9/9 yrs) high m5 +18% (8/8)
+Pork shoulder cuts, per kilogram   swing 31% low m2 -18% (9/9 yrs) high m8 +13% (7/9)
+Cabbage, per kilogram              swing 31% low m11 -16% (9/9 yrs) high m6 +15% (8/8)
+Sweet potatoes, per kilogram       swing 30% low m12 -17% (9/9 yrs) high m8 +13% (9/9)
+Beef rib cuts, per kilogram        swing 30% low m10 -18% (9/9 yrs) high m11 +12% (9/9)
+--- change Oct 2025 -> Oct 2026
+['Canned salmon, 213 grams +23%', 'Laundry detergent, 4.43 litres +21%', 'Grapes, per kilogram +17%', 'Whole chicken, per kilogram +16%', 'Tomatoes, per kilogram +13%', 'Bananas, per kilogram +13%', 'Vegetable oil, 3 litres +13%'] ['Peppers, per kilogram -9%', 'Frozen french fried potatoes, 750 grams -10%', 'Bacon, 500 grams -12%', 'Strawberries, 454 grams -14%', 'Margarine, 907 grams -19%']

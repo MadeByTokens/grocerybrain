@@ -1,0 +1,93 @@
+kind,ean,store_name,store_size,error,found,off_name,off_size,off_quantity_text,nutrition,fibre,ingredients,nova
+common,0060383175559,Gouda Sliced Cheese,210g,false,true,PC Gouda Cheese Slices,,,true,true,false,false
+common,0834639003534,Company Antiperspirant Bliss,50g,false,false,,,,false,false,false,false
+common,8801133003102,MURGERBON HONEY BUTTER ALMOND,200G,false,true,Honey Buttee Almond,200 g,200g,true,false,false,false
+common,0060383780883,Citrus Pepper Flaked Light Tuna,85g,false,true,Thon pale emiette - citron et poivre,85 g,85 g,true,true,true,true
+common,0060410054680,Rold Gold Pretzel Sticks Classic 370 g,370g,false,true,Rose Gold Pretzel Sticks,,,true,true,true,false
+common,0060383104320,Fig Soft Fresh Goat's Cheese,140g,false,true,Fig Goat’s Cheese,,,false,true,false,false
+common,9403142002221,Creamy Milk Chocolate Bar,200g,false,true,33% Cocoa Creamy Milk Chocolate Bar,200 g,200 g,true,true,true,true
+common,0743434011043,Lindt Lindor Milk Chocolate Bar 100 g,100g,false,true,Milk Chocolate,100 g,100 g,true,true,true,true
+common,0061314000032,Evian Natural Spring Water 500 ml (bottle),500ml,false,true,Eau de source naturelle,500 ml,500 ml,true,false,true,true
+common,0060383780876,Spicy Thai Chili Flaked Light Tuna,85g,false,true,Thon pâle émietté chili épici à la thaïlandaise,,,true,true,false,false
+common,0055653170853,Ultimate Fudge Chocolate Cookies,290g,false,true,Dare ultimate fudge chocolate,290 g,290g,true,true,true,true
+common,0060383003968,White Chocolate Bar,100g,false,true,White Chocolate,100 g,100 g,true,true,true,true
+common,0060383694500,Organics Chocolate Animal Cookies,250g,false,true,Chocolate animal cookies,,,true,false,false,false
+common,0011152121383,JFC WASABI FUMI FURIKAKE RICE SEASONING,50G,false,true,Jfc wasabi fumi furikake rice seasoning,,,true,true,true,true
+common,0055577108536,Crispy Minis Sweet Chili Brown Rice Cakes,100g,false,true,CRISPY minis SWEET CHILI,100 g,100 g,true,true,true,true
+common,0060383870171,Sliced Marble Cheddar Cheese,170g,false,true,Sliced marble cheddar cheese,,"",true,true,false,false
+common,0060383095956,Roasted Garlic Pasta Sauce,600ml,false,true,Roasted Garlic,,,true,true,false,false
+common,0065400147229,Lemon Lime Soft Drink,6x222.0ml,false,true,Breuvage,,,false,true,true,true
+common,0063211011111,Condensed Beef with Vegetables & Barley Soup,284ml,false,true,Beef with Vegetables & Barley,,,true,false,false,false
+common,0059441182851,Blue Crumbles,113g,false,true,Danish Blue Cheese,,,false,false,false,false
+common,0057800869160,Mixed Gummies Candy,125g,false,true,Bonbon,,,false,false,true,true
+common,0058300141350,Red Enchilada Sause,296ml,false,true,Enchilada Sauce,,,true,true,false,false
+common,0776090009079,Goat Milk 3.25% M.F,4l,false,true,Goat milk,4000 ml,4 L,true,true,true,false
+common,0068100905304,Crunchy Taco Cravings Kit,260g,false,true,Crunchy Taco - Taco Cravings Kit,,,true,true,false,false
+common,0064100111370,PRINGLES BBQ,156G,false,true,Pringles BBQ,156 g,156g,true,true,true,true
+common,0058449620013,Organic Rice Puffs Cereal,170g,false,true,Rice Puffs,170 g,170 gr,true,true,true,true
+common,0725299931186,Sona Masoori Rice,4.535kg,false,false,,,,false,false,false,false
+common,0687456223490,Apple Cinnamon Granola Bites 5pk,24g,false,true,Made good,,,false,false,false,false
+common,0058449772019,Organic Dark Chocolate & Coconut Granola,325g,false,true,Love Crunch Dark Chocolate Macaroon Granola,325 g,325g,true,true,true,true
+common,0064757247248,Golden Dragon Sauce Stir Fry 455 ml,455ml,false,true,stir fry sauce,,,true,true,false,false
+common,0076397004280,White Hominy Mexican Style,783ml,false,true,White hominy mexican style,,,false,true,false,false
+common,0068493000044,Distilled Water,4l,false,true,Distilled Water,4000 ml,4 l,false,false,false,true
+common,0057800869108,Strawberry Puffs Candy,125g,false,true,Strawberry Puffs,125 g,125 g,true,true,true,true
+common,0056200839230,FRANKS HOT SAUCE SWEET CHILLI,354ML,false,true,Sauce red hot sucree,,,true,false,true,true
+common,0061414000116,HIME MANGO ICE CREAM,1L,false,true,Mangue,,,true,true,false,false
+common,0059000121000,Robin Hood Flour Almond 500 g,500g,false,true,Farine d’amande,,,true,true,false,false
+common,4800116017048,Butter Cream Sandwich,175g,false,true,Sunflower Crackers Butter Taste Sandwich,,,true,true,false,false
+common,8901042957852,Muttar Paneer,300g,false,true,Mutrar Paneer,300 g,300g,true,true,false,false
+common,0058504900036,Green Lentils,540ml,false,true,Lentilles vertes,,,true,true,false,false
+common,0629070900135,Kicking Horse Coffee Organic Ground Coffee Kick Ass Dark Roast 284 g,284g,false,true,Kick Ass Dark Ground Coffee,283.49523125 g,10 oz,false,false,true,true
+common,0041390023101,KIKKOMAN SWEET SOY SAUCE FOR RICE,296ML,false,true,Sweet Soy Sauce for Rice,,,true,false,false,false
+common,0066721029126,"OREO, Mini Golden Cookies, Snack Pack, School Snacks",150g,false,true,Golden Oreo Mini Snacksize,150 g,6 x 25 g,true,true,false,false
+common,0060383079710,Naturally Imperfect Oranges,1.81kg,false,false,,,,false,false,false,false
+common,6191509903627,TERRADEL OLIVE OIL EXTRA VIRGIN,1L,false,true,Huile d'olive vierge extra,1000 ml,1 L - 34 FL OZ,true,true,true,true
+common,0061483012102,Smoked Turkey Breast Slices,175g,false,true,smoked turkey breast,,,false,false,true,true
+common,0061200018943,"Chocolate Bar, Twirl",43g,false,true,Twirl,,,true,true,false,false
+common,0060383986865,Organics Aged Red Wine Vinegar,500ml,false,false,,,,false,false,false,false
+common,0058891652310,Natural Dark Brown Sugar,1kg,false,true,dark brown cassonade foncée,1000 g,1kg,false,false,true,false
+common,0060383054144,Onion Powder,150g,false,true,onion powder,,,true,false,false,false
+common,0056920133472,Tubes Yogurt Vanilla Flavour 1% M.F.,448g,false,true,Tubes - Yoplait,,,true,true,false,false
+common,0060383985509,Ravishing Raspberry Dressing,475ml,false,true,Raspberry,,,false,false,false,false
+common,0070847035824,Ultra Rosa,473ml,false,true,Monster Ultra Rosá,,,true,true,false,false
+common,0068100895933,Herb and Garlic Light Cream Cheese,227g,false,true,LIGHT HERB & GARLIC CREAM CHEESE PRODUCT,,,true,true,true,true
+common,0818720000114,Brown Whole Wheat Atta,9.07kg,false,true,Brown Whole Wheat Atta,,,true,true,false,false
+common,0060383863449,Cranberry Ginger Ale,2l,false,true,Cranberry Ginger Ale,2000 ml,2 L,true,true,true,true
+common,0060383986902,Alfredo Pasta Sauce,410ml,false,true,ALFREDO,,,true,false,true,true
+common,0058336851124,Giuseppe Pizzeria Easy Pizzi Pepperoni,3x573.0g,false,true,Pepperoni Easy Pizzi Pizza,573 g,573 g,true,true,true,true
+common,8904043902807,Seasoning Blend Punjabi Chole Masala Flavour,100g,false,true,punjabi chola masala,,,false,false,false,false
+common,0773200709737,"Roasted Garlic Hummus and Crackers, Snack'n Go",83g,false,true,Hummus & crackers,,,true,true,false,false
+common,0025500146263,Medium Roast Decaffeinated Ground Coffee,544g,false,true,Classic Decaf,,,false,false,false,false
+any,0060383017712,Bread & Butter Sweet Pickles,1l,false,true,Bread & butter deli-sliced pickles,,,true,true,false,false
+any,8801039003251,HAEPYO MINCED GINGER CUBE,23G,false,false,,,,false,false,false,false
+any,0061522029887,"Gluten-Free Fruit and Veggie Snacks, Fruit to Go + veggie",126g,false,true,"Fruit to Go +Veggie Snack:
+5 Apple Berry Carrot
+4 Apple Strawberry Banana Carrot",126 g,9 x 14 g  Net: 126 g,true,true,true,true
+any,0081652035046,ASSI K-CHICKEN DIPPING SAUCE SPICY SMOKED,325G,false,true,K-Chicken Dipping Sauce,,,false,false,false,false
+any,4800552169110,Steamed White Cake Ready Mix Puto,400g,false,true,4800552169110,,,false,false,false,false
+any,0057393700123,"Harvest - Garlic Coil Sausage, 500 Gram",500g,false,true,Garlic sausage,,,true,true,false,false
+any,0041390020995,KIKKOMAN KOTTERI MIRIN,296ML,false,true,Mirin Style sweet cooking seasoning,296 ml,296ml,false,false,true,true
+any,0066343188430,"Dutch Crunch - Sea Salt & Malt Vinegar Club Pack, 600 Gram",600g,false,true,Kettle Cooked Sea Salt & Malt Vinegar,,,true,true,true,true
+any,0063100251116,"Greenfield Natural Meat Co. - Baked Honey Ham Slices, 175 Gram",175g,false,true,Baked Honey Ham,,,true,false,false,false
+any,0017082007391,Jack Link's Jerky Beef Teriyaki 35 g,35g,false,true,Jack Links Beef Jerky 35g Teriyaki (12) J7391,,,true,true,true,true
+any,0248289000001,"Only Goodness - Raised Without Antibiotics - Chicken Thighs Boneless Skinless, Family Pack, 950 Gram",950g,false,false,,,,false,false,false,false
+any,0061483065139,Halal Chicken Strips,840g,false,true,Chicken Strips,840 g,840 g,true,true,true,true
+any,0067800003815,"Kalamata Olives, Sliced",375ml,false,true,Sliced Kalamata Olives,375 ml,375 ml,true,true,true,false
+any,8809051150564,CHAMSEOMJIGI DRIED SQUID 3PC,220G,false,false,,,,false,false,false,false
+any,0624307400006,"Arva Flour Mill - Beer Bread, Jalapeno Cheddar, 500 Gram",500g,false,false,,,,false,false,false,false
+any,0057000003616,Heinz Chili Sauce 455 ml,455ml,false,false,,,,false,false,false,false
+any,0011210135802,"Original Red Sauce, Club Pack",350ml,false,true,Tabasco,,,true,false,false,false
+any,8806002018508,KWANGDONG VITA 500,100ML,false,true,Vita500 vitamin drink,,,false,true,false,false
+any,0059749990929,"New Zealand Grass-Fed Lean Ground Beef, Naturalia",454g,false,true,Lean Ground Beef Grass Fed,,,true,true,false,false
+any,0021908423166,Fruit And Nut Energy Bar Apple,225g,false,true,Apple Pomme,225 g,5 x 45 g,true,false,true,false
+any,0745042001508,Basmati Rice,1.81kg,false,false,,,,false,false,false,false
+any,0024094000364,Spaghetti,454g,false,true,Spaghetti no. 12,,,false,true,true,true
+any,0065250030047,Mixed Fruit In Cherry Flavoured Gel,4x123.0g,false,true,Fruit mélangés dans une gelée aromatisée à la cerise,,,true,true,true,true
+any,0750515030206,"Garlic Flavoured Crackers, Skyflakes",250g,false,true,Sky flakes crackers,200 g,200 g,false,false,true,true
+any,0244527000000,"Deli Fresh - Iberico Cheese, M.F.33% Moist 38%, 200 Gram",200g,false,false,,,,false,false,false,false
+any,0060383206543,Lactose-Free Plain Cream Cheese,250g,false,true,Cream Cheese,,,true,true,true,true
+any,0060383878238,The Decadent® Chocolate Chip Cookie Vanilla Ice Cream Sandwiches,6x100.0ml,false,true,The decadent chocolate chip cookie vanilla ice cream,600 ml,6 x 100 ml,true,true,false,false
+any,8801066650206,DAERIMSUN BRAISED BURDOCK,100G,false,false,,,,false,false,false,false
+any,0066721028174,Classic Wheat Crackers,185g,false,true,triscuit,,,true,true,true,true
+any,0057000012236,Ravioli Florentine,241g,false,true,Ravioli Florentine,,,false,true,false,false

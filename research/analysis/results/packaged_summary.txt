@@ -1,0 +1,4 @@
+common products 60 | errors 0 | found 56 | nutrition 43 | fibre 38 | ingredients 25 | nova 23 | size 21 | nutrition + store size 43 | sizes within 3%: 20 of 21
+any products 30 | errors 0 | found 22 | nutrition 15 | fibre 15 | ingredients 12 | nova 10 | size 7 | nutrition + store size 15 | sizes within 3%: 6 of 7
+  size differs: 0058336851124 Giuseppe Pizzeria Easy Pizzi Pepperoni | store 3x573.0g | OFF 573 g
+  size differs: 0750515030206 Garlic Flavoured Crackers, Skyflakes | store 250g | OFF 200 g

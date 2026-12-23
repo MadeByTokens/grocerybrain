@@ -1,0 +1,2 @@
+cheapest month within 1 month of the national one: 203/260 food-province pairs (78%)
+weaker: ['Pork shoulder cuts, per kilogram: 7/10', 'Oranges, per kilogram: 1/10', 'Limes, unit: 4/10', 'Strawberries, 454 grams: 6/10', 'Avocado, unit: 7/10', 'Potatoes, 4.54 kilograms: 6/10', 'Tomatoes, per kilogram: 6/10', 'Cabbage, per kilogram: 7/10', 'Onions, 1.36 kilograms: 6/10', 'Cucumber, unit: 5/10', 'Canned soup, 284 millilitres: 5/10']

@@ -1,0 +1,2 @@
+products 100 | additive 52 | colour (E100s) 8 | preservative (E200s) 5 | artificial flavour 2 | any flavour 30
+ingredients 99 | parsed size 98 | size as text 98 | protein 91 | sugars 88 | sodium 91 | NOVA 96

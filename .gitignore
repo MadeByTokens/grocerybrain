@@ -1,0 +1,8 @@
+.playwright-mcp/
+
+# Never commit people's photos, emails or bulk downloads
+/inbox/
+/data/raw/
+__pycache__/
+# The full history before the public version: this computer only
+/private/

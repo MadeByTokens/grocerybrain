@@ -1,0 +1,2 @@
+per serving: {'kcal': 505.7, 'protein g': 22.1, 'fibre g': 15.2, 'sugars g': 13.5, 'sat fat g': 0.7, 'sodium mg': 435.5} | cost $1.38
+buying every package: $26.10 | missing values: none

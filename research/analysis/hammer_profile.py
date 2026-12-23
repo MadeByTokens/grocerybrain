@@ -1,0 +1,10 @@
+"""Coverage, gaps and barcodes per store in Project Hammer.  Run: python3 research/analysis/hammer_profile.py"""
+import os, pathlib; os.chdir(pathlib.Path(__file__).resolve().parents[2] / "data/raw/hammer")
+import polars as pl; pl.Config.set_tbl_rows(40); pl.Config.set_fmt_str_lengths(45); pl.Config.set_tbl_cols(20); pl.Config.set_tbl_width_chars(200)
+r=pl.scan_parquet("raw.parquet"); p=pl.scan_parquet("product.parquet")
+j=r.join(p.select(product_id="id",vendor="vendor"),on="product_id",how="left")
+print(j.group_by("vendor").agg(rows=pl.len(),products=pl.col("product_id").n_unique(),days=pl.col("day").n_unique(),first=pl.col("day").min(),last=pl.col("day").max(),old_pct=(pl.col("old").is_not_null().mean()*100).round(1),noprice=(pl.col("price").is_null().mean()*100).round(1)).sort("rows").collect(engine="streaming"))
+print(p.group_by("vendor").agg(n=pl.len(),upc=(pl.col("upc").is_not_null().mean()*100).round(0),units=(pl.col("units").is_not_null().mean()*100).round(0),brand=(pl.col("brand").is_not_null().mean()*100).round(0)).collect())
+print(r.filter(pl.col("price").is_null()).group_by("raw_price").len().sort("len",descending=True).head(8).collect(engine="streaming"))
+print(r.group_by("other").len().sort("len",descending=True).head(15).collect(engine="streaming"))
+print(p.filter(pl.col("upc").is_not_null()).group_by("vendor").agg(pl.col("upc").first(),pl.col("product_name").first(),pl.col("units").first()).collect())
