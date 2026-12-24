@@ -608,6 +608,13 @@
    "licence": "Open Government Licence - Canada",
    "credit": "They do not endorse this project.",
    "data_until": null
+  },
+  "kinds": {
+   "name": "Project Hammer, online prices at some large stores, mostly around Toronto, December 2025 to December 2026",
+   "url": "https://www.projecthammer.org/",
+   "licence": "Free to use, credit asked",
+   "credit": "They do not endorse this project.",
+   "data_until": null
   }
  },
  "files": {
@@ -630,16 +637,16 @@
    "sha256": "c37f7f6baba2b5db9813f00b3ced6754e908cc5405b6dd4d1a983fe600f73ada"
   },
   "foods/apples.json": {
-   "sha256": "f08733fa4548722d966fb113f932d0a2b4a6134d125a4405d23e86cdd4715788"
+   "sha256": "f130bbf5c6bda025960b713a1eb0c5f8246ecc83b354b61f457dfdc13d044b9c"
   },
   "foods/bananas.json": {
    "sha256": "fdbde88e14d645b94f911d79b0b8236e6ea2fb29d7835b545db5a852940af9e6"
   },
   "foods/oranges.json": {
-   "sha256": "a906d2db627ecb617129018375dd9f7c49fa1af91bfde8987d3a667e90004243"
+   "sha256": "4d9a9e24d8d1676da102b34afa273d0253c34ed03d4171c4c9a74061a35d8558"
   },
   "foods/grapes.json": {
-   "sha256": "53205ac5b846201820c3b97f51cd13f7fa82b65b3bbcd126f42a2d06e636f3ed"
+   "sha256": "485df9b70124060ff757157079ef7135157790df33339316f0499a61b1ea9b36"
   },
   "foods/pears.json": {
    "sha256": "4bbbf15a67e20b1f47c7b0a0d938532073a235a0fed61d838a07c34dc2d07fd0"
@@ -651,7 +658,7 @@
    "sha256": "c5531a74f1855530c2a7bfe85ea0767d2468adabd74abb6ada18d655aaa9c437"
   },
   "foods/potatoes.json": {
-   "sha256": "7f684c0c8c4b363d4be62996935461a22bf131d71b38ad66418fe188740db21d"
+   "sha256": "47ef91e42bf060755c4234a34ed1b36676aa1e845bea0c1a8d4730a0c9036efb"
   },
   "foods/sweet-potatoes.json": {
    "sha256": "a08b60884e55b609d180220240a84f6f975c0e05798718e0b4ef1c8122722af3"
@@ -663,10 +670,10 @@
    "sha256": "8e94a7c94ede889138b2973df23db4f654815b185198b699ef2c753157c1972c"
   },
   "foods/tomatoes.json": {
-   "sha256": "94e101a89e6ca8614d931e64b0809e1569737a9750707a87106efc6985795c9b"
+   "sha256": "d7212b5ddec3152c9ba2819df8fa6a668ca5804f849d74ff1109bc3fa97b9fc0"
   },
   "foods/peppers.json": {
-   "sha256": "d11d611631437f6c03bc085570ce8ecbb7ef837751df3e70c7ed9e8fd262589f"
+   "sha256": "cc06e2150b9e2a720dc49298d4701f46d3f34d22f636a0d1b2bb173acb1a5102"
   },
   "foods/broccoli.json": {
    "sha256": "db7c8e0dd0ddf7c098e0b9234ae2350862404ff49aee618ca5b4c32628f696a6"

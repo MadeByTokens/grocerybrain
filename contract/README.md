@@ -34,6 +34,7 @@ else, change `DATA_URL` in [`frontend/config.js`](../frontend/config.js).
 | `movement{region}` | `source`, `month`, `year_change` (0.05 = up 5% in 12 months), `since` and `index[]` for the chart (first month = 100) |
 | `nutrition` | Null if unknown, or `source`, `described_as`, `per_100g{}`. An unknown value is null, never 0 |
 | `season{region}` | `cheapest_month`, `dearest_month`, `swing`, only when the pattern is clear. Otherwise the region is absent |
+| `kinds` | Optional: the average mixes several kinds. `example` (by language) of how to describe one; optional `note` (by language) with its `source` |
 | `notes[]` | Insights: `text` (by language), `source_url`, `source_name`, `regions[]`, `from`, `until`, `written_by`, `approved_by` |
 
 ## regions/&lt;region&gt;.json

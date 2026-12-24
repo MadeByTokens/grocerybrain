@@ -45,6 +45,7 @@ def check(new, old=None, today=None):
             n = d["nutrition"]
             if n: need(n["source"] in src and set(n["per_100g"]) == set(NUTRIENTS) and all(v is None or num(v) and 0 <= v <= NUTRIENTS[k] for k, v in n["per_100g"].items()), f"{i}: nutrition")
             for s in d["season"].values(): need(1 <= s["cheapest_month"] <= 12 and 1 <= s["dearest_month"] <= 12 and num(s["swing"]), f"{i}: season")
+            if "kinds" in d: need(text(d["kinds"].get("example")) and ("note" not in d["kinds"] or text(d["kinds"]["note"]) and d["kinds"].get("source") in src), f"{i}: kinds without example, text or source")
             for a in d["notes"]:
                 need(text(a["text"]) and str(a.get("source_url", "")).startswith("https://") and a.get("source_name"), f"{i}: note without text or source")
                 need(str(a.get("approved_by") or "").strip() and a.get("approved_by") != a.get("written_by"), f"{i}: note not approved by a person")

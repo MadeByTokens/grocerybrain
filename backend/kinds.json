@@ -1,0 +1,8 @@
+{
+ "apples": {"example": {"en": "Honeycrisp, Ontario, loose"}, "note": {"en": "Honeycrisp, Envy and Cosmic Crisp usually cost more. Bags usually cost less for 1 kg."}, "source": "kinds"},
+ "tomatoes": {"example": {"en": "on the vine, Mexico"}},
+ "grapes": {"example": {"en": "red, seedless, Peru"}},
+ "oranges": {"example": {"en": "navel, Spain"}},
+ "peppers": {"example": {"en": "red, Ontario"}},
+ "potatoes": {"example": {"en": "russet, Prince Edward Island"}}
+}

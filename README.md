@@ -60,6 +60,7 @@ needs no server.
 - **Statistics Canada:** average retail prices (table 18-10-0245-01) and the Consumer Price Index (table 18-10-0004), under the
   Statistics Canada Open Licence. This does not constitute an endorsement by Statistics Canada of this product.
 - **Health Canada:** the Canadian Nutrient File, under the Open Government Licence – Canada.
+- **[Project Hammer](https://www.projecthammer.org/):** online shelf prices, used to see which kinds of apples usually cost more.
 
 ## Licence
 The code is under the [GNU AGPL-3.0](LICENSE): use it, change it and share it. If you run a changed version for other people, you

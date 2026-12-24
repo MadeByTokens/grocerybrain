@@ -10,7 +10,7 @@ const text = (x, n) => typeof x === "string" ? x.slice(0, n) : "", good = n => t
 function clean(e) {
   if (!e || typeof e !== "object" || !/^[a-z-]{1,40}$/.test(e.food) || !good(e.cost) || !good(e.amount) || !["g", "ml", "each"].includes(e.unit)) return null;
   if (!/^\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$/.test(e.date) || !text(e.id, 60)) return null;
-  return { id: text(e.id, 60), food: e.food, name: text(e.name, 60) || e.food, cost: e.cost, amount: e.amount, unit: e.unit, store: text(e.store, 40), date: e.date };
+  return { id: text(e.id, 60), food: e.food, name: text(e.name, 60) || e.food, cost: e.cost, amount: e.amount, unit: e.unit, store: text(e.store, 40), kind: text(e.kind, 40), date: e.date };
 }
 /** All saved prices, newest first. */
 export function all() {

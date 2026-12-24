@@ -10,6 +10,7 @@ NOTES = ROOT / "backend/notes"
 GROUPS = [("fruit", "Fruit", "🍎"), ("vegetables", "Vegetables", "🥕"), ("dairy", "Milk, eggs and butter", "🥛"), ("meat", "Meat, fish and tofu", "🍗"),
           ("grains", "Bread, rice and pasta", "🍞"), ("cupboard", "Cans and cupboard", "🥫"), ("frozen", "Frozen", "❄️")]
 with open(ROOT / "backend/foods.csv", encoding="utf-8") as f: FOODS = {r["id"]: r for r in csv.DictReader(f)}
+KINDS = json.loads((ROOT / "backend/kinds.json").read_text())   # foods sold in many kinds, which the average price mixes
 def pack(r):
     if not r["pack"]: return None
     d = {"label": {"en": r["pack"]}, "amount": int(r["amount"]), "unit": r["unit"]}
@@ -21,7 +22,9 @@ CLEAR_SWING, CHEAPER, AGREE = .15, .05, .75     # what counts as a clear season:
 SOURCES = {
  "prices": ("Statistics Canada, average retail prices, table 18-10-0245-01", "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1810024501"),
  "movement": ("Statistics Canada, Consumer Price Index, table 18-10-0004", "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1810000401"),
- "nutrition": ("Health Canada, Canadian Nutrient File", "https://food-nutrition.canada.ca/cnf-fce/")}
+ "nutrition": ("Health Canada, Canadian Nutrient File", "https://food-nutrition.canada.ca/cnf-fce/"),
+ "kinds": ("Project Hammer, online prices at some large stores, mostly around Toronto, December 2025 to December 2026", "https://www.projecthammer.org/")}
+LICENCE = {"nutrition": "Open Government Licence - Canada", "kinds": "Free to use, credit asked"}
 slug = lambda s: re.sub(r"[^a-z]+", "-", s.lower()).strip("-")
 short = lambda r: r.split(", ")[-1] if ", " in r else r       # "Whitehorse, Yukon" -> "Yukon"
 
@@ -55,6 +58,7 @@ def main(out):
     with z.open(next(n for n in z.namelist() if "Meta" not in n)) as f:
         for r in csv.DictReader(io.TextIOWrapper(f, "utf-8-sig")):
             if r["VALUE"]: tables[r["Products"].strip()][r["GEO"]][r["REF_DATE"]] = float(r["VALUE"])
+    if KINDS.keys() - FOODS.keys(): raise SystemExit(f"backend/kinds.json has unknown foods: {KINDS.keys() - FOODS.keys()}")
     foods, names, until = {}, {}, {"prices": "", "movement": ""}
     for fid, r in FOODS.items():
         name, grams = r["name"], int(r["grams"] or 0)
@@ -73,6 +77,7 @@ def main(out):
         for region, x in s["season"].items():
             if x and x["swing"] >= CLEAR_SWING and x["low_agree"][0] >= AGREE * x["low_agree"][1]:
                 d["season"][slug(short(region))] = {"cheapest_month": x["low"], "dearest_month": x["high"], "swing": x["swing"]}
+        if fid in KINDS: d["kinds"] = KINDS[fid]
         note = NOTES / f"{fid}.json"
         if note.exists(): d["notes"] = json.loads(note.read_text())
         foods[fid] = d
@@ -84,7 +89,7 @@ def main(out):
     release = {"contract": 1, "release": dt.date.today().isoformat(), "languages": ["en"], "regions": [{"id": i, "name": {"en": n}} for i, n in names.items()],
         "groups": [{"id": i, "name": {"en": n}, "picture": c} for i, n, c in GROUPS],
         "foods": [{"id": f, "name": d["name"], "picture": FOODS[f]["picture"], "group": FOODS[f]["group"], "has_price": bool(d["price"])} for f, d in foods.items()],
-        "sources": {k: {"name": n, "url": u, "licence": "Open Government Licence - Canada" if k == "nutrition" else "Statistics Canada Open Licence",
+        "sources": {k: {"name": n, "url": u, "licence": LICENCE.get(k, "Statistics Canada Open Licence"),
                         "credit": "They do not endorse this project.", "data_until": until.get(k)} for k, (n, u) in SOURCES.items()}, "files": files}
     (out / "release.json").write_text(json.dumps(release, indent=1, ensure_ascii=False) + "\n")
     print(f"built {len(foods)} foods, {len(names)} regions, prices to {until['prices']}, index to {until['movement']}")

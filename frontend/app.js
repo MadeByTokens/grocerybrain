@@ -86,12 +86,17 @@ const notes = d => { const now = new Date().toISOString().slice(0, 10);
 const day = iso => { const [y, m, d] = iso.split("-"); return `${MONTHS[m - 1]} ${+d}, ${y}`; };
 /** The person's saved prices for this food, worked out for the usual pack so they can be compared. Newest first. */
 const seen = d => d.pack ? mine.all().filter(e => e.food === d.id && e.unit === d.pack.unit).map(e => ({ ...e, same: e.cost / e.amount * d.pack.amount })) : [];
-const seenText = e => `${money(e.same)}${e.store ? " at " + e.store : ""}, ${day(e.date)}`;
+const seenText = e => `${money(e.same)}${e.kind ? ` (${e.kind})` : ""}${e.store ? " at " + e.store : ""}, ${day(e.date)}`;
+/** The lowest price of each kind, so a Honeycrisp is compared with a Honeycrisp. Entries without a kind stay together. */
+const lows = a => { const m = new Map(); for (const e of a) { const k = plain(e.kind), x = m.get(k); if (!x || e.same < x.same) m.set(k, e); } return [...m.values()]; };
+const lowText = (a, start) => { const l = lows(a); return l.length < 2 ? p(h("strong", {}, start + ": "), seenText(l[0]) + ".") : h("div", {}, p(h("strong", {}, start + ", for each kind:")), h("ul", {}, l.slice(0, 5).map(e => h("li", {}, seenText(e))))); };
+/** Some foods come in many kinds, and the official average mixes them. */
+const kindsNote = d => d.kinds && h("div", {}, p("This average mixes all kinds.", d.kinds.note && " " + t(d.kinds.note)), d.kinds.note && source(d.kinds.source));
 const lowest = a => a.reduce((x, y) => y.same < x.same ? y : x);
 function seenBox(d) {
   const a = seen(d); if (!a.length) return null;
-  return h("div", { className: "box" }, h("h2", {}, "Prices you saved"), p(`For ${t(d.pack.label)}:`), h("ul", {}, a.slice(0, 3).map(e => h("li", {}, seenText(e)))),
-    a.length > 1 && p(h("strong", {}, "Lowest you saved: "), seenText(lowest(a)) + "."), link("#/mine", "See all my prices", ""));
+  return h("div", { className: "box" }, h("h2", {}, "Prices you saved"), p(`For ${t(d.pack.label)}:`), lows(a).length < 2 && h("ul", {}, a.slice(0, 3).map(e => h("li", {}, seenText(e)))),
+    a.length > 1 && lowText(a, "Lowest you saved"), link("#/mine", "See all my prices", ""));
 }
 const failed = () => h("p", { className: "err", role: "status" }, "This phone did not let us save. You may be in a private window.");
 const round = (x, to) => Math.round(x / to) * to;
@@ -116,8 +121,8 @@ const kitchenFood = d => mine.kitchen()[d.id] ?? K.empty(t(d.name), d.pack.unit,
 
 /** After comparing: remember the price, or buy it (which also updates the kitchen and the list). */
 function saveBox(d, cost, size, count) {
-  const amount = size * count, store = h("input", { id: "store", autocomplete: "off", maxLength: 40 }), box = h("div", {}), done = (...k) => { box.replaceChildren(...k.filter(Boolean)); box.tabIndex = -1; box.focus(); };
-  const savePrice = () => mine.add({ food: d.id, name: t(d.name), cost, amount, unit: d.pack.unit, store: store.value.trim() });
+  const amount = size * count, store = h("input", { id: "store", autocomplete: "off", maxLength: 40 }), kind = h("input", { id: "kind", autocomplete: "off", maxLength: 40, placeholder: `For example ${d.kinds ? t(d.kinds.example) : "the brand"}` }), box = h("div", {}), done = (...k) => { box.replaceChildren(...k.filter(Boolean)); box.tabIndex = -1; box.focus(); };
+  const savePrice = () => mine.add({ food: d.id, name: t(d.name), cost, amount, unit: d.pack.unit, store: store.value.trim(), kind: kind.value.trim() });
   function buying() {
     const f = kitchenFood(d), loose = !!d.pack.loose, lb = Math.abs(size - LB) < 1, how = h("input", { id: "howmany", inputMode: "decimal", value: loose ? "" : String(count) });
     const unit = loose && h("select", { id: "unit" }, [["kg", 1000], ["lb", LB], ["g", 1]].map(([l, v]) => h("option", { value: v, selected: l === (lb ? "lb" : "kg") }, l)));
@@ -148,6 +153,7 @@ function saveBox(d, cost, size, count) {
       } }, "Add to my kitchen"))); preview();
   }
   box.append(h("h2", {}, "What will you do?"), h("label", { htmlFor: "store" }, "Which store? (you can leave this empty)"), store,
+    h("label", { htmlFor: "kind" }, "Which kind? (you can leave this empty)"), kind,
     h("p", {}, h("button", { type: "button", className: "main", onclick: buying }, "🛒 I'm buying it")),
     h("p", {}, h("button", { type: "button", onclick: () => savePrice() ? done(h("div", {}, p(h("strong", {}, "Saved on this phone.")), seenBox(d))) : done(failed()) }, "💾 Just save the price")),
     h("p", { className: "small" }, "It stays on this phone. Anyone using this phone can see it."));
@@ -200,7 +206,7 @@ async function myPrices() {
   const a = mine.all(), any = a.length > 0 || mine.list().length > 0 || Object.keys(mine.kitchen()).length > 0, body = [], msg = h("p", { role: "status" }), again = () => show();
   for (const id of [...new Set(a.map(e => e.food))]) {
     const known = release.foods.some(f => f.id === id), d = known && await load(`foods/${id}.json`), rows = a.filter(e => e.food === id), usable = d ? seen(d) : [];
-    body.push(h("h2", {}, rows[0].name), usable.length > 1 && p(h("strong", {}, "Lowest: "), `${seenText(lowest(usable))} (for ${t(d.pack.label)}).`),
+    body.push(h("h2", {}, rows[0].name), usable.length > 0 && p(`For ${t(d.pack.label)}:`), usable.length > 1 && lowText(usable, "Lowest"),
       h("ul", { className: "saved" }, rows.map(e => { const u = usable.find(x => x.id === e.id), what = u ? seenText(u) : `${money(e.cost)}${e.store ? " at " + e.store : ""}, ${day(e.date)}`;
         return h("li", {}, h("span", {}, what), h("button", { type: "button", ariaLabel: `Delete ${rows[0].name}, ${what}`, onclick: () => { mine.remove(e.id); again(); } }, "Delete")); })));
   }
@@ -220,6 +226,7 @@ function food(d) {
     x ? h("p", { className: "big" }, `${money(x.average)} for ${t(d.pack.label)}, on average, in ${where} in ${when(x.month)}.`) : noData("the average price of this food"),
     x && d.pack.loose && p(`That is the same as ${both(x.average, d.pack.amount)[0]}.`),
     x && old(x.month) && p("This price is old. Prices may have changed."),
+    x && kindsNote(d),
     trend(d) ? p(trend(d)) : x && p("We don't know how much this price changed: there is no official index for this food."), notes(d), seenBox(d),
     h("ul", { className: "list" },
       x && h("li", {}, h("a", { href: `#/food/${d.id}/compare`, className: "btn main" }, "🏷️ Compare with the price I see")),
@@ -249,10 +256,10 @@ function compare(d) {
     out.replaceChildren(h("div", { className: "box" },
       h("p", { className: "big" }, Math.abs(diff) <= SAME ? `About the same as the average in ${where} in ${when(x.month)}.` : `${pct(diff)} ${diff > 0 ? "higher" : "lower"} than the average in ${where} in ${when(x.month)}.`),
       loose ? [p(`Your price: ${both(cost, amount).join(", which is the same as ")}.`), p(`The average: ${both(x.average, d.pack.amount).join(", or ")}.`), p("Your receipt may show the price for 1 kg."),
-        per === 1000 && diff < -.4 && p(h("strong", {}, "Please check the sign: is this price for 1 lb?")), per === LB && diff > .8 && p(h("strong", {}, "Please check the sign: is this price for 1 kg?"))].filter(Boolean)
+        per === 1000 && diff < -.4 && p(h("strong", {}, "Please check the sign: is this price for 1 lb?")), per === LB && diff > .8 && p(d.kinds?.note && "Is it one of the kinds that cost more? If not, ", h("strong", {}, `${d.kinds?.note ? "please" : "Please"} check the sign: is this price for 1 kg?`))].filter(Boolean)
         : p(`Your price works out to ${money(same)} for ${t(d.pack.label)}. The average was ${money(x.average)}.`),
       mine.kitchen()[d.id]?.asOf && p(stockText(K.now(mine.kitchen()[d.id], mine.today()), d)),
-      before.length > 0 && p(`The lowest price you saved was ${seenText(lowest(before))}${loose ? ` (for ${t(d.pack.label)})` : ""}.`),
+      kindsNote(d), before.length > 0 && lowText(before, `Lowest you saved, for ${t(d.pack.label)}`),
       !loose && amount > d.pack.amount * 1.5 && p("Buying more only saves money if you use it all.")));
     keep.replaceChildren(saveBox(d, cost, one, Number.isInteger(many) ? many : 1)); out.scrollIntoView({ block: "nearest" });
   } }, loose && h("div", { role: "group", ariaLabel: "Is the price for 1 lb or for 1 kg?" }, h("p", { className: "ask" }, "Look at the sign. Is the price for 1 lb or for 1 kg?"), h("div", { className: "two" }, kinds.slice(0, 2)), p(kinds[2])), loose && sizeBox,
