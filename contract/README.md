@@ -11,6 +11,7 @@ data/
   offers/<food>.json    optional: online store prices by product, or by type for loose food
   labels/<food>.json    optional: what the labels say (Open Food Facts)
   seen/<food>.json      optional: shelf prices people added (Open Prices)
+  flyers.json           optional: this week's best flyer prices (Lowtein)
 ```
 
 **To plug in new data:** replace the whole `frontend/data/` folder. No code changes and no build step. To read data from somewhere
@@ -59,6 +60,10 @@ One file per source, because each has its own licence: never merge them. Join th
 | `unsure[]` (labels) | Barcodes the source has, but without numbers we can use |
 | in seen | `prices[]`, newest first: `price`, `sale`, `store`, `city`, `day`, `link` |
 | `by_weight[]` (offers) | Loose food without brands: `type`, `how` (`loose`, `bag`, or `pack` when we do not tell them apart), `per_kg`, `stores` (how many, at least 3) |
+
+## flyers.json
+`source`, `read` and `until` (dates, at most 7 days apart: the app hides everything after `until`), and `foods{food}`: `label` (by language), `amount`,
+`unit` (the amount the prices are for), `typical` (the middle of each city's best price), `cities` (with a price) of `checked`, and `best`: the lowest `price`, its `store` and `item`.
 
 ## Rules
 - Every number has a source and a month. Missing means missing: null or absent.

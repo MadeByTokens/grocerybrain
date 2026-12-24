@@ -59,7 +59,15 @@ terms may not allow that. Join them on the phone at display time, or get advice 
 - [Data page](https://lowtein.com/data). `https://lowtein.com/data/ca-prices.csv` (36 foods, this week) and
   `https://lowtein.com/data/ca-tracker.csv` (7 foods, weekly since 2026-05-18: chicken breast, ground beef, pork chops, steak,
   bacon, eggs, butter).
+- **On the site** since 2026-12-24 (`backend/scripts/build_flyers.py`, column `flyer` in `foods.csv`), for one week after each download.
+- **Trap:** a flyer price is not always low: on 2026-12-24 the typical one was above the national average for 11 of 30 foods. Its kind can differ too
+  (peameal bacon as bacon, small cartons of milk), so the page shows the product's name.
 - **Trap:** these are the best *advertised* prices, not ordinary shelf prices. Credit: "Lowtein (lowtein.com), CC BY 4.0".
+
+## Flipp (flyers of most large stores; reebee now opens Flipp)
+- **We only link to it** (`https://flipp.com/en-ca/search/butter`). Its terms page was broken on 2026-12-24, so we don't know what it allows: do not collect
+  its data before reading the terms or asking. The flyers themselves belong to the stores, not to Flipp, and a price is a fact; the open question is
+  only the automatic use of Flipp's website.
 
 ## InfoHort, weekly wholesale prices (Agriculture and Agri-Food Canada)
 - [Dataset](https://open.canada.ca/data/en/dataset/b52424ca-ebb8-4847-808e-d525120b55df), Open Government Licence - Canada. CSV of the
@@ -152,3 +160,9 @@ limits and exemptions from there when building; they are not recorded here yet.
 - Incoming email: 25 MiB per message ([limits](https://developers.cloudflare.com/email-service/platform/limits/)).
 - If a "Send" button is built, KV gives 1 GB and 1,000 writes a day ([limits](https://developers.cloudflare.com/kv/platform/limits/)).
   Avoid R2: it needs a billing subscription ([start](https://developers.cloudflare.com/r2/get-started/)).
+
+## Project Hammer: how complete is the year? (checked 2026-12-24, 12 foods with types or brands)
+- Prices on nearly every day from 2025-12-22 to 2026-12-21. Of 5,647 listings (one product in one store), **3,214 have prices in 40 or more weeks and are still
+  current**: enough for "lowest in 12 months" in that store.
+- **Sobeys: 12 weeks at most, so no yearly low.** Walmart: 209 of 912 listings are complete enough.
+- Middle listing: the lowest price is 16% under the usual one, and it is at the lowest on 13% of the days. The low was seen on only 1 or 2 days for under 1%.

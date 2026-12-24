@@ -12,6 +12,7 @@ CASES = {  # name: (mistake, words in the message; None = must be accepted)
  "no picture": (food("milk", picture=""), "picture missing"), "capital in the id": (food("milk", id="Milk"), "small letters"),
  "price without a pack": (food("milk", pack=""), "needs pack"), "amount is text": (food("milk", amount="4 l"), "needs pack"), "unknown unit": (food("milk", unit="litres"), "needs pack"),
  "no price and no rules": (food("milk", statcan_price=""), "types.json"), "each without words": (food("eggs", many=""), "one and many"),
+ "one flyer price for two foods": (food("milk", flyer="butter"), "used by two foods"),
  "grams is text": (food("milk", grams="4 kg"), "grams must be"), "basket food removed": (lambda f, s, b: f.remove(next(x for x in f if x["id"] == "tofu")), "basket.csv, Tofu"),
  "basket gap without a reason": (lambda f, s, b: b[0].update(food="", remark=""), "say why"),
 }

@@ -1353,6 +1353,13 @@
    "licence": "Open Database License (ODbL) 1.0",
    "credit": "They do not endorse this project.",
    "data_until": null
+  },
+  "flyers": {
+   "name": "Lowtein, best prices in store flyers in Canadian cities",
+   "url": "https://lowtein.com/data",
+   "licence": "CC BY 4.0",
+   "credit": "They do not endorse this project.",
+   "data_until": null
   }
  },
  "files": {
@@ -1778,6 +1785,9 @@
   },
   "regions/northwest-territories.json": {
    "sha256": "62497cf2d4f14d6e604b2151ce2b38868b451a79965197650556ae08e0a6cc0c"
+  },
+  "flyers.json": {
+   "sha256": "cd361abd6b751af95f67ade66d8c1969ad4c071795aa73ce4d51a1efb2ad2d26"
   }
  }
 }

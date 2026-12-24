@@ -16,6 +16,7 @@ Needs Python 3.11 or later and `curl`. No other packages.
 | `basket.csv` | Health Canada's National Nutritious Food Basket (2019, 61 foods): which of our foods covers each one, or why none does |
 | `scripts/catalog.py` | Reads and checks those three lists, and finds exact names and codes for a new food |
 | `scripts/build_staples.py` | Statistics Canada and Health Canada files to `data/staples/` (our working files) |
+| `scripts/build_flyers.py` | Lowtein's flyer prices of the week; run it alone to see them. `update.py` downloads them |
 | `scripts/build_release.py` | Working files to the website's format |
 | `scripts/check_release.py` | Refuses anything that breaks the contract or looks wrong |
 | `types.json` | Types and brands: for each food, the words that put a product in it and in each type |

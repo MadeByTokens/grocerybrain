@@ -35,6 +35,7 @@ fool it easily ("squid nuggets", "flavour almond yogurt").
 - `section`: an `id` from `backend/sections.csv`. **To add, rename or reorder a section, edit only that file.** Do not change the `id` of a food:
   people's phones remember it.
 - `also`: other words people may type in the search, e.g. "cod haddock" for white fish.
+- `flyer`: optional, Lowtein's name for the food (column `cut` in `data/raw/lowtein/ca-prices.csv`). Flyer prices leave the site 7 days after the download, so update weekly.
 - No official price? Leave `statcan_price`, `pack` and `amount` empty and add rules to `backend/types.json` (above). For food without barcodes
   use `"by_weight": true, "packs": true`: the website then shows the usual price for 1 kg of each type. `max` is the highest believable price for 100 g.
 - `backend/basket.csv` keeps the basic basket covered: a food it needs cannot be removed by mistake.

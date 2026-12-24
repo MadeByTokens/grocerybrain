@@ -47,7 +47,7 @@ def check(new, old=None, today=None):
         found = {p.relative_to(new).as_posix() for p in new.rglob("*") if p.is_file()} - {"release.json"}
         need(found == set(R["files"]), f"files differ from the list: {sorted(found ^ set(R['files']))[:4]}")
         parts = {f"{k}/{f}.json" for f in fids for k in PARTS}; extra = set(R["files"]) & parts
-        need(set(R["files"]) - parts == {f"foods/{f}.json" for f in fids} | {f"regions/{r}.json" for r in regions}, "a food or region has no file")
+        need(set(R["files"]) - parts - {"flyers.json"} == {f"foods/{f}.json" for f in fids} | {f"regions/{r}.json" for r in regions}, "a food or region has no file")
         for p in found & set(R["files"]):
             b = (new / p).read_bytes(); need(hashlib.sha256(b).hexdigest() == R["files"][p]["sha256"], f"{p}: changed after it was built"); need(len(b) <= MAX_FILE, f"{p}: too big")
         if bad: return bad
@@ -79,6 +79,12 @@ def check(new, old=None, today=None):
             d = json.loads((new / f"regions/{r}.json").read_text()); need(d["id"] == r and d["source"] in src and set(d["usually_cheaper"]) == {str(m) for m in range(1, 13)}, f"{r}: months or source")
             for l in d["usually_cheaper"].values():
                 for x in l: need(text(x["name"]) and num(x["below"]) and 0 < x["below"] < 1 and x["years_agree"] <= x["years"], f"{r}: seasonal food")
+        if "flyers.json" in R["files"]:
+            F = json.loads((new / "flyers.json").read_text()); a, b = (dt.date.fromisoformat(F[k]) for k in ("read", "until")); need(F["source"] in src and a <= today and 0 < (b - a).days <= 7, "flyers: source or dates")
+            need(F["foods"] and set(F["foods"]) <= fids, "flyers: unknown food")
+            for i, x in F["foods"].items():
+                need(num(x["typical"]) and num(x["best"]["price"]) and 0 < x["best"]["price"] <= x["typical"] < 200, f"flyers, {i}: price"); need(text(x["label"]) and x["unit"] in ("g", "ml", "each") and num(x["amount"]) and x["amount"] > 0, f"flyers, {i}: amount")
+                need(x["best"]["store"] and x["best"]["item"] and 0 < x["cities"] <= x["checked"], f"flyers, {i}: store, item or cities")
         need(told == extra, f"product files no food uses: {sorted(extra - told)[:4]}")
         if old and (pathlib.Path(old) / "release.json").exists():
             old = pathlib.Path(old); O = json.loads((old / "release.json").read_text())

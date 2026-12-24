@@ -34,6 +34,7 @@ def problems(foods, sections, basket, types, kinds):
         if f["loose"] not in ("", "yes"): say("loose must be yes or empty")
         for k in ("grams", "nutrient_code"):
             if f[k] and not f[k].isdigit(): say(f"{k} must be a whole number or empty")
+    used = [f["flyer"] for f in foods if f["flyer"]]; bad += [f"flyer {x} is used by two foods" for x in sorted({x for x in used if used.count(x) > 1})]
     for file, l in (("types.json", types), ("kinds.json", kinds)): bad += [f"backend/{file}: unknown food {i}" for i in l if i not in ids]
     for b in basket:
         if b["food"] and b["food"] not in ids: bad.append(f"basket.csv, {b['item']}: unknown food {b['food']}")

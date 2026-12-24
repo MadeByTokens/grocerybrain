@@ -22,11 +22,19 @@ def download(name):
         old.replace(RAW / (name + ".previous"))
     tmp.replace(old); return f"{name}: updated"
 
+def download_flyers():
+    """Flyer prices are an extra: when this fails, say so and go on. Old ones disappear from the site by themselves."""
+    old, tmp = RAW / "lowtein/ca-prices.csv", RAW / "lowtein/ca-prices.csv.part"; old.parent.mkdir(exist_ok=True)
+    got = subprocess.run(["curl", "-fsSL", "--retry", "2", "--connect-timeout", "15", "--max-time", "60", "-o", str(tmp), "https://lowtein.com/data/ca-prices.csv"])
+    if got.returncode or not tmp.read_text(encoding="utf-8").startswith("cut,label,unit,") or len(tmp.read_text(encoding="utf-8").splitlines()) < 20: return "flyers: NOT updated, the download failed or looks different"
+    if old.exists(): old.replace(old.with_name("ca-prices.csv.previous"))
+    tmp.replace(old); return "flyers: updated"
+
 def main(args):
     if set(args) - {"--publish", "--no-download"}: raise SystemExit(__doc__)
     RAW.mkdir(parents=True, exist_ok=True)
     if "--no-download" not in args:
-        with ThreadPoolExecutor(2) as ex: print(*ex.map(download, ("18100245-eng.zip", "18100004-eng.zip")), sep="\n")
+        with ThreadPoolExecutor(3) as ex: extra = ex.submit(download_flyers); print(*ex.map(download, ("18100245-eng.zip", "18100004-eng.zip")), extra.result(), sep="\n")
     subprocess.run([sys.executable, str(S / "build_staples.py")], check=True, stdout=subprocess.DEVNULL)
     with tempfile.TemporaryDirectory(dir=ROOT / "frontend") as t:       # same disk, so the swap below is instant
         new = pathlib.Path(t) / "data"; subprocess.run([sys.executable, str(S / "build_release.py"), str(new)], check=True)

@@ -231,6 +231,15 @@ function guide(d, x, where) {
     h("p", { className: "small" }, "Use this as a guide. The products in the average can change from month to month, so a small change may not be a real price change."), source(x.source));
 }
 
+/** This week's best flyer prices, and the average for the same amount. Hidden when the week is over: an old promotion misleads. */
+async function flyer(d, x, where) {
+  const f = release.files["flyers.json"] && await load("flyers.json").catch(() => null), y = f?.foods[d.id]; if (!y || mine.today() > f.until) return null;
+  const same = x && d.pack.unit === y.unit && !old(x.month) && x.average / d.pack.amount * y.amount;
+  return h("div", { className: "box" }, h("h2", {}, "In flyers this week"), p("Best flyer price in a typical city: about ", h("strong", {}, `${money(y.typical)} for ${t(y.label)}`), "."),
+    same && p(`Average price in ${where} for the same amount: ${money(same)}.`),
+    p(`Lowest we know of in Canada: ${money(y.best.price)} at ${y.best.store}, for “${y.best.item}”.`),
+    h("p", { className: "small" }, `Promotions found in ${y.cities} of ${y.checked} cities, checked on ${day(f.read)}. Your city can be different, and the product can be another kind. Check the flyers near you.`), source(f.source));
+}
 async function food(d) {
   const [x, where] = pick(d.price), name = t(d.name), stores = !x && d.types && (await productsOf(d)).files, seen = stores && stores.offers.by_weight?.length && stores;     // no official price: show the stores' prices
   return [name, h("h1", {}, name),
@@ -243,7 +252,8 @@ async function food(d) {
       x && h("li", {}, h("a", { href: `#/food/${d.id}/compare`, className: "btn main" }, "🏷️ Compare with the price I see")),
       d.types && !seen && h("li", {}, h("a", { href: `#/food/${d.id}/types`, className: x ? "btn" : "btn main" }, d.product_files.length > 1 ? "🔎 Choose a type or brand" : "🔎 Compare types")),
       d.nutrition && h("li", {}, link(`#/food/${d.id}/inside`, x ? "🥄 What do I get for my money?" : "🥄 What is in it?")),
-      Object.keys(d.movement).length > 0 && h("li", {}, link(`#/food/${d.id}/history`, "📈 Did the price go up?"))), x && guide(d, x, where)];
+      Object.keys(d.movement).length > 0 && h("li", {}, link(`#/food/${d.id}/history`, "📈 Did the price go up?")),
+      h("li", {}, away(`https://flipp.com/en-ca/search/${encodeURIComponent(t(d.name).replace(/ *\(.*/, "").toLowerCase())}`, "📰 Look for it in this week's flyers"))), await flyer(d, x, where), x && guide(d, x, where)];
 }
 function compare(d) {
   const [x, where] = pick(d.price), name = t(d.name); if (!x) return [name, noData("the average price")];

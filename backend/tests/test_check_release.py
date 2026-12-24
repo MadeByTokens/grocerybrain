@@ -15,6 +15,10 @@ price = lambda **k: food(lambda x: x["price"]["ontario"].update(**k))
 part = lambda name, change: food(change, "bread", part=name)      # damage one product file of bread
 first = lambda name, **k: part(name, lambda x: x["products"][0].update(**k))
 def orphan(d): x = d / "seen/butter.json"; x.write_text("{}"); rel(lambda r: r["files"].update({"seen/butter.json": {"sha256": hashlib.sha256(b"{}").hexdigest()}}))(d)
+def flyer(change):
+    def run(d): f = d / "flyers.json"; x = json.loads(f.read_text()); change(x); f.write_text(json.dumps(x)); rel(lambda r: r["files"]["flyers.json"].update(sha256=hashlib.sha256(f.read_bytes()).hexdigest()))(d)
+    return run
+def no_flyers(d): (d / "flyers.json").unlink(); rel(lambda r: r["files"].pop("flyers.json"))(d)
 CASES = {  # name: (damage, should it pass?)
  "untouched": (lambda d: None, True), "approved note": (food(lambda x: x["notes"].append(NOTE)), True),
  "price 100 times too high": (price(average=566.0), False), "price jumps 60%": (food(lambda x: x["price"]["ontario"].update(average=x["price"]["ontario"]["average"] * 1.6)), False),
@@ -22,6 +26,8 @@ CASES = {  # name: (damage, should it pass?)
  "kinds note without source": (food(lambda x: x["kinds"].pop("source"), "apples"), False), "kinds without example": (food(lambda x: x["kinds"].pop("example"), "apples"), False),
  "past average is zero": (food(lambda x: x["price"]["ontario"]["past"].update({min(x["price"]["ontario"]["past"]): 0})), False), "past average from too long ago": (food(lambda x: x["price"]["ontario"]["past"].update({"2020-01": 5.0})), False),
  "past averages disagree with the newest": (food(lambda x: x["price"]["ontario"]["past"].update({x["price"]["ontario"]["month"]: 1.0})), False), "no past averages": (food(lambda x: x["price"]["ontario"].pop("past")), True),
+ "no flyers": (no_flyers, True), "flyer price is zero": (flyer(lambda x: x["foods"]["butter"]["best"].update(price=0)), False), "flyer without a store": (flyer(lambda x: x["foods"]["butter"]["best"].update(store="")), False),
+ "flyer shown for a month": (flyer(lambda x: x.update(until="2030-01-01")), False), "flyer for an unknown food": (flyer(lambda x: x["foods"].update(car=x["foods"]["butter"])), False), "flyer without a source": (flyer(lambda x: x.update(source="?")), False),
  "price without month": (price(month=""), False), "older month than online": (price(month="2020-01"), False), "province disappeared": (food(lambda x: x["price"].pop("ontario")), False),
  "food disappeared": (rel(lambda r: r["foods"].pop()), False), "file missing": (lambda d: (d / "foods/eggs.json").unlink(), False), "extra file": (lambda d: (d / "photo.jpg").write_text("x"), False),
  "file changed by hand": (food(lambda x: x.update(extra=1), rehash=False), False), "new contract version": (rel(lambda r: r.update(contract=2)), False), "source without licence": (rel(lambda r: r["sources"]["prices"].update(licence="")), False),

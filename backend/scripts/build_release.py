@@ -6,6 +6,7 @@ import collections as C, csv, datetime as dt, hashlib, io, json, pathlib, re, st
 ROOT = pathlib.Path(__file__).resolve().parents[2]; sys.path.insert(0, str(ROOT / "backend/scripts"))
 from build_staples import AVG
 from catalog import load
+from build_flyers import flyers
 
 NOTES = ROOT / "backend/notes"
 FOODS, SECTIONS, _ = load()                                # backend/foods.csv and sections.csv, already checked
@@ -26,8 +27,9 @@ SOURCES = {
  "nutrition": ("Health Canada, Canadian Nutrient File", "https://food-nutrition.canada.ca/cnf-fce/"),
  "kinds": ("Project Hammer, online prices at some large stores, mostly around Toronto, December 2025 to December 2026", "https://www.projecthammer.org/"),
  "labels": ("Open Food Facts, labels typed in by volunteers", "https://world.openfoodfacts.org/"),
- "seen": ("Open Prices, by Open Food Facts: shelf prices added by volunteers", "https://prices.openfoodfacts.org/")}
-LICENCE = {"nutrition": "Open Government Licence - Canada", "kinds": "Free to use, credit asked", "labels": "Open Database License (ODbL) 1.0", "seen": "Open Database License (ODbL) 1.0"}
+ "seen": ("Open Prices, by Open Food Facts: shelf prices added by volunteers", "https://prices.openfoodfacts.org/"),
+ "flyers": ("Lowtein, best prices in store flyers in Canadian cities", "https://lowtein.com/data")}
+LICENCE = {"nutrition": "Open Government Licence - Canada", "kinds": "Free to use, credit asked", "labels": "Open Database License (ODbL) 1.0", "seen": "Open Database License (ODbL) 1.0", "flyers": "CC BY 4.0"}
 slug = lambda s: re.sub(r"[^a-z]+", "-", s.lower()).strip("-")
 short = lambda r: r.split(", ")[-1] if ", " in r else r       # "Whitehorse, Yukon" -> "Yukon"
 
@@ -96,6 +98,9 @@ def main(out):
         for k, part in parts.items(): (out / k).mkdir(exist_ok=True); write(f"{k}/{fid}.json", part)
     for fid, d in foods.items(): write(f"foods/{fid}.json", d)
     for rid in names: write(f"regions/{rid}.json", {"id": rid, "source": "prices", "usually_cheaper": by_id.get(rid, {str(m): [] for m in range(1, 13)})})
+    if week := flyers(FOODS):                              # optional: the site works without it
+        for x in week.pop("left_out"): print("no flyer price for", x)
+        write("flyers.json", week)
     release = {"contract": 1, "release": dt.date.today().isoformat(), "languages": ["en"], "regions": [{"id": i, "name": {"en": n}} for i, n in names.items()],
         "groups": [{"id": s["id"], "name": {"en": s["name"]}, "picture": s["picture"]} for s in SECTIONS],
         "foods": [{"id": f, "name": d["name"], "picture": FOODS[f]["picture"], "group": FOODS[f]["section"], "has_price": bool(d["price"]), **({"also": {"en": FOODS[f]["also"]}} if FOODS[f]["also"] else {})} for f, d in foods.items()],

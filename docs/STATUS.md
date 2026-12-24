@@ -30,7 +30,9 @@ already opened work; other foods do not.
 - Facts with source, place and date; never "fake", "good deal" or a health score.
 - Raw data stays private and out of git (`data/raw/`, about 1 GB, on one computer only: **needs a backup**).
 
-## Pick up here (left on 2026-12-23)
+## Pick up here (left on 2026-12-24)
+- **Next: dated prices by shop on each item** (usual, lowest in 12 months, how often). The data is good enough, except Sobeys: see the end of [DATA_SOURCES.md](DATA_SOURCES.md).
+- Flyer prices need a weekly update, or their box disappears. It is still done by hand.
 - The owner tries types and brands on a phone. Most important: does "Add the price you saw" open Open Prices with the product filled
   in after signing in? We only read that in their code.
 - Project Hammer's prices store by store are now public on the test site, with credit. Suggested: tell them. Draft offered, not written.
