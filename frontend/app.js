@@ -95,6 +95,8 @@ function seenBox(d) {
 }
 const failed = () => h("p", { className: "err", role: "status" }, "This phone did not let us save. You may be in a private window.");
 const round = (x, to) => Math.round(x / to) * to;
+/** Food sold by weight: signs often show the price for 1 lb in big print, and receipts are in kg. So we show both. g is what the price is for. */
+const both = (cost, g) => [`${money(cost / g * LB)} for 1 lb`, `${money(cost / g * 1000)} for 1 kg`];
 /** An amount in words. Loose food in kg and lb; the rest in packs, or counted (3 avocados). */
 function quantity(a, d) {
   if (d.pack.loose) return a < 950 ? `about ${Math.max(50, round(a, 50))} g (${(a / LB).toFixed(1)} lb)` : `about ${(a / 1000).toFixed(1)} kg (${(a / LB).toFixed(1)} lb)`;
@@ -216,6 +218,7 @@ function food(d) {
   const [x, where] = pick(d.price), name = t(d.name);
   return [name, h("h1", {}, name),
     x ? h("p", { className: "big" }, `${money(x.average)} for ${t(d.pack.label)}, on average, in ${where} in ${when(x.month)}.`) : noData("the average price of this food"),
+    x && d.pack.loose && p(`That is the same as ${both(x.average, d.pack.amount)[0]}.`),
     x && old(x.month) && p("This price is old. Prices may have changed."),
     trend(d) ? p(trend(d)) : x && p("We don't know how much this price changed: there is no official index for this food."), notes(d), seenBox(d),
     h("ul", { className: "list" },
@@ -228,25 +231,32 @@ function compare(d) {
   if (old(x.month)) return [name, h("h1", {}, name), p(`Our last average price is from ${when(x.month)}. That is too old to compare.`)];
   const u = d.pack.unit, sizes = [[t(d.pack.label), d.pack.amount]];
   if (u === "g") sizes.push(["1 kg", 1000], ["1 lb", LB], ["100 g", 100]); if (u === "ml") sizes.push(["1 litre", 1000], ["2 litres", 2000]); if (u === "each" && d.pack.amount === 12) sizes.push([`18 ${t(d.pack.many)}`, 18], [`30 ${t(d.pack.many)}`, 30]);
-  const uniq = sizes.filter((s, i) => sizes.findIndex(z => z[1] === s[1]) === i), unit = { g: "grams (g)", ml: "millilitres (ml)", each: d.pack.many ? t(d.pack.many) : "" }[u], loose = !!d.pack.loose;
+  const loose = !!d.pack.loose, uniq = sizes.filter((s, i) => sizes.findIndex(z => z[1] === s[1]) === i && !(loose && (s[1] === LB || s[1] === 1000))), unit = { g: "grams (g)", ml: "millilitres (ml)", each: d.pack.many ? t(d.pack.many) : "" }[u];
   const price = h("input", { id: "price", inputMode: "decimal", autocomplete: "off", placeholder: "For example 5.99" }), count = h("input", { id: "count", inputMode: "numeric", value: "1" });
   const size = h("select", { id: "size" }, uniq.map(([l, a]) => h("option", { value: a }, l)), h("option", { value: "other" }, "Another size"));
   const other = h("input", { id: "other", inputMode: "decimal", autocomplete: "off" }), otherBox = h("div", { hidden: true }, h("label", { htmlFor: "other" }, `How many ${unit} in one pack?`), other);
   size.onchange = () => { otherBox.hidden = size.value !== "other"; };
-  const out = h("div", { role: "status" }), keep = h("div", {}), read = i => { const s = i.value.trim().replace("$", "").replace(",", "."); return /^\d*\.?\d+$|^\d+\.$/.test(s) ? parseFloat(s) : NaN; };
-  const form = h("form", { noValidate: true, onsubmit: e => {
-    e.preventDefault(); keep.replaceChildren(); const cost = read(price), one = size.value === "other" ? read(other) : +size.value, many = read(count), amount = one * many;
+  // Food sold by weight: the person must say lb or kg. A pound price read as a kg price would look 55% cheaper.
+  let per = null; const sizeBox = h("div", { hidden: loose }, h("label", { htmlFor: "size" }, loose ? "Which amount?" : "The price is for:"), size, otherBox);
+  const kinds = loose ? [[LB, "1 lb"], [1000, "1 kg"], ["else", "Another amount"]].map(([v, l]) => h("button", { type: "button", ariaPressed: "false", value: String(v), onclick: e => { per = v; clear(); sizeBox.hidden = v !== "else"; for (const b of kinds) b.ariaPressed = String(b === e.currentTarget); } }, l)) : [];
+  const out = h("div", { role: "status" }), keep = h("div", {}), clear = () => { out.replaceChildren(); keep.replaceChildren(); }, read = i => { const s = i.value.trim().replace("$", "").replace(",", "."); return /^\d*\.?\d+$|^\d+\.$/.test(s) ? parseFloat(s) : NaN; };
+  const form = h("form", { noValidate: true, oninput: clear, onsubmit: e => {
+    e.preventDefault(); keep.replaceChildren(); if (loose && !per) return out.replaceChildren(h("p", { className: "err" }, "Please choose 1 lb or 1 kg."));
+    const cost = read(price), one = per && per !== "else" ? per : size.value === "other" ? read(other) : +size.value, many = read(count), amount = one * many;
     if (!(cost > 0) || !(amount > 0)) return out.replaceChildren(h("p", { className: "err" }, !(cost > 0) ? "Please type the price, for example 5.99." : "Please type the size and how many, using numbers only."));
     const same = cost / amount * d.pack.amount, diff = same / x.average - 1, before = seen(d);
     if (diff > 4 || diff < -.8) return out.replaceChildren(h("p", { className: "err" }, "That is very far from the usual price. Please check the price and the size."));
     out.replaceChildren(h("div", { className: "box" },
       h("p", { className: "big" }, Math.abs(diff) <= SAME ? `About the same as the average in ${where} in ${when(x.month)}.` : `${pct(diff)} ${diff > 0 ? "higher" : "lower"} than the average in ${where} in ${when(x.month)}.`),
-      p(`Your price works out to ${money(same)} for ${t(d.pack.label)}. The average was ${money(x.average)}.`),
+      loose ? [p(`Your price: ${both(cost, amount).join(", which is the same as ")}.`), p(`The average: ${both(x.average, d.pack.amount).join(", or ")}.`), p("Your receipt may show the price for 1 kg."),
+        per === 1000 && diff < -.4 && p(h("strong", {}, "Please check the sign: is this price for 1 lb?")), per === LB && diff > .8 && p(h("strong", {}, "Please check the sign: is this price for 1 kg?"))].filter(Boolean)
+        : p(`Your price works out to ${money(same)} for ${t(d.pack.label)}. The average was ${money(x.average)}.`),
       mine.kitchen()[d.id]?.asOf && p(stockText(K.now(mine.kitchen()[d.id], mine.today()), d)),
-      before.length > 0 && p(`The lowest price you saved was ${seenText(lowest(before))}.`),
+      before.length > 0 && p(`The lowest price you saved was ${seenText(lowest(before))}${loose ? ` (for ${t(d.pack.label)})` : ""}.`),
       !loose && amount > d.pack.amount * 1.5 && p("Buying more only saves money if you use it all.")));
     keep.replaceChildren(saveBox(d, cost, one, Number.isInteger(many) ? many : 1)); out.scrollIntoView({ block: "nearest" });
-  } }, h("label", { htmlFor: "price" }, "What price do you see?"), price, h("label", { htmlFor: "size" }, "The price is for:"), size, otherBox,
+  } }, loose && h("div", { role: "group", ariaLabel: "Is the price for 1 lb or for 1 kg?" }, h("p", { className: "ask" }, "Look at the sign. Is the price for 1 lb or for 1 kg?"), h("div", { className: "two" }, kinds.slice(0, 2)), p(kinds[2])), loose && sizeBox,
+    h("label", { htmlFor: "price" }, "What price do you see?"), price, !loose && sizeBox,
     !loose && h("label", { htmlFor: "count" }, "How many for that price? (for “2 for $7”, type 2)"), !loose && count, h("p", {}, h("button", { type: "submit", className: "main" }, "Compare")));
   return [`Compare ${name}`, h("h1", {}, `${name}: compare a price`), form, out, keep, h("p", { className: "small" }, "The average mixes brands, stores and sales. Organic or special kinds often cost more."), source(x.source)];
 }
@@ -315,6 +325,7 @@ function watch() {
   const CFIA = "https://inspection.canada.ca/en/food-labels/labelling/industry/", tip = (title, action, why, url, name) => h("section", {}, h("h3", {}, title), p(h("strong", {}, action)), p(why), h("p", { className: "small" }, "Source: ", link(url, name, ""), "."));
   return ["What to watch for", h("h1", {}, "What to watch for"),
     h("h2", {}, "Size and price"), h("div", { className: "box" }, h("p", { className: "big" }, "Don't trust the size of the box."), p("A big box can hold less than you think. Compare the price for 100 g."), p(link("#/packs", "⚖️ Compare two packs"))),
+    tip("Pounds or kilograms?", "The big number may be the price for 1 lb. Look for the small “kg” price too.", "Fruit, vegetables and meat are often sold by weight. A kilogram is about 2.2 pounds, so the kg price is always a bigger number. It is the same price. Receipts are often in kg.", "https://ised-isde.canada.ca/site/measurement-canada/en/buying-and-selling-measured-goods/units-measurement-used-display-price-food-sold-bulk", "Measurement Canada"),
     h("h2", {}, "What is inside"), p("The price can't show you these. Read the label."),
     tip("The recipe can change", "Read the ingredients again, even on food you know.", "The ingredients list starts with what there is most of. When a recipe changes, the list must change too, but the company does not have to tell you in any other way.", "https://www.cbc.ca/lite/story/1.7021544", "CBC News"),
     tip("“Made with real fruit”", "Look for the fruit in the ingredients list.", "These words mean there is some real fruit. They do not say how much. It can also be a powder or a concentrate.", CFIA + "composition-and-quality", "Canadian Food Inspection Agency"),
@@ -324,7 +335,8 @@ function watch() {
 }
 function till() {
   const qc = region === "quebec", max = qc ? "$15" : "$10";
-  return ["Wrong price at the till", h("h1", {}, "The price was wrong at the till"), p(`For ${qc ? "Quebec" : "stores outside Quebec that joined the Scanner Price Accuracy Code"}.`),
+  return ["Wrong price at the till", h("h1", {}, "The price was wrong at the till"),
+    h("p", { className: "noprint" }, h("strong", {}, "Is it food sold by weight? Check first: "), "the sign may show the price for 1 lb, and the receipt the price for 1 kg. $4.54 for 1 lb and $10 for 1 kg are the same price."), p(`For ${qc ? "Quebec" : "stores outside Quebec that joined the Scanner Price Accuracy Code"}.`),
     h("div", { className: "box" }, h("p", { className: "big" }, "Show this to the cashier:"), p("“This item scanned higher than the price on the shelf."),
       p(qc ? "Please use the Price Accuracy Policy." : "Does this store follow the Scanner Price Accuracy Code? If so, please use it."),
       p(`If the right price is ${max} or less, the item is free. If it is more, I pay the right price minus ${max}.”`)),

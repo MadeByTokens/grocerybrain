@@ -58,7 +58,7 @@ From the owner's nuggets-with-dip example. Works for any product, with no data f
   solid and the volume of the liquid. So an unknown sauce amount is a normal case, not an error.
 
 ## Done: "What to watch for"
-One tip on size and price, which leads to "Compare two packs", and four on what the price can't show: changed recipes, "made with
+One tip on size and price, which leads to "Compare two packs", one on pounds and kilograms, and four on what the price can't show: changed recipes, "made with
 real ...", "multigrain" and "whole wheat", and water added to meat. A low price per kg can also mean a lower-quality food, so a
 price tool alone could mislead. Sources, and the tips left out: [WATCH_OUT.md](WATCH_OUT.md).
 
