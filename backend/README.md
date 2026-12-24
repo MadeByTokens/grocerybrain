@@ -11,7 +11,10 @@ Needs Python 3.11 or later and `curl`. No other packages.
 | Part | What it does |
 |---|---|
 | `update.py` | Runs everything in order. If any check fails, the site keeps its current data |
-| `foods.csv` | The list of foods: one line each |
+| `foods.csv` | The list of foods: one line each, in the order to show |
+| `sections.csv` | The sections of the website, like the aisles of a supermarket, in the order to show |
+| `basket.csv` | Health Canada's National Nutritious Food Basket (2019, 61 foods): which of our foods covers each one, or why none does |
+| `scripts/catalog.py` | Reads and checks those three lists, and finds exact names and codes for a new food |
 | `scripts/build_staples.py` | Statistics Canada and Health Canada files to `data/staples/` (our working files) |
 | `scripts/build_release.py` | Working files to the website's format |
 | `scripts/check_release.py` | Refuses anything that breaks the contract or looks wrong |
@@ -19,7 +22,7 @@ Needs Python 3.11 or later and `curl`. No other packages.
 | `scripts/import_hammer.py` | Unpacks Project Hammer's store prices (needs polars) |
 | `scripts/fetch_products.py` | Asks Open Food Facts for the labels of those products, and Open Prices for Canadian shelf prices (needs polars) |
 | `scripts/build_products.py`, `products.py` | Sorts products into types and writes `data/products/`, one file per source (needs polars) |
-| `scripts/daily_food_prices.py` | Research only |
+| `scripts/daily_food_prices.py`, `compare_aafc.py` | Research only |
 | `skills/` | Instructions for AI agents, in plain Markdown so any agent can follow them |
 | `notes/` | Insights approved by a person, one file per food |
 | `tests/` | Damages a good release in about 40 ways to prove that each is caught |

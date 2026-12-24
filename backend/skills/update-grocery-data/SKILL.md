@@ -28,7 +28,16 @@ To add a food, write its rules in `backend/types.json`: `match` and `not` (words
 fool it easily ("squid nuggets", "flavour almond yogurt").
 
 ## Add a food
-Add one line to `backend/foods.csv`, then run the steps above and open the site to look at it.
+1. `python3 backend/scripts/catalog.py find WORD` lists the exact names and codes to copy.
+2. Add one line to `backend/foods.csv`. Nothing else needs changing: not the website, not the scripts.
+3. `python3 backend/scripts/catalog.py` checks the list and shows every section. Then run the steps above and open the site.
+
+- `section`: an `id` from `backend/sections.csv`. **To add, rename or reorder a section, edit only that file.** Do not change the `id` of a food:
+  people's phones remember it.
+- `also`: other words people may type in the search, e.g. "cod haddock" for white fish.
+- No official price? Leave `statcan_price`, `pack` and `amount` empty and add rules to `backend/types.json` (above). For food without barcodes
+  use `"by_weight": true, "packs": true`: the website then shows the usual price for 1 kg of each type. `max` is the highest believable price for 100 g.
+- `backend/basket.csv` keeps the basic basket covered: a food it needs cannot be removed by mistake.
 - `statcan_price`, `statcan_index`: exact product names in tables 18-10-0245 and 18-10-0004. Use an index only if it is about this
   food; leave it empty rather than use a wider one such as "Fresh fruit".
 - `nutrient_code`: from the Canadian Nutrient File. `loose`: `yes` if sold by weight.

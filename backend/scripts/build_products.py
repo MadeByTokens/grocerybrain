@@ -27,7 +27,7 @@ def grams(text):
 
 def per_100(text):
     """"$0.78/100g", "60.0 ¢/100g", "$6.61/1kg" -> dollars for 100 g."""
-    m = re.search(r"(\$)?\s*([\d.]+)\s*(¢)?\s*(?:/|per)\s*(\d*)\s*(kg|g|lb)\b", str(text or "").lower())
+    m = re.search(r"(\$)?\s*([\d.]+)\s*(¢)?\s*(?:/|per)\s*(\d*)\s*(kilogram|kg|g|lb)\b", str(text or "").lower())
     if not m or not (m[1] or m[3]): return None
     try: return float(m[2]) / (100 if m[3] else 1) / (int(m[4] or 1) * MASS[m[5]]) * 100
     except (ValueError, ZeroDivisionError): return None
@@ -92,7 +92,8 @@ def by_weight(rows, rule):
     got = C.defaultdict(lambda: C.defaultdict(list))
     for x in rows:
         kind, unit = type_of(x["product_name"], rule), per_100(x["price_per_unit"])
-        if not kind or not unit or not .05 < unit < 3: continue
+        if not kind or not unit or not .05 < unit < rule.get("max", 3): continue
+        if rule.get("packs"): got[kind, "pack"][x["vendor"]].append(unit * 10); continue      # always sold in packs: no loose price to tell apart
         bag = re.search(r"bag|\d\s*(lb|kg)|\d\.\d", f"{x['product_name']} {x['units']}".lower()); got[kind, "bag" if bag else "loose"][x["vendor"]].append(unit * 10)
     return [{"type": k, "how": how, "per_kg": round(st.median(st.median(v) for v in s.values()), 2), "stores": len(s)} for (k, how), s in sorted(got.items()) if len(s) >= FEW]
 

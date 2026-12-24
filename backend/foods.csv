@@ -1,51 +1,107 @@
-id,name,group,picture,statcan_price,statcan_index,nutrient_code,pack,amount,unit,loose,grams,one,many
-milk,Milk,dairy,🥛,"Milk, 4 litres",Fresh milk,61,4 litres,4000,ml,,4120,,
-eggs,Eggs,dairy,🥚,"Eggs, 1 dozen",Eggs,125,1 dozen,12,each,,600,egg,eggs
-butter,Butter,dairy,🧈,"Butter, 454 grams",Butter,118,454 g,454,g,,454,,
-cheese,Cheese (block),dairy,🧀,"Block cheese, 500 grams",Cheese,119,500 g,500,g,,500,,
-yogurt,Yogurt,dairy,🥣,"Yogurt, 500 grams",,6961,500 g,500,g,,500,,
-margarine,Margarine,dairy,🧈,"Margarine, 907 grams",Margarine,7463,907 g,907,g,,907,,
-apples,Apples,fruit,🍎,"Apples, per kilogram",Apples,1696,1 kg,1000,g,yes,1000,,
-bananas,Bananas,fruit,🍌,"Bananas, per kilogram",Bananas,1704,1 kg,1000,g,yes,,,
-oranges,Oranges,fruit,🍊,"Oranges, per kilogram",Oranges,1722,1 kg,1000,g,yes,,,
-grapes,Grapes,fruit,🍇,"Grapes, per kilogram",Grapes (202304=100),1718,1 kg,1000,g,yes,1000,,
-pears,Pears,fruit,🍐,"Pears, per kilogram",,1731,1 kg,1000,g,yes,1000,,
-strawberries,Strawberries,fruit,🍓,"Strawberries, 454 grams",,1749,454 g,454,g,,454,,
-avocados,Avocados,fruit,🥑,"Avocado, unit",,1511,1 avocado,1,each,,,avocado,avocados
-potatoes,Potatoes,vegetables,🥔,"Potatoes, 4.54 kilograms",Potatoes,2505,4.54 kg (10 lb),4540,g,,4540,,
-sweet-potatoes,Sweet potatoes,vegetables,🍠,"Sweet potatoes, per kilogram",,2240,1 kg,1000,g,yes,1000,,
-carrots,Carrots,vegetables,🥕,"Carrots, 1.36 kilograms",Carrots (202304=100),2380,1.36 kg (3 lb),1360,g,,1360,,
-onions,Onions,vegetables,🧅,"Onions, per kilogram",Onions (202304=100),2401,1 kg,1000,g,yes,1000,,
-tomatoes,Tomatoes,vegetables,🍅,"Tomatoes, per kilogram",Tomatoes,2460,1 kg,1000,g,yes,1000,,
-peppers,Sweet peppers,vegetables,🫑,"Peppers, per kilogram",Peppers (202304=100),2484,1 kg,1000,g,yes,1000,,
-broccoli,Broccoli,vegetables,🥦,"Broccoli, unit",,2374,1 broccoli,1,each,,,broccoli,broccoli
-cabbage,Cabbage,vegetables,🥬,"Cabbage, per kilogram",,2361,1 kg,1000,g,yes,1000,,
-celery,Celery,vegetables,🌿,"Celery, unit",,2386,1 celery,1,each,,,celery,celery
-cucumbers,Cucumbers,vegetables,🥒,"Cucumber, unit",Cucumber (202304=100),2363,1 cucumber,1,each,,,cucumber,cucumbers
-lettuce,Lettuce (romaine),vegetables,🥗,"Romaine lettuce, unit",Lettuce,2116,1 lettuce,1,each,,,lettuce,lettuces
-mushrooms,Mushrooms,vegetables,🍄,"Mushrooms, 227 grams",Mushrooms (202304=100),2399,227 g,227,g,,227,,
-chicken-breast,Chicken breast,meat,🍗,"Chicken breasts, per kilogram",Fresh or frozen chicken breasts (202404=100),841,1 kg,1000,g,yes,1000,,
-chicken-thighs,Chicken thighs,meat,🍗,"Chicken thigh, per kilogram",Fresh or frozen chicken thighs (202404=100),850,1 kg,1000,g,yes,,,
-whole-chicken,Whole chicken,meat,🐔,"Whole chicken, per kilogram",Fresh or frozen whole chicken (202404=100),560,1 kg,1000,g,yes,,,
-ground-beef,Ground beef,meat,🥩,"Ground beef, per kilogram",Fresh or frozen ground beef (202404=100),2683,1 kg,1000,g,yes,1000,,
-pork-loin,Pork loin,meat,🥩,"Pork loin cuts, per kilogram",Fresh or frozen pork loin cuts (202404=100),1773,1 kg,1000,g,yes,,,
-bacon,Bacon,meat,🥓,"Bacon, 500 grams",Bacon (2013=100),1936,500 g,500,g,,500,,
-salmon,Salmon,meat,🐟,"Salmon, per kilogram",,3182,1 kg,1000,g,yes,,,
-tofu,Tofu,meat,🍲,"Tofu, 350 grams",,3418,350 g,350,g,,350,,
-bread,Bread,grains,🍞,"White bread, 675 grams","Bread, rolls and buns",4066,675 g of white bread,675,g,,675,,
-rice,White rice,grains,🍚,"White rice, 2 kilograms",Rice and rice-based mixes,4471,2 kg,2000,g,,2000,,
-pasta,Pasta (dry),grains,🍝,"Dry or fresh pasta, 500 grams",Dry or fresh pasta (2013=100),4515,500 g,500,g,,500,,
-flour,White flour,grains,🌾,"Wheat flour, 2.5 kilograms",,6642,2.5 kg,2500,g,,2500,,
-canned-tuna,Canned tuna,cupboard,🥫,"Canned tuna, 170 grams",Canned tuna (2013=100),3081,170 g,170,g,,,,
-canned-salmon,Canned salmon,cupboard,🥫,"Canned salmon, 213 grams",Canned salmon (2013=100),3222,213 g,213,g,,213,,
-canned-tomatoes,Canned tomatoes,cupboard,🥫,"Canned tomatoes, 796 millilitres",,2462,796 ml,796,ml,,,,
-baked-beans,Canned baked beans,cupboard,🥫,"Canned baked beans, 398 millilitres",,3248,398 ml,398,ml,,,,
-lentils,Dried lentils,cupboard,🫘,"Dried lentils, 900 grams",,3392,900 g,900,g,,900,,
-dried-beans,Dried beans,cupboard,🫘,"Dry beans and legumes, 900 grams",,3383,900 g,900,g,,900,,
-peanut-butter,Peanut butter,cupboard,🥜,"Peanut butter, 1 kilogram",Nut butter (2013=100),3399,1 kg,1000,g,,1000,,
-sugar,White sugar,cupboard,🥄,"White sugar, 2 kilograms",,4318,2 kg,2000,g,,2000,,
-coffee,Ground coffee,cupboard,☕,"Roasted or ground coffee, 340 grams",Roasted or ground coffee (2013=100),,340 g,340,g,,,,
-mixed-vegetables,Frozen mixed vegetables,frozen,🥕,"Frozen mixed vegetables, 750 grams",,2271,750 g,750,g,,750,,
-frozen-peas,Frozen peas,frozen,🫛,"Frozen peas, 750 grams",,2151,750 g,750,g,,750,,
-french-fries,Frozen french fries,frozen,🍟,"Frozen french fried potatoes, 750 grams",,2434,750 g,750,g,,750,,
-chicken-nuggets,Chicken nuggets,frozen,🍗,,,7034,,,,,,,
+id,name,section,picture,statcan_price,statcan_index,nutrient_code,pack,amount,unit,loose,grams,one,many,also
+apples,Apples,fruit,🍎,"Apples, per kilogram",Apples,1696,1 kg,1000,g,yes,1000,,,
+bananas,Bananas,fruit,🍌,"Bananas, per kilogram",Bananas,1704,1 kg,1000,g,yes,,,,
+oranges,Oranges,fruit,🍊,"Oranges, per kilogram",Oranges,1722,1 kg,1000,g,yes,,,,
+grapes,Grapes,fruit,🍇,"Grapes, per kilogram",Grapes (202304=100),1718,1 kg,1000,g,yes,1000,,,
+pears,Pears,fruit,🍐,"Pears, per kilogram",,1731,1 kg,1000,g,yes,1000,,,
+strawberries,Strawberries,fruit,🍓,"Strawberries, 454 grams",,1749,454 g,454,g,,454,,,
+avocados,Avocados,fruit,🥑,"Avocado, unit",,1511,1 avocado,1,each,,,avocado,avocados,
+lemons,Lemons,fruit,🍋,"Lemons, unit",,1587,1 lemon,1,each,,,lemon,lemons,citrus
+limes,Limes,fruit,🍋‍🟩,"Limes, unit",,1593,1 lime,1,each,,,lime,limes,citrus
+cantaloupe,Cantaloupe,fruit,🍈,"Cantaloupe, unit",,1721,1 cantaloupe,1,each,,,cantaloupe,cantaloupes,melon
+potatoes,Potatoes,vegetables,🥔,"Potatoes, 4.54 kilograms",Potatoes,2505,4.54 kg (10 lb),4540,g,,4540,,,
+sweet-potatoes,Sweet potatoes,vegetables,🍠,"Sweet potatoes, per kilogram",,2240,1 kg,1000,g,yes,1000,,,
+carrots,Carrots,vegetables,🥕,"Carrots, 1.36 kilograms",Carrots (202304=100),2380,1.36 kg (3 lb),1360,g,,1360,,,
+onions,Onions,vegetables,🧅,"Onions, per kilogram",Onions (202304=100),2401,1 kg,1000,g,yes,1000,,,
+tomatoes,Tomatoes,vegetables,🍅,"Tomatoes, per kilogram",Tomatoes,2460,1 kg,1000,g,yes,1000,,,
+peppers,Sweet peppers,vegetables,🫑,"Peppers, per kilogram",Peppers (202304=100),2484,1 kg,1000,g,yes,1000,,,
+broccoli,Broccoli,vegetables,🥦,"Broccoli, unit",,2374,1 broccoli,1,each,,,broccoli,broccoli,
+cabbage,Cabbage,vegetables,🥬,"Cabbage, per kilogram",,2361,1 kg,1000,g,yes,1000,,,
+celery,Celery,vegetables,🌿,"Celery, unit",,2386,1 celery,1,each,,,celery,celery,
+cucumbers,Cucumbers,vegetables,🥒,"Cucumber, unit",Cucumber (202304=100),2363,1 cucumber,1,each,,,cucumber,cucumbers,
+mushrooms,Mushrooms,vegetables,🍄,"Mushrooms, 227 grams",Mushrooms (202304=100),2399,227 g,227,g,,227,,,
+squash,Squash,vegetables,🎃,"Squash, per kilogram",,2305,1 kg,1000,g,yes,,,,butternut pumpkin
+lettuce,Lettuce (romaine),salads,🥗,"Romaine lettuce, unit",Lettuce,2116,1 lettuce,1,each,,,lettuce,lettuces,salad
+iceberg-lettuce,Lettuce (iceberg),salads,🥬,"Iceberg lettuce, unit",,2398,1 lettuce,1,each,,,lettuce,lettuces,salad
+salad-greens,Salad greens (washed),salads,🥗,"Salad greens, 142 grams",,6616,142 g,142,g,,142,,,spring mix baby lettuce
+spinach,Spinach (fresh),salads,🍃,,,2213,,,,,,,,salad greens leaves
+ground-beef,Ground beef,meat,🥩,"Ground beef, per kilogram",Fresh or frozen ground beef (202404=100),2683,1 kg,1000,g,yes,1000,,,mince hamburger
+stewing-beef,Stewing beef,meat,🥩,"Beef stewing cuts, per kilogram",Fresh stewing beef (202404=100),6285,1 kg,1000,g,yes,1000,,,stew cubes
+sirloin-steak,Beef top sirloin,meat,🥩,"Beef top sirloin cuts, per kilogram",,6142,1 kg,1000,g,yes,1000,,,steak roast
+striploin-steak,Beef striploin,meat,🥩,"Beef striploin cuts, per kilogram",,6107,1 kg,1000,g,yes,1000,,,steak new york
+beef-rib,Beef rib cuts,meat,🥩,"Beef rib cuts, per kilogram",Fresh or frozen beef rib cuts (202404=100),6066,1 kg,1000,g,yes,,,,steak roast rib eye prime rib
+beef-roast,Beef roast (round),meat,🥩,,,6026,,,,,,,,inside round eye of round sirloin tip hip
+pork-loin,Pork loin,meat,🥩,"Pork loin cuts, per kilogram",Fresh or frozen pork loin cuts (202404=100),1773,1 kg,1000,g,yes,,,,
+pork-shoulder,Pork shoulder,meat,🥩,"Pork shoulder cuts, per kilogram",Fresh or frozen pork shoulder cuts (202404=100),1813,1 kg,1000,g,yes,,,,roast pulled pork
+pork-ribs,Pork ribs,meat,🍖,"Pork rib cuts, per kilogram",,1893,1 kg,1000,g,yes,,,,spare ribs
+bacon,Bacon,meat,🥓,"Bacon, 500 grams",Bacon (2013=100),1936,500 g,500,g,,500,,,
+wieners,Wieners (hot dogs),meat,🌭,"Wieners, 400 grams",,1185,400 g,400,g,,400,,,sausages frankfurters
+chicken-breast,Chicken breast,poultry,🍗,"Chicken breasts, per kilogram",Fresh or frozen chicken breasts (202404=100),841,1 kg,1000,g,yes,1000,,,
+chicken-thighs,Chicken thighs,poultry,🍗,"Chicken thigh, per kilogram",Fresh or frozen chicken thighs (202404=100),850,1 kg,1000,g,yes,,,,
+chicken-drumsticks,Chicken drumsticks,poultry,🍗,"Chicken drumsticks, per kilogram",Fresh or frozen chicken drumsticks (202404=100),844,1 kg,1000,g,yes,,,,legs
+whole-chicken,Whole chicken,poultry,🐔,"Whole chicken, per kilogram",Fresh or frozen whole chicken (202404=100),560,1 kg,1000,g,yes,,,,
+ground-turkey,Ground turkey,poultry,🦃,,,815,,,,,,,,mince
+salmon,Salmon,fish,🐟,"Salmon, per kilogram",,3182,1 kg,1000,g,yes,,,,fish
+white-fish,White fish,fish,🐟,,,3194,,,,,,,,cod haddock sole tilapia basa pollock fillets
+shrimp,Shrimp,fish,🦐,"Shrimp, 300 grams",Shrimps and prawns (2013=100),3211,300 g,300,g,,,,,prawns seafood
+milk,Milk,dairy,🥛,"Milk, 4 litres",Fresh milk,61,4 litres,4000,ml,,4120,,,
+eggs,Eggs,dairy,🥚,"Eggs, 1 dozen",Eggs,125,1 dozen,12,each,,600,egg,eggs,
+butter,Butter,dairy,🧈,"Butter, 454 grams",Butter,118,454 g,454,g,,454,,,
+cheese,Cheese (block),dairy,🧀,"Block cheese, 500 grams",Cheese,119,500 g,500,g,,500,,,
+yogurt,Yogurt,dairy,🥣,"Yogurt, 500 grams",,6961,500 g,500,g,,500,,,
+margarine,Margarine,dairy,🧈,"Margarine, 907 grams",Margarine,7463,907 g,907,g,,907,,,
+cream,Cream,dairy,🥛,"Cream, 1 litre",,,1 litre,1000,ml,,,,,
+tofu,Tofu,plant-based,🍲,"Tofu, 350 grams",,3418,350 g,350,g,,350,,,
+soy-milk,Soy drink,plant-based,🫘,"Soy milk, 1.89 litres",,6330,1.89 litres,1890,ml,,,,,soy milk beverage
+nut-milk,Nut drink,plant-based,🥜,"Nut milk, 1.89 litres",,,1.89 litres,1890,ml,,,,,almond milk cashew beverage
+meatless-burgers,Meatless burgers,plant-based,🍔,"Meatless burgers, 226 grams",,5968,226 g,226,g,,226,,,veggie vegetarian
+hummus,Hummus,plant-based,🫓,"Hummus, 227 grams",,4870,227 g,227,g,,227,,,dip chickpeas
+bread,Bread,bakery,🍞,"White bread, 675 grams","Bread, rolls and buns",4066,675 g of white bread,675,g,,675,,,loaf toast
+dinner-rolls,Dinner rolls,bakery,🥯,,,3983,,,,,,,,buns whole wheat
+pita,Flatbread and pita,bakery,🫓,"Flatbread and pita, 500 grams",,3708,500 g,500,g,,500,,,naan tortilla roti
+cereal,Breakfast cereal,breakfast,🥣,"Cereal, 400 grams",,,400 g,400,g,,,,,shredded wheat cheerios oat
+oats,Rolled oats,breakfast,🥣,,,1439,,,,,,,,oatmeal porridge
+peanut-butter,Peanut butter,breakfast,🥜,"Peanut butter, 1 kilogram",Nut butter (2013=100),3399,1 kg,1000,g,,1000,,,
+pasta,Pasta (dry),pasta-rice,🍝,"Dry or fresh pasta, 500 grams",Dry or fresh pasta (2013=100),4515,500 g,500,g,,500,,,
+rice,White rice,pasta-rice,🍚,"White rice, 2 kilograms",Rice and rice-based mixes,4471,2 kg,2000,g,,2000,,,
+brown-rice,Brown rice,pasta-rice,🍚,"Brown rice, 900 grams",,4496,900 g,900,g,,900,,,whole grain
+lentils,Dried lentils,pasta-rice,🫘,"Dried lentils, 900 grams",,3392,900 g,900,g,,900,,,legumes
+dried-beans,Dried beans,pasta-rice,🫘,"Dry beans and legumes, 900 grams",,3383,900 g,900,g,,900,,,legumes
+canned-tuna,Canned tuna,cans,🥫,"Canned tuna, 170 grams",Canned tuna (2013=100),3081,170 g,170,g,,,,,fish
+canned-salmon,Canned salmon,cans,🥫,"Canned salmon, 213 grams",Canned salmon (2013=100),3222,213 g,213,g,,213,,,fish
+canned-tomatoes,Canned tomatoes,cans,🥫,"Canned tomatoes, 796 millilitres",,2462,796 ml,796,ml,,,,,
+baked-beans,Canned baked beans,cans,🥫,"Canned baked beans, 398 millilitres",,3248,398 ml,398,ml,,,,,
+canned-beans,Canned beans and lentils,cans,🥫,"Canned beans and lentils, 540 millilitres",,7081,540 ml,540,ml,,,,,chickpeas kidney black white legumes
+canned-corn,Canned corn,cans,🌽,"Canned corn, 341 millilitres",,2070,341 ml,341,ml,,,,,
+canned-peaches,Canned peaches,cans,🍑,"Canned peach, 398 millilitres",,1729,398 ml,398,ml,,,,,fruit
+canned-pears,Canned pears,cans,🍐,"Canned pear, 398 millilitres",,1732,398 ml,398,ml,,,,,fruit
+canned-soup,Canned soup,cans,🍲,"Canned soup, 284 millilitres",,,284 ml,284,ml,,,,,
+flour,White flour,baking,🌾,"Wheat flour, 2.5 kilograms",,6642,2.5 kg,2500,g,,2500,,,
+sugar,White sugar,baking,🥄,"White sugar, 2 kilograms",,4318,2 kg,2000,g,,2000,,,
+vegetable-oil,Vegetable oil,baking,🫗,"Vegetable oil, 3 litres",,419,3 litres,3000,ml,,,,,cooking oil
+canola-oil,Canola oil,baking,🫗,"Canola oil, 3 litres",,451,3 litres,3000,ml,,,,,cooking oil
+olive-oil,Olive oil,baking,🫒,"Olive oil, 1 litre",,422,1 litre,1000,ml,,,,,cooking oil
+pasta-sauce,Pasta sauce,sauces,🍝,"Pasta sauce, 650 millilitres",,4735,650 ml,650,ml,,,,,spaghetti tomato
+ketchup,Ketchup,sauces,🍅,"Ketchup, 1 litre",,2494,1 litre,1000,ml,,,,,
+mayonnaise,Mayonnaise,sauces,🥚,"Mayonnaise, 890 millilitres",,531,890 ml,890,ml,,,,,
+salad-dressing,Salad dressing,sauces,🥗,"Salad dressing, 475 millilitres",,,475 ml,475,ml,,,,,vinaigrette
+salsa,Salsa,sauces,🌶️,"Salsa, 418 millilitres",,1025,418 ml,418,ml,,,,,
+crackers,Crackers,snacks,🍘,"Crackers and crisp breads, 200 grams",,,200 g,200,g,,,,,crisp bread
+cookies,Cookies,snacks,🍪,"Cookies and sweet biscuits, 300 grams",,,300 g,300,g,,,,,biscuits
+almonds,Almonds,snacks,🌰,"Almonds, 200 grams",,2534,200 g,200,g,,200,,,nuts
+peanuts,Peanuts,snacks,🥜,"Peanuts, 450 grams",,3362,450 g,450,g,,450,,,nuts
+sunflower-seeds,Sunflower seeds,snacks,🌻,"Sunflower seeds, 400 grams",,2527,400 g,400,g,,,,,
+coffee,Ground coffee,drinks,☕,"Roasted or ground coffee, 340 grams",Roasted or ground coffee (2013=100),,340 g,340,g,,,,,
+tea,Tea bags,drinks,🫖,Tea (20 bags),Tea,,20 tea bags,20,each,,,tea bag,tea bags,
+orange-juice,Orange juice,drinks,🧃,"Orange juice, 2 litres",,1620,2 litres,2000,ml,,,,,
+apple-juice,Apple juice,drinks,🧃,"Apple juice, 2 litres",,1495,2 litres,2000,ml,,,,,
+mixed-vegetables,Frozen mixed vegetables,frozen,🥕,"Frozen mixed vegetables, 750 grams",,2271,750 g,750,g,,750,,,
+frozen-peas,Frozen peas,frozen,🫛,"Frozen peas, 750 grams",,2151,750 g,750,g,,750,,,
+french-fries,Frozen french fries,frozen,🍟,"Frozen french fried potatoes, 750 grams",,2434,750 g,750,g,,750,,,chips
+chicken-nuggets,Chicken nuggets,frozen,🍗,,,7034,,,,,,,,
+frozen-spinach,Frozen spinach,frozen,🍃,"Frozen spinach, 300 grams",,2216,300 g,300,g,,300,,,
+frozen-broccoli,Frozen broccoli,frozen,🥦,"Frozen broccoli, 500 grams",,2376,500 g,500,g,,500,,,
+frozen-green-beans,Frozen green beans,frozen,🫛,"Frozen green beans, 750 grams",,2018,750 g,750,g,,750,,,
+frozen-corn,Frozen corn,frozen,🌽,"Frozen corn, 750 grams",,2491,750 g,750,g,,750,,,
+frozen-strawberries,Frozen strawberries,frozen,🍓,"Frozen strawberries, 600 grams",,1750,600 g,600,g,,600,,,berries fruit
+frozen-pizza,Frozen pizza,frozen,🍕,"Frozen pizza, 390 grams",,,390 g,390,g,,,,,

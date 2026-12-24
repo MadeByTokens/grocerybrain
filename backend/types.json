@@ -39,5 +39,29 @@
   {"id": "envy", "name": {"en": "Envy"}, "match": "\\benvy"}, {"id": "fuji", "name": {"en": "Fuji"}, "match": "fuji"}, {"id": "gala", "name": {"en": "Gala"}, "match": "\\bgala"},
   {"id": "golden-delicious", "name": {"en": "Golden Delicious"}, "match": "golden delicious"}, {"id": "granny-smith", "name": {"en": "Granny Smith"}, "match": "granny smith"},
   {"id": "honeycrisp", "name": {"en": "Honeycrisp"}, "match": "honeycrisp"}, {"id": "mcintosh", "name": {"en": "McIntosh"}, "match": "mcintosh"},
-  {"id": "pink-lady", "name": {"en": "Pink Lady"}, "match": "pink lady"}, {"id": "red-delicious", "name": {"en": "Red Delicious"}, "match": "red delicious"}, {"id": "spartan", "name": {"en": "Spartan"}, "match": "spartan"}]}
+  {"id": "pink-lady", "name": {"en": "Pink Lady"}, "match": "pink lady"}, {"id": "red-delicious", "name": {"en": "Red Delicious"}, "match": "red delicious"}, {"id": "spartan", "name": {"en": "Spartan"}, "match": "spartan"}]},
+ "spinach": {"by_weight": true, "packs": true, "match": "\\bspinach\\b", "not": "frozen|chopped|cut leaf|dip\\b|feta|cheese|parmesan|ricotta|artichoke|tortilla|wrap|pasta|noodle|ravioli|gnocchi|pizza|pie|quiche|chicken|sausage|juice|soup|sauce|samosa|croissant|pakora|lasagna|tofu|water|chinese|yam|malabar|kale|arugula|spring|blend|half|50|\\bmix\\b|greens|salad|\\+|&|\\band\\b|seed|baby food|purée|puree|pouch|cannelloni|linguin|fettuc|egg|burger|bites?\\b|cracker|chips?\\b|canned|creamed|souffl|seasoned|korean|dumpling|roll|bread|naan|bagel|patt|littles|paneer|dal|chana|powder|snack|cereal|cube|nugget|steam|sauté|saute|stuffed|on choy|oat|organic girl.*protein|rice|smoothie|kosher|couscous|potato|broccoli|blintz|bourek", "types": [
+  {"id": "organic", "name": {"en": "Organic"}, "match": "organic"},
+  {"id": "baby", "name": {"en": "Baby spinach"}, "match": "baby"},
+  {"id": "regular", "name": {"en": "Regular spinach"}, "match": "spinach"}]},
+ "white-fish": {"by_weight": true, "packs": true, "max": 8, "match": "\\b(cod|haddock|tilapia|sole|basa|pollock)\\b.*(fillet|filet|loin|portion|market cuts)|(fillet|filet|loin|portion|market cuts).*\\b(cod|haddock|tilapia|sole|basa|pollock)\\b", "not": "batter|bread|crisp|crunch|stick|cake|burger|nugget|sandwich|sauce|soup|liver|black ?cod|sablefish|ling ?cod|smoked|salted|dried|roe|surimi|crab|imitation|sole mio|ravioli|pizza|seasoned|lemon|garlic|herb|butter|marinat|whole|bites|tender|tempura|lobster|shrimp|scallop|salmon|chowder|canned|\\bdog\\b|\\bcat\\b|treat|oil|pan sear|pub|signature|fish & chips|fried|skewer|stuffed|crust|glaze|miso|teriyaki|curry|jerk|cajun|parmesan|seafood mix|tin\\b|cape cod|chips|kettle|head|bone-in|steak|snack|jerky|stew|patt|ball|pesto|spice|flavou?r|english style|dory|pangasius|bacalao|bacalhau|multigrain|pan-sear|precooked", "types": [
+  {"id": "basa", "name": {"en": "Basa"}, "match": "basa"},
+  {"id": "cod", "name": {"en": "Cod"}, "match": "cod"},
+  {"id": "haddock", "name": {"en": "Haddock"}, "match": "haddock"},
+  {"id": "pollock", "name": {"en": "Pollock"}, "match": "pollock"},
+  {"id": "sole", "name": {"en": "Sole"}, "match": "sole"},
+  {"id": "tilapia", "name": {"en": "Tilapia"}, "match": "tilapia"}]},
+ "oats": {"by_weight": true, "packs": true, "match": "\\boats\\b", "not": "instant|gluten|bar\\b|bars\\b|cereal|granola|cookie|milk|beverage|drink|bread|cluster|honey|chocolate|muesli|flour|bran|crisp|cracker|baby|infant|snack|yogurt|protein|overnight|maple|apple|cinnamon|berr|fruit|flavou?r|mix\\b|shampoo|soap|lotion|pancake|muffin|biscuit|square|bites?|cup\\b|sprouted|organic|groats|loaf|tortilla|thins|nuts|raisin|almond|seed|\\bdog|pet\\b|chia|flax|quinoa|barley|wheat|scone|puff", "types": [
+  {"id": "steel-cut", "name": {"en": "Steel cut"}, "match": "steel", "first": true},
+  {"id": "quick", "name": {"en": "Quick"}, "match": "quick|minute"},
+  {"id": "large-flake", "name": {"en": "Large flake"}, "match": "large flake|rolled|old fashioned"}]},
+ "ground-turkey": {"by_weight": true, "packs": true, "match": "\\bground turkey\\b", "not": "organic|kosher|seasoned|burger|cooked|sausage|meatball|\\bdog\\b|\\bcat\\b|taco|frozen", "types": [
+  {"id": "ground-turkey", "name": {"en": "Ground turkey"}, "match": "turkey"}]},
+ "beef-roast": {"by_weight": true, "packs": true, "max": 8, "match": "(inside|outside|eye of) round|sirloin tip", "not": "pork|veal|lamb|turkey|chicken|deli|cooked|sliced|shaved|seasoned|marinat|jerky|ground|soup|bison|sandwich|organic|kosher|halal|grass|fast.?fry|stir|cube|stew|kabob|steak|pastrami|bourgui|roulad|strips|thin|\\(0\\.25", "types": [
+  {"id": "inside-outside", "name": {"en": "Inside or outside round"}, "match": "(inside|outside) round"},
+  {"id": "eye", "name": {"en": "Eye of round"}, "match": "eye of round"},
+  {"id": "tip", "name": {"en": "Sirloin tip"}, "match": "sirloin tip"}]},
+ "dinner-rolls": {"by_weight": true, "packs": true, "match": "dinner (rolls?|buns?)\\b", "not": "frozen|dough|cookie|gluten|crescent|pillsbury|ham\\b|chicken|cheese|cranberr|jalape|sweet|hawaiian|brioche|butter|sesame|garlic|potato|raisin", "types": [
+  {"id": "whole-wheat", "name": {"en": "Whole wheat"}, "match": "whole ?wheat|whole ?grain"},
+  {"id": "white", "name": {"en": "White or plain"}, "match": "."}]}
 }

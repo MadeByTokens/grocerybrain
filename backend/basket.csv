@@ -1,0 +1,62 @@
+item,food,remark
+"Green beans, frozen",frozen-green-beans,
+"Broccoli, frozen",frozen-broccoli,
+"Peas, frozen",frozen-peas,
+"Green pepper, fresh",peppers,
+"Romaine lettuce, fresh",lettuce,
+"Spinach, frozen",frozen-spinach,
+"Winter squash, fresh",squash,
+"Carrots, fresh",carrots,
+"Sweet potatoes, fresh",sweet-potatoes,
+"Potatoes, fresh",potatoes,
+"Corn, frozen",frozen-corn,
+"Mixed vegetables, frozen",mixed-vegetables,
+"Cabbage, fresh",cabbage,
+"Iceberg lettuce, fresh",iceberg-lettuce,
+"Cucumber, fresh",cucumbers,
+"Celery, fresh",celery,
+"Mushrooms, fresh",mushrooms,
+"Onions, fresh",onions,
+"Tomatoes, canned",canned-tomatoes,
+"Tomatoes, fresh",tomatoes,
+"Apples, fresh",apples,
+"Bananas, fresh",bananas,
+"Grapes, fresh",grapes,
+"Oranges, fresh",oranges,
+"Pears, canned",canned-pears,
+"Strawberries, frozen",frozen-strawberries,
+"Peaches, canned",canned-peaches,
+"Cantaloupe melon, fresh",cantaloupe,
+Fortified soy beverage,soy-milk,
+Tofu,tofu,
+Hummus,hummus,
+"Chickpeas, canned",canned-beans,canned beans and lentils together
+"Kidney beans, canned",canned-beans,canned beans and lentils together
+"White beans, canned",canned-beans,canned beans and lentils together
+"Black beans, canned",canned-beans,canned beans and lentils together
+"Lentils, dry",lentils,
+Sunflower seeds,sunflower-seeds,
+"Peanuts, unsalted",peanuts,salted and unsalted together
+"Peanut butter, natural",peanut-butter,natural is one of the types
+"Tuna, canned",canned-tuna,
+"Pink salmon, canned",canned-salmon,all canned salmon together
+"White fish, frozen",white-fish,online store prices only
+"Eggs, fresh",eggs,
+Chicken legs,chicken-drumsticks,drumsticks; thighs are separate
+Ground turkey,ground-turkey,online store prices only
+Pork chops,pork-loin,all pork loin cuts together
+"Beef, inside round roast",beef-roast,online store prices only; inside and outside round together
+"Mozzarella cheese, 16.5% M.F.",cheese,all block cheese together
+"Milk, 2% M.F.",milk,
+"Plain yogurt, 1-2% M.F.",yogurt,all yogurt together
+Brown rice,brown-rice,
+Quick rolled oats,oats,online store prices only
+Whole grain wheat flour,flour,the price is for wheat flour of any kind
+Whole wheat pasta,pasta,whole wheat is one of the types
+"Whole wheat pita, roti or chapatti",pita,white and whole wheat together
+Whole wheat dinner roll,dinner-rolls,online store prices only; whole wheat is one of the types
+"O-shaped oat cereal, plain",cereal,all breakfast cereal together
+"Shredded wheat, plain",cereal,all breakfast cereal together
+Vegetable oil,vegetable-oil,
+Mayonnaise,mayonnaise,
+Margarine,margarine,

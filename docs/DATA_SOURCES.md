@@ -95,6 +95,46 @@ terms may not allow that. Join them on the phone at display time, or get advice 
 - **Traps:** the photo, date, store and username are public, and receipts can show personal details. Test writing on their test site
   (prices.openfoodfacts.net), never on the real one. Do not send them Project Hammer prices.
 
+## Other public price data in Canada (searched 2026-12-24)
+Looked in the open data catalogues of Canada, Alberta, Ontario, Quebec, British Columbia and Toronto, and on the web. Files marked (kept) are in
+`data/raw/other-prices/`. None is used on the website yet.
+
+**Worth using**
+| Source | Gives | Limits |
+|---|---|---|
+| [Agriculture Canada, report 031N](https://agriculture.canada.ca/en/market-information-system/rp/index-eng.cfm?action=pR&r=116&pdctc=) | Average retail prices by province every 4 weeks, to 2026-11-28: 9 cuts of chicken and ground chicken, turkey and ground turkey, 6 types of eggs, 5 cuts of pork. 2009 to 2026, XLSX (2026 kept) | **The form asks to prove you are a person: a person answers it, never a script.** Source: The Nielsen Company, not all sales. No duck prices in 2026. Terms: below |
+| [Nunavut Food Price Survey 2025](https://www.assembly.nu.ca/sites/default/files/2026-04/TD-004-7%282%29-EN-2025_Nunavut_Food_Price_Survey_Report.pdf) (kept) | March 2025, 24 items by region with Ottawa beside them, more items per kg or litre. Fills our missing territory | PDF; one month; no licence in the report: ask statsbureau@gov.nu.ca. Do not compare with 2019 |
+| [Statistics Canada 18-10-0002](https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1810000201) (kept) | Average prices 1995 to February 2022, 62 products | Canada only, ended; other sizes and method than 18-10-0245: never join the two lines |
+| [Newfoundland and Labrador, Memorial University](https://zenodo.org/records/7712681) (kept) | About 4,700 prices with store, town, brand and size, October 2020 to December 2021, CC BY 4.0 | Old; collected by volunteers. For history and remote towns, not for today's price |
+
+**The rest of Agriculture Canada's animal and horticulture sections** (175 pages read on 2026-12-24)
+- Store prices: only report 031N, and the raw files behind the poultry (038, from 2008) and egg (040) reports. Their
+  [format](https://agriculture.canada.ca/en/sector/animal-industry/poultry-and-egg-market-14) has codes for low, high and average store prices by province; whether
+  recent years still contain them is not checked. Same "prove you are a person" form.
+- Beef, lamb and dairy: no store prices of their own. They link to Statistics Canada 18-10-0245, which we use. The other price reports are farm or livestock prices.
+- Fruit and vegetables: wholesale prices, daily and weekly, as open data (InfoHort, above).
+
+**Terms, Agriculture Canada reports 031N, 038 and 040** (read 2026-12-24; not legal advice)
+- The report pages link to the general [canada.ca terms](https://www.canada.ca/en/transparency/terms.html) (dated 2025-09-05), not to the Open Government Licence.
+- Non-commercial copying is allowed without asking, if we take care that it is accurate, give the full title and author, and say it is a copy of
+  the version at its address. Commercial redistribution needs written permission.
+- **Not settled:** the files name **The Nielsen Company**, a private firm, as the source, and the terms say some content may belong to others. Our data is also public, so a
+  business could copy it from us. **Ask aafc.poultry-volaille.aac@agr.gc.ca before publishing.** Until then: private comparison only.
+- **Compared with Statistics Canada, January to October 2026** (`backend/scripts/compare_aafc.py`): usual gap in the same province and month 8% for chicken breast and whole
+  chicken, 10% drumsticks, 11% eggs and ribs, 13% pork chops; single months differ by up to 62%. The two mix different stores and cuts: never join them in one line.
+  Ground turkey in Ontario: $16.78 for 1 kg in November, close to the $17.33 we show from online stores.
+- Nunavut: no terms found (their pages refused automatic reading). Ask before publishing.
+
+**Only the total cost of a basket:** [Nutrition North Canada](https://www.nutritionnorthcanada.gc.ca/eng/1780496077219) (124 northern communities, to March 2025);
+BC Centre for Disease Control (2022) and Public Health Ontario (May 2024) [agent].
+
+**Dead ends**
+- [Alberta's monthly average prices](https://open.alberta.ca/publications/alberta-average-retail-prices-for-selected-products): a copy of Statistics Canada 18-10-0245.
+- Ontario's [Nutritious Food Basket](https://data.ontario.ca/dataset/nutritious-food-basket-nfb): listed, but "not available right now" [agent]. Quebec, BC and Toronto catalogues: no
+  food prices found. Quebec's ministry uses NielsenIQ, which is private [agent].
+- Northwest Territories: a community price index, newest 2019 [agent]. Yukon: its catalogue blocks automatic reading. Look at both by hand.
+- Not settled: Manitoba, Saskatchewan and the Atlantic provinces other than Newfoundland and Labrador.
+
 ## Official "high in" limits
 Canada's front-of-package rules for saturated fat, sugars and sodium:
 [CFIA](https://inspection.canada.ca/en/food-labels/labelling/industry/nutrition-labelling/fop-nutrition-symbol). Copy the exact

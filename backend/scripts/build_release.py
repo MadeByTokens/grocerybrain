@@ -5,11 +5,10 @@ Run: python3 backend/scripts/build_release.py OUTPUT_FOLDER     (needs data/raw/
 import collections as C, csv, datetime as dt, hashlib, io, json, pathlib, re, statistics as st, sys, zipfile
 ROOT = pathlib.Path(__file__).resolve().parents[2]; sys.path.insert(0, str(ROOT / "backend/scripts"))
 from build_staples import AVG
+from catalog import load
 
 NOTES = ROOT / "backend/notes"
-GROUPS = [("fruit", "Fruit", "🍎"), ("vegetables", "Vegetables", "🥕"), ("dairy", "Milk, eggs and butter", "🥛"), ("meat", "Meat, fish and tofu", "🍗"),
-          ("grains", "Bread, rice and pasta", "🍞"), ("cupboard", "Cans and cupboard", "🥫"), ("frozen", "Frozen", "❄️")]
-with open(ROOT / "backend/foods.csv", encoding="utf-8") as f: FOODS = {r["id"]: r for r in csv.DictReader(f)}
+FOODS, SECTIONS, _ = load()                                # backend/foods.csv and sections.csv, already checked
 TYPES = json.loads((ROOT / "backend/types.json").read_text())    # types and brands: see build_products.py
 PRODUCTS = ROOT / "data/products"
 KINDS = json.loads((ROOT / "backend/kinds.json").read_text())   # foods sold in many kinds, which the average price mixes
@@ -62,7 +61,6 @@ def main(out):
     with z.open(next(n for n in z.namelist() if "Meta" not in n)) as f:
         for r in csv.DictReader(io.TextIOWrapper(f, "utf-8-sig")):
             if r["VALUE"]: tables[r["Products"].strip()][r["GEO"]][r["REF_DATE"]] = float(r["VALUE"])
-    if KINDS.keys() - FOODS.keys(): raise SystemExit(f"backend/kinds.json has unknown foods: {KINDS.keys() - FOODS.keys()}")
     foods, names, until = {}, {}, {"prices": "", "movement": ""}
     for fid, r in FOODS.items():
         name, grams = r["name"], int(r["grams"] or 0)
@@ -88,18 +86,19 @@ def main(out):
     season = seasonal_foods(tables); by_id = {slug(short(r)): v for r, v in season.items()}; files = {}
     def write(path, d):
         b = json.dumps(d, separators=(",", ":"), ensure_ascii=False).encode(); (out / path).write_bytes(b); files[path] = {"sha256": hashlib.sha256(b).hexdigest()}
-    if TYPES.keys() - foods.keys(): raise SystemExit(f"backend/types.json has unknown foods: {TYPES.keys() - foods.keys()}")
     for fid, rule in TYPES.items():
         parts = {k: json.loads(p.read_text()) for k in ("offers", "labels", "seen") if (p := PRODUCTS / k / f"{fid}.json").exists()}
-        if "offers" not in parts: continue
+        if not any(parts.get("offers", {}).get(k) for k in ("products", "by_weight")):
+            if FOODS[fid]["statcan_price"]: continue
+            raise SystemExit(f"{fid}: no official price and no store prices. Run backend/scripts/build_products.py, or fix its rules in backend/types.json")
         used = {x["type"] for part in parts.values() for x in part["products"] + part.get("by_weight", [])}
         foods[fid]["types"] = [{"id": x["id"], "name": x["name"]} for x in rule["types"] if x["id"] in used]; foods[fid]["product_files"] = list(parts)
         for k, part in parts.items(): (out / k).mkdir(exist_ok=True); write(f"{k}/{fid}.json", part)
     for fid, d in foods.items(): write(f"foods/{fid}.json", d)
     for rid in names: write(f"regions/{rid}.json", {"id": rid, "source": "prices", "usually_cheaper": by_id.get(rid, {str(m): [] for m in range(1, 13)})})
     release = {"contract": 1, "release": dt.date.today().isoformat(), "languages": ["en"], "regions": [{"id": i, "name": {"en": n}} for i, n in names.items()],
-        "groups": [{"id": i, "name": {"en": n}, "picture": c} for i, n, c in GROUPS],
-        "foods": [{"id": f, "name": d["name"], "picture": FOODS[f]["picture"], "group": FOODS[f]["group"], "has_price": bool(d["price"])} for f, d in foods.items()],
+        "groups": [{"id": s["id"], "name": {"en": s["name"]}, "picture": s["picture"]} for s in SECTIONS],
+        "foods": [{"id": f, "name": d["name"], "picture": FOODS[f]["picture"], "group": FOODS[f]["section"], "has_price": bool(d["price"]), **({"also": {"en": FOODS[f]["also"]}} if FOODS[f]["also"] else {})} for f, d in foods.items()],
         "sources": {k: {"name": n, "url": u, "licence": LICENCE.get(k, "Statistics Canada Open Licence"),
                         "credit": "They do not endorse this project.", "data_until": until.get(k)} for k, (n, u) in SOURCES.items()}, "files": files}
     (out / "release.json").write_text(json.dumps(release, indent=1, ensure_ascii=False) + "\n")

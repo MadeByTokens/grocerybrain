@@ -47,7 +47,7 @@ function home() {
   const my = usual(), box = h("input", { id: "find", type: "search", autocomplete: "off", placeholder: "For example butter" }), found = h("div", { role: "status" }), rest = h("div", {},
     my.length > 0 && [h("h2", {}, "My usual foods"), h("ul", { className: "list foods" }, my.map(tile))],
     release.groups?.length ? [h("h2", {}, my.length ? "All foods" : "Or choose a group"), h("ul", { className: "list foods" }, release.groups.map(g => h("li", {}, h("a", { href: "#/group/" + g.id, className: "btn" }, h("span", { ariaHidden: "true" }, g.picture), t(g.name)))))] : h("ul", { className: "list foods" }, release.foods.map(tile)));
-  box.oninput = () => { const q = plain(box.value.trim()), a = release.foods.filter(f => plain(t(f.name)).includes(q)); rest.hidden = !!q;
+  box.oninput = () => { const q = plain(box.value.trim()), a = release.foods.filter(f => plain(t(f.name)).includes(q)).concat(release.foods.filter(f => !plain(t(f.name)).includes(q) && f.also && plain(t(f.also)).includes(q))); rest.hidden = !!q;
     found.replaceChildren(...(!q ? [] : a.length ? [h("ul", { className: "list foods" }, a.map(tile))] : [p("We don't have this food yet. Try a shorter word.")])); };
   return ["Know your groceries", h("h1", {}, h("label", { htmlFor: "find", className: "title" }, "Which food?")), box, found, rest,
     h("h2", {}, "At home"),
@@ -221,17 +221,17 @@ async function myPrices() {
     any && p(h("button", { type: "button", onclick: () => { if (confirm("Delete all your prices, your kitchen and your list? This cannot be undone.")) { mine.clear(); again(); } } }, "Delete everything"))];
 }
 
-function food(d) {
-  const [x, where] = pick(d.price), name = t(d.name);
+async function food(d) {
+  const [x, where] = pick(d.price), name = t(d.name), stores = !x && d.types && (await productsOf(d)).files, seen = stores && stores.offers.by_weight?.length && stores;     // no official price: show the stores' prices
   return [name, h("h1", {}, name),
-    x ? h("p", { className: "big" }, `${money(x.average)} for ${t(d.pack.label)}, on average, in ${where} in ${when(x.month)}.`) : noData("the average price of this food"),
+    x ? h("p", { className: "big" }, `${money(x.average)} for ${t(d.pack.label)}, on average, in ${where} in ${when(x.month)}.`) : seen ? weights(d, seen) : noData("the average price of this food"),
     x && d.pack.loose && p(`That is the same as ${both(x.average, d.pack.amount)[0]}.`),
     x && old(x.month) && p("This price is old. Prices may have changed."),
     x && kindsNote(d),
     trend(d) ? p(trend(d)) : x && p("We don't know how much this price changed: there is no official index for this food."), notes(d), seenBox(d),
     h("ul", { className: "list" },
       x && h("li", {}, h("a", { href: `#/food/${d.id}/compare`, className: "btn main" }, "🏷️ Compare with the price I see")),
-      d.types && h("li", {}, h("a", { href: `#/food/${d.id}/types`, className: x ? "btn" : "btn main" }, d.product_files.length > 1 ? "🔎 Choose a type or brand" : "🔎 Compare types")),
+      d.types && !seen && h("li", {}, h("a", { href: `#/food/${d.id}/types`, className: x ? "btn" : "btn main" }, d.product_files.length > 1 ? "🔎 Choose a type or brand" : "🔎 Compare types")),
       d.nutrition && h("li", {}, link(`#/food/${d.id}/inside`, x ? "🥄 What do I get for my money?" : "🥄 What is in it?")),
       Object.keys(d.movement).length > 0 && h("li", {}, link(`#/food/${d.id}/history`, "📈 Did the price go up?")))];
 }
@@ -316,12 +316,16 @@ const helpBox = p => h("div", { className: "box" }, h("h2", {}, "🤝 Help keep 
   h("ul", { className: "list" }, h("li", {}, away(`${OPEN}/prices/add/single?code=${P2.barcode(p.code)}`, "💲 Add the price you saw")),
     h("li", {}, p.label || p.unsure ? away(`${OFF}/product/${P2.barcode(p.code)}`, "🏷️ See or fix the label") : away(`${OFF}/cgi/product.pl`, "🏷️ Add the missing label"))),
   !p.label && !p.unsure && h("p", {}, "They will ask for the barcode: ", h("strong", {}, P2.barcode(p.code)), "."), h("p", { className: "small" }, link("#/help", "What to know before you add something", "")));
+/** Usual price for 1 kg of each type, for food without barcodes. Packs only: one column. */
+function weights(d, files) {
+  const w = files.offers.by_weight, get = (id, how) => { const x = w.find(x => x.type === id && x.how === how); return x ? money(x.per_kg) : "We don't know"; }, best = id => Math.min(...w.filter(x => x.type === id).map(x => x.per_kg));
+  const packs = w.every(x => x.how === "pack"), hows = packs ? ["pack"] : ["loose", "bag"];
+  return [p("Price for 1 kg, lowest first."), table(["Type", ...(packs ? ["For 1 kg"] : ["Loose", "In a bag"])], [...d.types].sort((a, b) => best(a.id) - best(b.id)).map(x => [t(x.name), ...hows.map(how => get(x.id, how))]), packs ? "" : "three"),
+    h("p", { className: "small" }, online(files), " Middle price of at least 3 stores."), d.types.length > 1 && p("We don't know how the nutrition differs between types."), source(files.offers.source)];
+}
 function types(d) {
   const name = t(d.name); return productsOf(d).then(({ files, all }) => {
-    const w = files.offers.by_weight;
-    if (w) { const get = (id, how) => { const x = w.find(x => x.type === id && x.how === how); return x ? money(x.per_kg) : "We don't know"; }, best = id => Math.min(...w.filter(x => x.type === id).map(x => x.per_kg));
-      return [`Types of ${name.toLowerCase()}`, h("h1", {}, `Types of ${name.toLowerCase()}`), p("Price for 1 kg, lowest first."), table(["Type", "Loose", "In a bag"], [...d.types].sort((a, b) => best(a.id) - best(b.id)).map(x => [t(x.name), get(x.id, "loose"), get(x.id, "bag")]), "three"),
-        h("p", { className: "small" }, online(files), " Middle price of at least 3 stores."), p("We don't know how the nutrition differs between types."), source(files.offers.source)]; }
+    if (files.offers.by_weight) return [`Types of ${name.toLowerCase()}`, h("h1", {}, `Types of ${name.toLowerCase()}`), weights(d, files)];
     return [`Types of ${name.toLowerCase()}`, h("h1", {}, `${name}: which type?`), h("ul", { className: "list" }, d.types.map(x => [x, all.filter(p => p.type === x.id).length]).sort(([a, n], [b, m]) => (a.id === "other") - (b.id === "other") || m - n).map(([x, n]) => h("li", {}, link(`#/food/${d.id}/type/${x.id}`, `${t(x.name)} (${n})`))), h("li", {}, link(`#/food/${d.id}/type/all`, `All types (${all.length})`))),
       h("p", { className: "small" }, "We sort products by the words in their name. The ingredients on the pack tell you more."), missing(d)]; });
 }

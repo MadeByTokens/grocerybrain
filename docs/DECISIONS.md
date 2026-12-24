@@ -37,6 +37,8 @@ Newest last. "Owner" = decided or asked for by the project owner. "Proposed" = i
 | 30 | The public repository starts with one clean commit; test site hidden from search engines | Owner | Early notes stay private; a real launch needs French |
 | 31 | Types and brands for packaged food, one file per source, joined by barcode | Owner | Nutrition cannot be compared without them; each source has its own licence |
 | 32 | Open Food Facts is the main source for products, and we send people there to add prices and labels | Owner | Do not redo their work; what people add helps everyone |
+| 33 | Cover Health Canada's National Nutritious Food Basket (2019), checked by a test; sections like a supermarket's aisles | Owner asked for a standard basket and aisles; this list and these sections are proposed | An official list, not our taste: [source](https://www.canada.ca/en/health-canada/services/food-nutrition/food-nutrition-surveillance/national-nutritious-food-basket/contents.html), read 2026-12-24 |
+| 34 | Food without an official average price (fresh spinach, white fish, oats, ground turkey, beef round roast, dinner rolls) shows usual online store prices by type | Proposed | Better than leaving it out; the page says where the prices come from |
 
 ## Corrections to things said earlier
 - **Project Hammer does state terms.** We first noted "no licence, ask permission". Its

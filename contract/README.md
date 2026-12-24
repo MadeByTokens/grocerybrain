@@ -24,7 +24,7 @@ else, change `DATA_URL` in [`frontend/config.js`](../frontend/config.js).
 | `languages` | Languages every text has, e.g. `["en"]` |
 | `regions[]` | `id`, `name` (by language) |
 | `groups[]` | Optional: `id`, `name` (by language), `picture`, in the order to show |
-| `foods[]` | `id`, `name` (by language), `picture` (emoji), `has_price`, optional `group` |
+| `foods[]` | `id`, `name` (by language), `picture` (emoji), `has_price`, optional `group`, optional `also` (by language): other words people may search for |
 | `sources{}` | By id: `name`, `url`, `licence`, `credit`, `data_until` (`YYYY-MM`, or null) |
 | `files{}` | Every other file: `sha256` |
 
@@ -58,7 +58,7 @@ One file per source, because each has its own licence: never merge them. Join th
 | in labels | `per_100g{}` as in foods, `changed` (when the label was last edited), optional `left_out` (true when we dropped a number that looks wrong) |
 | `unsure[]` (labels) | Barcodes the source has, but without numbers we can use |
 | in seen | `prices[]`, newest first: `price`, `sale`, `store`, `city`, `day`, `link` |
-| `by_weight[]` (offers) | Loose food without brands: `type`, `how` (`loose` or `bag`), `per_kg`, `stores` (how many, at least 3) |
+| `by_weight[]` (offers) | Loose food without brands: `type`, `how` (`loose`, `bag`, or `pack` when we do not tell them apart), `per_kg`, `stores` (how many, at least 3) |
 
 ## Rules
 - Every number has a source and a month. Missing means missing: null or absent.

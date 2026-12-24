@@ -1,11 +1,12 @@
 # Status and handoff
 
-Last updated 2026-12-23. **Read this first when picking the work up again**, then [PLAN.md](PLAN.md).
+Last updated 2026-12-24. **Read this first when picking the work up again**, then [PLAN.md](PLAN.md).
 
 ## Where we are
 - Steps done: market research, plan, and step 1 (data check, [report](STEP1_REPORT.md)).
 - The project has two parts joined by a [data contract](../contract/README.md): [frontend](../frontend/README.md) and
-  [backend](../backend/README.md). A first working website with 50 foods runs locally.
+  [backend](../backend/README.md). The website has 106 foods in 17 sections and covers all 61
+  foods of the National Nutritious Food Basket (`python3 backend/scripts/catalog.py` checks it).
 - Test site: <https://www.madebytokens.com/grocerybrain/>, hidden from search engines while it is a test. Every push to `main` that
   changes `frontend/` publishes it.
 - The history before the public version is kept in `private/` on the maintainer's computer, out of git: **needs a backup**.
@@ -45,6 +46,7 @@ already opened work; other foods do not.
 4. Whether to draft messages to Lowtein, Project Hammer and Open Prices. Nothing has been sent.
 
 ## Known gaps
+- Fresh spinach, white fish, oats, ground turkey, beef round roasts and dinner rolls have only online prices, mostly around Toronto, so the kitchen check cannot use them.
 - Legal points come from one research report: get a lawyer's view. Quebec's privacy law is unresolved.
 - Swap groups, printable sheets, French texts and the "high in" limits are not made yet.
 - Not tested: other cities, in-store against online prices, whether people understand the wording.

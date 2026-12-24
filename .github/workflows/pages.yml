@@ -9,11 +9,12 @@ concurrency: { group: pages, cancel-in-progress: false }
 jobs:
   publish:
     runs-on: ubuntu-latest
-    environment: { name: github-pages, url: "${{ steps.deploy.outputs.page_url }}" }
+    environment: { name: github-pages, url: "${{ steps.deploy.outputs.page_url || steps.retry.outputs.page_url }}" }
     steps:
       - uses: actions/checkout@v4
       - run: python3 backend/scripts/check_release.py frontend/data
       - run: python3 backend/tests/test_check_release.py
+      - run: python3 backend/tests/test_catalog.py
       - run: node frontend/tests/kitchen.test.mjs
       - run: node frontend/tests/packs.test.mjs
       - run: node frontend/tests/products.test.mjs
@@ -23,4 +24,11 @@ jobs:
       - uses: actions/upload-pages-artifact@v3
         with: { path: frontend }
       - id: deploy
+        uses: actions/deploy-pages@v4
+        continue-on-error: true
+      # GitHub sometimes cannot find the upload of a second ago ("No artifacts named github-pages"): wait and try once more
+      - if: steps.deploy.outcome == 'failure'
+        run: sleep 30
+      - id: retry
+        if: steps.deploy.outcome == 'failure'
         uses: actions/deploy-pages@v4

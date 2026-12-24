@@ -18,6 +18,14 @@ data/raw/openfoodfacts/kinds/sliced-breads.json,334890,2026-12-23,0a2a1e7da41c59
 data/raw/openfoodfacts/labels.json,583699,2026-12-23,cac4803e634a76863f01a144537629ba29d139bdfed0b5f4399a6e19b5bf00b7
 data/raw/openprices/cad-prices.json,3284990,2026-12-23,d180fb186cb25a4176e1ba1ba0e4c37fbb83c471c8da124b74d204c0f8e96c01
 data/raw/openprices/canada.json,3321676,2026-12-23,df0563fcc84ab5ab62328f25236628ad33455142d66f74f75dba4bbd162f7740
+data/raw/other-prices/18100002-eng.zip,113650,2026-12-24,71c98ba6d470b82f0f739224387b1c0aeb4be1cedc34c0c9483f64effe141b5d
+data/raw/other-prices/aafc-031N-2026-chicken.xlsx,28558,2026-12-24,daab37ce8ee791d6eeddc767e7b2e8224259dd97513941cb6d689b45e4860d13
+data/raw/other-prices/aafc-031N-2026-duck.xlsx,9196,2026-12-24,2c1bb86c102f0a9011e224873be692b6fb53ccce39e077be68a1a5b95ac67e71
+data/raw/other-prices/aafc-031N-2026-eggs.xlsx,19826,2026-12-24,320395027ae45a71ef90047e7ea8c4d1a352dad3669fdcb30df8d3b8d2e27cc3
+data/raw/other-prices/aafc-031N-2026-pork.xlsx,18422,2026-12-24,0a1c1c160ac4907949f32a17d65f600c5351e60549fa346323ab4dc0eb1c361a
+data/raw/other-prices/aafc-031N-2026-turkey.xlsx,21490,2026-12-24,f28677d525cf9142d363695fa2cc67388408ef9c21959e69ff858bb826ead246
+data/raw/other-prices/nl-food-pricing-2020-2021.xlsx,432636,2026-12-24,10d3ce70680a40ba4877e6f37d5bcb0bcbaa6be137c52c60afbccfab0a21cd2d
+data/raw/other-prices/nunavut-food-price-survey-2025.pdf,1100280,2026-12-24,f9d77d460ab9d7a4fad23722bd82a1e911f03a12b8dece4297b85bb3d248c27b
 data/raw/research-agents/dl/ar.txt,103903,2026-12-23,953cdea45352e92524e094be853af9add6d3b5975b00c8dffbfb18f1d424987f
 data/raw/research-agents/dl/get.sh,733,2026-12-23,c98b18ab72ae005620bc4dfb7d98443dc9fb4584f043e4c1bae9f951ceb67c4e
 data/raw/research-agents/dl/page.html,14327,2026-12-23,f10e2fb0b3d13a2e061315606d4946d6c6d69a908ef029f65506f1d29077ec8c

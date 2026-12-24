@@ -22,7 +22,7 @@ def products(new, i, d, src, text, need):
             if part == "seen": need(x["prices"] and all(num(s["price"]) and 0 < s["price"] < 200 and DAY.match(s["day"]) and s["link"].startswith("https://prices.openfoodfacts.org/") for s in x["prices"]), f"{v}: price, day or link")
             if part == "labels": need(set(x["per_100g"]) == set(NUTRIENTS) and all(n is None or num(n) and 0 <= n <= NUTRIENTS[k] for k, n in x["per_100g"].items()), f"{v}: nutrition")
         need(all(CODE.match(c) and c not in codes for c in D.get("unsure", [])), f"{w}: unsure barcodes")
-        for x in D.get("by_weight", []): need(x["type"] in kinds and x["how"] in ("loose", "bag") and num(x["per_kg"]) and 0 < x["per_kg"] < 100 and x["stores"] >= 3, f"{w}: price for 1 kg of {x['type']}")
+        for x in D.get("by_weight", []): need(x["type"] in kinds and x["how"] in ("loose", "bag", "pack") and num(x["per_kg"]) and 0 < x["per_kg"] < 100 and x["stores"] >= 3, f"{w}: price for 1 kg of {x['type']}")
         total += len(D.get("by_weight", []))
     return total
 
@@ -41,7 +41,7 @@ def check(new, old=None, today=None):
         for x in R["regions"] + R["foods"]: need(text(x["name"]), f"{x['id']}: name missing in a language")
         groups = {g["id"] for g in R.get("groups", [])}
         for g in R.get("groups", []): need(text(g["name"]), f"group {g['id']}: name")
-        for f in R["foods"]: need(not groups or f.get("group") in groups, f"{f['id']}: unknown group")
+        for f in R["foods"]: need(not groups or f.get("group") in groups, f"{f['id']}: unknown group"); need("also" not in f or text(f["also"]), f"{f['id']}: other words")
         for k, s in src.items(): need(all(s.get(a) for a in ("name", "url", "licence")), f"source {k}: name, url or licence missing")
         y, m = map(int, src["prices"]["data_until"].split("-")); need((today - dt.date(y, m, 1)).days <= MAX_AGE + 31, "newest prices are too old")
         found = {p.relative_to(new).as_posix() for p in new.rglob("*") if p.is_file()} - {"release.json"}

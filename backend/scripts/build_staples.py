@@ -3,12 +3,12 @@
 Inputs (data/raw/, not in git): 18100245-eng.zip and 18100004-eng.zip from Statistics Canada. Nutrition: Canadian Nutrient
 File API. Output: data/staples/<id>.json and index.json.   Run: python3 -I backend/scripts/build_staples.py
 """
-import collections as C, csv, hashlib, io, json, pathlib, statistics as st, time, urllib.request, zipfile
+import collections as C, csv, hashlib, io, json, pathlib, statistics as st, sys, time, urllib.request, zipfile
 from concurrent.futures import ThreadPoolExecutor
 ROOT = pathlib.Path(__file__).resolve().parents[2]; RAW = ROOT / "data/raw"; OUT = ROOT / "data/staples"
 AVG, CPI = RAW / "18100245-eng.zip", RAW / "18100004-eng.zip"
-with open(ROOT / "backend/foods.csv", encoding="utf-8") as f:       # one line per food: add a food there
-    FOODS = {r["id"]: (r["statcan_price"] or None, r["statcan_index"] or None, int(r["nutrient_code"] or 0)) for r in csv.DictReader(f)}
+sys.path.insert(0, str(ROOT / "backend/scripts")); from catalog import load     # the food list: backend/foods.csv
+FOODS = {i: (r["statcan_price"] or None, r["statcan_index"] or None, int(r["nutrient_code"] or 0)) for i, r in load()[0].items()}
 NUT = {"Energy (kcal)": "energy_kcal", "Protein": "protein_g", "Fibre, total dietary": "fibre_g", "Sugars, total": "sugars_g",
        "Fatty acids, saturated, total": "saturated_fat_g", "Sodium, Na": "sodium_mg"}
 API = "https://food-nutrition.canada.ca/api/canadian-nutrient-file/"
@@ -36,7 +36,9 @@ def main():
         c = ex.submit(table, CPI, "Products and product groups", {f[1] for f in FOODS.values()})
         names = ex.submit(get, "food/?lang=en&type=json"); avg, cpi, foods = a.result(), c.result(), names.result()
     OUT.mkdir(parents=True, exist_ok=True); index = {}
-    by_code = {x["food_code"]: x for x in foods}; code = {fid: by_code[f[2]] if f[2] else None for fid, f in FOODS.items()}
+    by_code = {x["food_code"]: x for x in foods}; wrong = [i for i, f in FOODS.items() if f[2] and f[2] not in by_code]
+    if wrong: raise SystemExit(f"nutrient_code not in the Canadian Nutrient File, check backend/foods.csv: {wrong}")
+    code = {fid: by_code[f[2]] if f[2] else None for fid, f in FOODS.items()}
     lost = [fid for fid, (p, c, _) in FOODS.items() if p and not avg.get(p) or c and not cpi.get(c)]
     if lost: raise SystemExit(f"names not found at Statistics Canada, check backend/foods.csv: {lost}")
     def nutrition(fid):

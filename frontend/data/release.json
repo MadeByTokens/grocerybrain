@@ -1,6 +1,6 @@
 {
  "contract": 1,
- "release": "2026-12-23",
+ "release": "2026-12-24",
  "languages": [
   "en"
  ],
@@ -9,6 +9,12 @@
    "id": "canada",
    "name": {
     "en": "Canada"
+   }
+  },
+  {
+   "id": "newfoundland-and-labrador",
+   "name": {
+    "en": "Newfoundland and Labrador"
    }
   },
   {
@@ -72,12 +78,6 @@
    }
   },
   {
-   "id": "newfoundland-and-labrador",
-   "name": {
-    "en": "Newfoundland and Labrador"
-   }
-  },
-  {
    "id": "northwest-territories",
    "name": {
     "en": "Northwest Territories"
@@ -100,96 +100,112 @@
    "picture": "🥕"
   },
   {
-   "id": "dairy",
+   "id": "salads",
    "name": {
-    "en": "Milk, eggs and butter"
+    "en": "Salads and leafy greens"
    },
-   "picture": "🥛"
+   "picture": "🥗"
   },
   {
    "id": "meat",
    "name": {
-    "en": "Meat, fish and tofu"
+    "en": "Beef and pork"
+   },
+   "picture": "🥩"
+  },
+  {
+   "id": "poultry",
+   "name": {
+    "en": "Chicken and turkey"
    },
    "picture": "🍗"
   },
   {
-   "id": "grains",
+   "id": "fish",
    "name": {
-    "en": "Bread, rice and pasta"
+    "en": "Fish and seafood"
+   },
+   "picture": "🐟"
+  },
+  {
+   "id": "dairy",
+   "name": {
+    "en": "Milk, cheese and eggs"
+   },
+   "picture": "🥛"
+  },
+  {
+   "id": "plant-based",
+   "name": {
+    "en": "Tofu and plant-based"
+   },
+   "picture": "🌱"
+  },
+  {
+   "id": "bakery",
+   "name": {
+    "en": "Bread"
    },
    "picture": "🍞"
   },
   {
-   "id": "cupboard",
+   "id": "breakfast",
    "name": {
-    "en": "Cans and cupboard"
+    "en": "Cereal and spreads"
+   },
+   "picture": "🥣"
+  },
+  {
+   "id": "pasta-rice",
+   "name": {
+    "en": "Pasta, rice and dried beans"
+   },
+   "picture": "🍝"
+  },
+  {
+   "id": "cans",
+   "name": {
+    "en": "Canned food"
    },
    "picture": "🥫"
   },
   {
+   "id": "baking",
+   "name": {
+    "en": "Baking and oils"
+   },
+   "picture": "🌾"
+  },
+  {
+   "id": "sauces",
+   "name": {
+    "en": "Sauces and dressings"
+   },
+   "picture": "🍅"
+  },
+  {
+   "id": "snacks",
+   "name": {
+    "en": "Cookies, crackers and nuts"
+   },
+   "picture": "🍪"
+  },
+  {
+   "id": "drinks",
+   "name": {
+    "en": "Coffee, tea and juice"
+   },
+   "picture": "☕"
+  },
+  {
    "id": "frozen",
    "name": {
-    "en": "Frozen"
+    "en": "Frozen food"
    },
    "picture": "❄️"
   }
  ],
  "foods": [
-  {
-   "id": "milk",
-   "name": {
-    "en": "Milk"
-   },
-   "picture": "🥛",
-   "group": "dairy",
-   "has_price": true
-  },
-  {
-   "id": "eggs",
-   "name": {
-    "en": "Eggs"
-   },
-   "picture": "🥚",
-   "group": "dairy",
-   "has_price": true
-  },
-  {
-   "id": "butter",
-   "name": {
-    "en": "Butter"
-   },
-   "picture": "🧈",
-   "group": "dairy",
-   "has_price": true
-  },
-  {
-   "id": "cheese",
-   "name": {
-    "en": "Cheese (block)"
-   },
-   "picture": "🧀",
-   "group": "dairy",
-   "has_price": true
-  },
-  {
-   "id": "yogurt",
-   "name": {
-    "en": "Yogurt"
-   },
-   "picture": "🥣",
-   "group": "dairy",
-   "has_price": true
-  },
-  {
-   "id": "margarine",
-   "name": {
-    "en": "Margarine"
-   },
-   "picture": "🧈",
-   "group": "dairy",
-   "has_price": true
-  },
   {
    "id": "apples",
    "name": {
@@ -252,6 +268,42 @@
    "picture": "🥑",
    "group": "fruit",
    "has_price": true
+  },
+  {
+   "id": "lemons",
+   "name": {
+    "en": "Lemons"
+   },
+   "picture": "🍋",
+   "group": "fruit",
+   "has_price": true,
+   "also": {
+    "en": "citrus"
+   }
+  },
+  {
+   "id": "limes",
+   "name": {
+    "en": "Limes"
+   },
+   "picture": "🍋‍🟩",
+   "group": "fruit",
+   "has_price": true,
+   "also": {
+    "en": "citrus"
+   }
+  },
+  {
+   "id": "cantaloupe",
+   "name": {
+    "en": "Cantaloupe"
+   },
+   "picture": "🍈",
+   "group": "fruit",
+   "has_price": true,
+   "also": {
+    "en": "melon"
+   }
   },
   {
    "id": "potatoes",
@@ -344,15 +396,6 @@
    "has_price": true
   },
   {
-   "id": "lettuce",
-   "name": {
-    "en": "Lettuce (romaine)"
-   },
-   "picture": "🥗",
-   "group": "vegetables",
-   "has_price": true
-  },
-  {
    "id": "mushrooms",
    "name": {
     "en": "Mushrooms"
@@ -362,31 +405,64 @@
    "has_price": true
   },
   {
-   "id": "chicken-breast",
+   "id": "squash",
    "name": {
-    "en": "Chicken breast"
+    "en": "Squash"
    },
-   "picture": "🍗",
-   "group": "meat",
-   "has_price": true
+   "picture": "🎃",
+   "group": "vegetables",
+   "has_price": true,
+   "also": {
+    "en": "butternut pumpkin"
+   }
   },
   {
-   "id": "chicken-thighs",
+   "id": "lettuce",
    "name": {
-    "en": "Chicken thighs"
+    "en": "Lettuce (romaine)"
    },
-   "picture": "🍗",
-   "group": "meat",
-   "has_price": true
+   "picture": "🥗",
+   "group": "salads",
+   "has_price": true,
+   "also": {
+    "en": "salad"
+   }
   },
   {
-   "id": "whole-chicken",
+   "id": "iceberg-lettuce",
    "name": {
-    "en": "Whole chicken"
+    "en": "Lettuce (iceberg)"
    },
-   "picture": "🐔",
-   "group": "meat",
-   "has_price": true
+   "picture": "🥬",
+   "group": "salads",
+   "has_price": true,
+   "also": {
+    "en": "salad"
+   }
+  },
+  {
+   "id": "salad-greens",
+   "name": {
+    "en": "Salad greens (washed)"
+   },
+   "picture": "🥗",
+   "group": "salads",
+   "has_price": true,
+   "also": {
+    "en": "spring mix baby lettuce"
+   }
+  },
+  {
+   "id": "spinach",
+   "name": {
+    "en": "Spinach (fresh)"
+   },
+   "picture": "🍃",
+   "group": "salads",
+   "has_price": false,
+   "also": {
+    "en": "salad greens leaves"
+   }
   },
   {
    "id": "ground-beef",
@@ -395,7 +471,70 @@
    },
    "picture": "🥩",
    "group": "meat",
-   "has_price": true
+   "has_price": true,
+   "also": {
+    "en": "mince hamburger"
+   }
+  },
+  {
+   "id": "stewing-beef",
+   "name": {
+    "en": "Stewing beef"
+   },
+   "picture": "🥩",
+   "group": "meat",
+   "has_price": true,
+   "also": {
+    "en": "stew cubes"
+   }
+  },
+  {
+   "id": "sirloin-steak",
+   "name": {
+    "en": "Beef top sirloin"
+   },
+   "picture": "🥩",
+   "group": "meat",
+   "has_price": true,
+   "also": {
+    "en": "steak roast"
+   }
+  },
+  {
+   "id": "striploin-steak",
+   "name": {
+    "en": "Beef striploin"
+   },
+   "picture": "🥩",
+   "group": "meat",
+   "has_price": true,
+   "also": {
+    "en": "steak new york"
+   }
+  },
+  {
+   "id": "beef-rib",
+   "name": {
+    "en": "Beef rib cuts"
+   },
+   "picture": "🥩",
+   "group": "meat",
+   "has_price": true,
+   "also": {
+    "en": "steak roast rib eye prime rib"
+   }
+  },
+  {
+   "id": "beef-roast",
+   "name": {
+    "en": "Beef roast (round)"
+   },
+   "picture": "🥩",
+   "group": "meat",
+   "has_price": false,
+   "also": {
+    "en": "inside round eye of round sirloin tip hip"
+   }
   },
   {
    "id": "pork-loin",
@@ -407,6 +546,30 @@
    "has_price": true
   },
   {
+   "id": "pork-shoulder",
+   "name": {
+    "en": "Pork shoulder"
+   },
+   "picture": "🥩",
+   "group": "meat",
+   "has_price": true,
+   "also": {
+    "en": "roast pulled pork"
+   }
+  },
+  {
+   "id": "pork-ribs",
+   "name": {
+    "en": "Pork ribs"
+   },
+   "picture": "🍖",
+   "group": "meat",
+   "has_price": true,
+   "also": {
+    "en": "spare ribs"
+   }
+  },
+  {
    "id": "bacon",
    "name": {
     "en": "Bacon"
@@ -416,12 +579,165 @@
    "has_price": true
   },
   {
+   "id": "wieners",
+   "name": {
+    "en": "Wieners (hot dogs)"
+   },
+   "picture": "🌭",
+   "group": "meat",
+   "has_price": true,
+   "also": {
+    "en": "sausages frankfurters"
+   }
+  },
+  {
+   "id": "chicken-breast",
+   "name": {
+    "en": "Chicken breast"
+   },
+   "picture": "🍗",
+   "group": "poultry",
+   "has_price": true
+  },
+  {
+   "id": "chicken-thighs",
+   "name": {
+    "en": "Chicken thighs"
+   },
+   "picture": "🍗",
+   "group": "poultry",
+   "has_price": true
+  },
+  {
+   "id": "chicken-drumsticks",
+   "name": {
+    "en": "Chicken drumsticks"
+   },
+   "picture": "🍗",
+   "group": "poultry",
+   "has_price": true,
+   "also": {
+    "en": "legs"
+   }
+  },
+  {
+   "id": "whole-chicken",
+   "name": {
+    "en": "Whole chicken"
+   },
+   "picture": "🐔",
+   "group": "poultry",
+   "has_price": true
+  },
+  {
+   "id": "ground-turkey",
+   "name": {
+    "en": "Ground turkey"
+   },
+   "picture": "🦃",
+   "group": "poultry",
+   "has_price": false,
+   "also": {
+    "en": "mince"
+   }
+  },
+  {
    "id": "salmon",
    "name": {
     "en": "Salmon"
    },
    "picture": "🐟",
-   "group": "meat",
+   "group": "fish",
+   "has_price": true,
+   "also": {
+    "en": "fish"
+   }
+  },
+  {
+   "id": "white-fish",
+   "name": {
+    "en": "White fish"
+   },
+   "picture": "🐟",
+   "group": "fish",
+   "has_price": false,
+   "also": {
+    "en": "cod haddock sole tilapia basa pollock fillets"
+   }
+  },
+  {
+   "id": "shrimp",
+   "name": {
+    "en": "Shrimp"
+   },
+   "picture": "🦐",
+   "group": "fish",
+   "has_price": true,
+   "also": {
+    "en": "prawns seafood"
+   }
+  },
+  {
+   "id": "milk",
+   "name": {
+    "en": "Milk"
+   },
+   "picture": "🥛",
+   "group": "dairy",
+   "has_price": true
+  },
+  {
+   "id": "eggs",
+   "name": {
+    "en": "Eggs"
+   },
+   "picture": "🥚",
+   "group": "dairy",
+   "has_price": true
+  },
+  {
+   "id": "butter",
+   "name": {
+    "en": "Butter"
+   },
+   "picture": "🧈",
+   "group": "dairy",
+   "has_price": true
+  },
+  {
+   "id": "cheese",
+   "name": {
+    "en": "Cheese (block)"
+   },
+   "picture": "🧀",
+   "group": "dairy",
+   "has_price": true
+  },
+  {
+   "id": "yogurt",
+   "name": {
+    "en": "Yogurt"
+   },
+   "picture": "🥣",
+   "group": "dairy",
+   "has_price": true
+  },
+  {
+   "id": "margarine",
+   "name": {
+    "en": "Margarine"
+   },
+   "picture": "🧈",
+   "group": "dairy",
+   "has_price": true
+  },
+  {
+   "id": "cream",
+   "name": {
+    "en": "Cream"
+   },
+   "picture": "🥛",
+   "group": "dairy",
    "has_price": true
   },
   {
@@ -430,8 +746,56 @@
     "en": "Tofu"
    },
    "picture": "🍲",
-   "group": "meat",
+   "group": "plant-based",
    "has_price": true
+  },
+  {
+   "id": "soy-milk",
+   "name": {
+    "en": "Soy drink"
+   },
+   "picture": "🫘",
+   "group": "plant-based",
+   "has_price": true,
+   "also": {
+    "en": "soy milk beverage"
+   }
+  },
+  {
+   "id": "nut-milk",
+   "name": {
+    "en": "Nut drink"
+   },
+   "picture": "🥜",
+   "group": "plant-based",
+   "has_price": true,
+   "also": {
+    "en": "almond milk cashew beverage"
+   }
+  },
+  {
+   "id": "meatless-burgers",
+   "name": {
+    "en": "Meatless burgers"
+   },
+   "picture": "🍔",
+   "group": "plant-based",
+   "has_price": true,
+   "also": {
+    "en": "veggie vegetarian"
+   }
+  },
+  {
+   "id": "hummus",
+   "name": {
+    "en": "Hummus"
+   },
+   "picture": "🫓",
+   "group": "plant-based",
+   "has_price": true,
+   "also": {
+    "en": "dip chickpeas"
+   }
   },
   {
    "id": "bread",
@@ -439,16 +803,67 @@
     "en": "Bread"
    },
    "picture": "🍞",
-   "group": "grains",
-   "has_price": true
+   "group": "bakery",
+   "has_price": true,
+   "also": {
+    "en": "loaf toast"
+   }
   },
   {
-   "id": "rice",
+   "id": "dinner-rolls",
    "name": {
-    "en": "White rice"
+    "en": "Dinner rolls"
    },
-   "picture": "🍚",
-   "group": "grains",
+   "picture": "🥯",
+   "group": "bakery",
+   "has_price": false,
+   "also": {
+    "en": "buns whole wheat"
+   }
+  },
+  {
+   "id": "pita",
+   "name": {
+    "en": "Flatbread and pita"
+   },
+   "picture": "🫓",
+   "group": "bakery",
+   "has_price": true,
+   "also": {
+    "en": "naan tortilla roti"
+   }
+  },
+  {
+   "id": "cereal",
+   "name": {
+    "en": "Breakfast cereal"
+   },
+   "picture": "🥣",
+   "group": "breakfast",
+   "has_price": true,
+   "also": {
+    "en": "shredded wheat cheerios oat"
+   }
+  },
+  {
+   "id": "oats",
+   "name": {
+    "en": "Rolled oats"
+   },
+   "picture": "🥣",
+   "group": "breakfast",
+   "has_price": false,
+   "also": {
+    "en": "oatmeal porridge"
+   }
+  },
+  {
+   "id": "peanut-butter",
+   "name": {
+    "en": "Peanut butter"
+   },
+   "picture": "🥜",
+   "group": "breakfast",
    "has_price": true
   },
   {
@@ -457,17 +872,53 @@
     "en": "Pasta (dry)"
    },
    "picture": "🍝",
-   "group": "grains",
+   "group": "pasta-rice",
    "has_price": true
   },
   {
-   "id": "flour",
+   "id": "rice",
    "name": {
-    "en": "White flour"
+    "en": "White rice"
    },
-   "picture": "🌾",
-   "group": "grains",
+   "picture": "🍚",
+   "group": "pasta-rice",
    "has_price": true
+  },
+  {
+   "id": "brown-rice",
+   "name": {
+    "en": "Brown rice"
+   },
+   "picture": "🍚",
+   "group": "pasta-rice",
+   "has_price": true,
+   "also": {
+    "en": "whole grain"
+   }
+  },
+  {
+   "id": "lentils",
+   "name": {
+    "en": "Dried lentils"
+   },
+   "picture": "🫘",
+   "group": "pasta-rice",
+   "has_price": true,
+   "also": {
+    "en": "legumes"
+   }
+  },
+  {
+   "id": "dried-beans",
+   "name": {
+    "en": "Dried beans"
+   },
+   "picture": "🫘",
+   "group": "pasta-rice",
+   "has_price": true,
+   "also": {
+    "en": "legumes"
+   }
   },
   {
    "id": "canned-tuna",
@@ -475,8 +926,11 @@
     "en": "Canned tuna"
    },
    "picture": "🥫",
-   "group": "cupboard",
-   "has_price": true
+   "group": "cans",
+   "has_price": true,
+   "also": {
+    "en": "fish"
+   }
   },
   {
    "id": "canned-salmon",
@@ -484,8 +938,11 @@
     "en": "Canned salmon"
    },
    "picture": "🥫",
-   "group": "cupboard",
-   "has_price": true
+   "group": "cans",
+   "has_price": true,
+   "also": {
+    "en": "fish"
+   }
   },
   {
    "id": "canned-tomatoes",
@@ -493,7 +950,7 @@
     "en": "Canned tomatoes"
    },
    "picture": "🥫",
-   "group": "cupboard",
+   "group": "cans",
    "has_price": true
   },
   {
@@ -502,34 +959,70 @@
     "en": "Canned baked beans"
    },
    "picture": "🥫",
-   "group": "cupboard",
+   "group": "cans",
    "has_price": true
   },
   {
-   "id": "lentils",
+   "id": "canned-beans",
    "name": {
-    "en": "Dried lentils"
+    "en": "Canned beans and lentils"
    },
-   "picture": "🫘",
-   "group": "cupboard",
+   "picture": "🥫",
+   "group": "cans",
+   "has_price": true,
+   "also": {
+    "en": "chickpeas kidney black white legumes"
+   }
+  },
+  {
+   "id": "canned-corn",
+   "name": {
+    "en": "Canned corn"
+   },
+   "picture": "🌽",
+   "group": "cans",
    "has_price": true
   },
   {
-   "id": "dried-beans",
+   "id": "canned-peaches",
    "name": {
-    "en": "Dried beans"
+    "en": "Canned peaches"
    },
-   "picture": "🫘",
-   "group": "cupboard",
+   "picture": "🍑",
+   "group": "cans",
+   "has_price": true,
+   "also": {
+    "en": "fruit"
+   }
+  },
+  {
+   "id": "canned-pears",
+   "name": {
+    "en": "Canned pears"
+   },
+   "picture": "🍐",
+   "group": "cans",
+   "has_price": true,
+   "also": {
+    "en": "fruit"
+   }
+  },
+  {
+   "id": "canned-soup",
+   "name": {
+    "en": "Canned soup"
+   },
+   "picture": "🍲",
+   "group": "cans",
    "has_price": true
   },
   {
-   "id": "peanut-butter",
+   "id": "flour",
    "name": {
-    "en": "Peanut butter"
+    "en": "White flour"
    },
-   "picture": "🥜",
-   "group": "cupboard",
+   "picture": "🌾",
+   "group": "baking",
    "has_price": true
   },
   {
@@ -538,7 +1031,151 @@
     "en": "White sugar"
    },
    "picture": "🥄",
-   "group": "cupboard",
+   "group": "baking",
+   "has_price": true
+  },
+  {
+   "id": "vegetable-oil",
+   "name": {
+    "en": "Vegetable oil"
+   },
+   "picture": "🫗",
+   "group": "baking",
+   "has_price": true,
+   "also": {
+    "en": "cooking oil"
+   }
+  },
+  {
+   "id": "canola-oil",
+   "name": {
+    "en": "Canola oil"
+   },
+   "picture": "🫗",
+   "group": "baking",
+   "has_price": true,
+   "also": {
+    "en": "cooking oil"
+   }
+  },
+  {
+   "id": "olive-oil",
+   "name": {
+    "en": "Olive oil"
+   },
+   "picture": "🫒",
+   "group": "baking",
+   "has_price": true,
+   "also": {
+    "en": "cooking oil"
+   }
+  },
+  {
+   "id": "pasta-sauce",
+   "name": {
+    "en": "Pasta sauce"
+   },
+   "picture": "🍝",
+   "group": "sauces",
+   "has_price": true,
+   "also": {
+    "en": "spaghetti tomato"
+   }
+  },
+  {
+   "id": "ketchup",
+   "name": {
+    "en": "Ketchup"
+   },
+   "picture": "🍅",
+   "group": "sauces",
+   "has_price": true
+  },
+  {
+   "id": "mayonnaise",
+   "name": {
+    "en": "Mayonnaise"
+   },
+   "picture": "🥚",
+   "group": "sauces",
+   "has_price": true
+  },
+  {
+   "id": "salad-dressing",
+   "name": {
+    "en": "Salad dressing"
+   },
+   "picture": "🥗",
+   "group": "sauces",
+   "has_price": true,
+   "also": {
+    "en": "vinaigrette"
+   }
+  },
+  {
+   "id": "salsa",
+   "name": {
+    "en": "Salsa"
+   },
+   "picture": "🌶️",
+   "group": "sauces",
+   "has_price": true
+  },
+  {
+   "id": "crackers",
+   "name": {
+    "en": "Crackers"
+   },
+   "picture": "🍘",
+   "group": "snacks",
+   "has_price": true,
+   "also": {
+    "en": "crisp bread"
+   }
+  },
+  {
+   "id": "cookies",
+   "name": {
+    "en": "Cookies"
+   },
+   "picture": "🍪",
+   "group": "snacks",
+   "has_price": true,
+   "also": {
+    "en": "biscuits"
+   }
+  },
+  {
+   "id": "almonds",
+   "name": {
+    "en": "Almonds"
+   },
+   "picture": "🌰",
+   "group": "snacks",
+   "has_price": true,
+   "also": {
+    "en": "nuts"
+   }
+  },
+  {
+   "id": "peanuts",
+   "name": {
+    "en": "Peanuts"
+   },
+   "picture": "🥜",
+   "group": "snacks",
+   "has_price": true,
+   "also": {
+    "en": "nuts"
+   }
+  },
+  {
+   "id": "sunflower-seeds",
+   "name": {
+    "en": "Sunflower seeds"
+   },
+   "picture": "🌻",
+   "group": "snacks",
    "has_price": true
   },
   {
@@ -547,7 +1184,34 @@
     "en": "Ground coffee"
    },
    "picture": "☕",
-   "group": "cupboard",
+   "group": "drinks",
+   "has_price": true
+  },
+  {
+   "id": "tea",
+   "name": {
+    "en": "Tea bags"
+   },
+   "picture": "🫖",
+   "group": "drinks",
+   "has_price": true
+  },
+  {
+   "id": "orange-juice",
+   "name": {
+    "en": "Orange juice"
+   },
+   "picture": "🧃",
+   "group": "drinks",
+   "has_price": true
+  },
+  {
+   "id": "apple-juice",
+   "name": {
+    "en": "Apple juice"
+   },
+   "picture": "🧃",
+   "group": "drinks",
    "has_price": true
   },
   {
@@ -575,7 +1239,10 @@
    },
    "picture": "🍟",
    "group": "frozen",
-   "has_price": true
+   "has_price": true,
+   "also": {
+    "en": "chips"
+   }
   },
   {
    "id": "chicken-nuggets",
@@ -585,6 +1252,63 @@
    "picture": "🍗",
    "group": "frozen",
    "has_price": false
+  },
+  {
+   "id": "frozen-spinach",
+   "name": {
+    "en": "Frozen spinach"
+   },
+   "picture": "🍃",
+   "group": "frozen",
+   "has_price": true
+  },
+  {
+   "id": "frozen-broccoli",
+   "name": {
+    "en": "Frozen broccoli"
+   },
+   "picture": "🥦",
+   "group": "frozen",
+   "has_price": true
+  },
+  {
+   "id": "frozen-green-beans",
+   "name": {
+    "en": "Frozen green beans"
+   },
+   "picture": "🫛",
+   "group": "frozen",
+   "has_price": true
+  },
+  {
+   "id": "frozen-corn",
+   "name": {
+    "en": "Frozen corn"
+   },
+   "picture": "🌽",
+   "group": "frozen",
+   "has_price": true
+  },
+  {
+   "id": "frozen-strawberries",
+   "name": {
+    "en": "Frozen strawberries"
+   },
+   "picture": "🍓",
+   "group": "frozen",
+   "has_price": true,
+   "also": {
+    "en": "berries fruit"
+   }
+  },
+  {
+   "id": "frozen-pizza",
+   "name": {
+    "en": "Frozen pizza"
+   },
+   "picture": "🍕",
+   "group": "frozen",
+   "has_price": true
   }
  ],
  "sources": {
@@ -678,25 +1402,25 @@
    "sha256": "7f4721f592fac7e711e6d43e8f1dc899b0d710ecb790cf31ad8b9bafec5bf4a1"
   },
   "offers/apples.json": {
-   "sha256": "8d2efd1607c1d384ba9617ec15d0c8e294a9a151f9dce6f506195f38bf730369"
+   "sha256": "62ab1fb5b9d76ef39bd875c8ed92513de0d2836bf51873d3572ea003791bdb2c"
   },
-  "foods/milk.json": {
-   "sha256": "3d4c117264bd8f555efeb1691c2036468babb4efec9d5074489f5085bdb31e67"
+  "offers/spinach.json": {
+   "sha256": "5dfcad7d2b500622dc67ad745e7c334b78dd1784d89d1a3228f1f8ad3bfb4b61"
   },
-  "foods/eggs.json": {
-   "sha256": "eff553ff8bd4e68f0de5c66dd081c9636a941e1e62bf1476d7b6dc476a756d45"
+  "offers/white-fish.json": {
+   "sha256": "a7f3b11d3c5b61e2354f67e99c33c3bb704c9bdef41b2aab916f84ce19e7eee3"
   },
-  "foods/butter.json": {
-   "sha256": "e200cdd0ffdac461c0c30af5e361260779394005d48bf10437aed7ac7c052c2e"
+  "offers/oats.json": {
+   "sha256": "9c889a4431ad9d28286b52563c2edd277c79b99825313a8cf57e2e970201d5a2"
   },
-  "foods/cheese.json": {
-   "sha256": "7c0b8ba6188445915b0cce1bc500219de56f123a87be75cf5e7c16873012daea"
+  "offers/ground-turkey.json": {
+   "sha256": "359b951a74163c217d870880503c45b818854da44530bbd90e1c9fb0f8e56538"
   },
-  "foods/yogurt.json": {
-   "sha256": "be38e8d70a24ad595860798d8390a94514297e2067807d2ef485d09b9959cf23"
+  "offers/beef-roast.json": {
+   "sha256": "a49d0df45a6336bc9973efa2105cf2e181d2dbc95d71034f74b62460468e19bb"
   },
-  "foods/margarine.json": {
-   "sha256": "c37f7f6baba2b5db9813f00b3ced6754e908cc5405b6dd4d1a983fe600f73ada"
+  "offers/dinner-rolls.json": {
+   "sha256": "3602d5b49849774977df46f9d7c3400d06016d3a695cefae152e10cbf9ab0099"
   },
   "foods/apples.json": {
    "sha256": "92627f237c1c7683a942bb5e6129984be2432289e662a623e2686458f791ce63"
@@ -718,6 +1442,15 @@
   },
   "foods/avocados.json": {
    "sha256": "c5531a74f1855530c2a7bfe85ea0767d2468adabd74abb6ada18d655aaa9c437"
+  },
+  "foods/lemons.json": {
+   "sha256": "9acc651da09f7a53d1863af397d96da908e582211d6c7c0dd703f38ca9652917"
+  },
+  "foods/limes.json": {
+   "sha256": "31c349bbcff80b89ab8305fe963e14aaa8cdd17e3a3b6c235660dbe7fa7b9c17"
+  },
+  "foods/cantaloupe.json": {
+   "sha256": "cc292485c9cdeb24e882f8482ec34cf2b394b929540b1556fc0f2dcf67f31fe5"
   },
   "foods/potatoes.json": {
    "sha256": "47ef91e42bf060755c4234a34ed1b36676aa1e845bea0c1a8d4730a0c9036efb"
@@ -749,11 +1482,56 @@
   "foods/cucumbers.json": {
    "sha256": "ca1568d9464858f3a8ddae014138ef56f11f66d1a0fc651939145a353b505f77"
   },
+  "foods/mushrooms.json": {
+   "sha256": "a5d3e9aa90aeff6fbbc0fb4b54847cedd8f8f27d24feeb84bf5016c8ba8aa9bd"
+  },
+  "foods/squash.json": {
+   "sha256": "a9eee9f2b927ab21b2a9821270b0cc8bb179ea0b052abf8aa66dfce2f5b7e382"
+  },
   "foods/lettuce.json": {
    "sha256": "2277af8ea6e971b5beb785ecef9305ff982cb3cc5217460773791fdb7619d9e8"
   },
-  "foods/mushrooms.json": {
-   "sha256": "a5d3e9aa90aeff6fbbc0fb4b54847cedd8f8f27d24feeb84bf5016c8ba8aa9bd"
+  "foods/iceberg-lettuce.json": {
+   "sha256": "6677cfa581d5041c0d7a2ac2a945e28527fbe8a75290838fa04aa742a1085e69"
+  },
+  "foods/salad-greens.json": {
+   "sha256": "b8b07fb0c16284b334dc8c5327b7d6015065538139b74efab8ab93f7e2109440"
+  },
+  "foods/spinach.json": {
+   "sha256": "458513f09df9c5895afb429a142fb717b7a7c16e1a6bde6d91cdc8bbbf6fdff6"
+  },
+  "foods/ground-beef.json": {
+   "sha256": "e20cbd61717ff03b3e7524240ec814f9640da87fbabcb6e5cc712bdde7931cca"
+  },
+  "foods/stewing-beef.json": {
+   "sha256": "b606cda2aeb2ccdf52ae1a332ab0169f0b086bd12a3f9d1bed6135ef3f6fb89b"
+  },
+  "foods/sirloin-steak.json": {
+   "sha256": "acd417ff9859ec3d177e6cdec08e85585f02ac9fc87418a3dce8f05271264f78"
+  },
+  "foods/striploin-steak.json": {
+   "sha256": "b6c09d19fbc90263cf20de537a9d87ac7c2af707c22cdffbec421a3a9b3fa2d4"
+  },
+  "foods/beef-rib.json": {
+   "sha256": "4bacc90b75b3930d43a5f48ab46226aa75daac7f06deba85cecef69c6afee391"
+  },
+  "foods/beef-roast.json": {
+   "sha256": "e44aba0b46f9ef654cc09698f0ca526140d04a0c56051ba9f71de5e419c19c50"
+  },
+  "foods/pork-loin.json": {
+   "sha256": "59447d0546bcb3b3d569f25311796fa4fd40b12710338210ce41baad354bf61a"
+  },
+  "foods/pork-shoulder.json": {
+   "sha256": "e2e32483516a55a06b32ebe9aa0d0901c74210995ef4e00a0f5281d930a0d9a5"
+  },
+  "foods/pork-ribs.json": {
+   "sha256": "d86021447e0ecaf29bd7c5bf3cbeabe787c5c4a4bb59338bbaf54ae9226af36f"
+  },
+  "foods/bacon.json": {
+   "sha256": "58b6df2950a8251057b1161ffa16b73de9b5ee7b733e4c2641298b2d8bd0503a"
+  },
+  "foods/wieners.json": {
+   "sha256": "446992d3f6b55c3a7c59ae0b5d7ba7f8e70b35c55b2a8029b71fc1f7c23a9403"
   },
   "foods/chicken-breast.json": {
    "sha256": "35302da15a649df73cec1e94c3bf0e9728e0048643b6c19b8b8316be685a980b"
@@ -761,35 +1539,92 @@
   "foods/chicken-thighs.json": {
    "sha256": "2d7976670ed2e774ae062d9c5e13666bfee2a64684b30482d9c35daa51526a28"
   },
+  "foods/chicken-drumsticks.json": {
+   "sha256": "d5ad1409229888d41f48a5358b3d91a1eb66996044a979ddb8a516f2bef603a9"
+  },
   "foods/whole-chicken.json": {
    "sha256": "1147601e404c8d563cd28f8be3dbcc73bea0ccbac2e720dba6c75d34eaa1f793"
   },
-  "foods/ground-beef.json": {
-   "sha256": "e20cbd61717ff03b3e7524240ec814f9640da87fbabcb6e5cc712bdde7931cca"
-  },
-  "foods/pork-loin.json": {
-   "sha256": "59447d0546bcb3b3d569f25311796fa4fd40b12710338210ce41baad354bf61a"
-  },
-  "foods/bacon.json": {
-   "sha256": "58b6df2950a8251057b1161ffa16b73de9b5ee7b733e4c2641298b2d8bd0503a"
+  "foods/ground-turkey.json": {
+   "sha256": "21711045e718e17663d0bc6b12ca52978fe1e3818f24675f96b6a432cdf6020e"
   },
   "foods/salmon.json": {
    "sha256": "e5c663f9676f2467995d35f53215c350c9a69890986d51856e9233e76986b473"
   },
+  "foods/white-fish.json": {
+   "sha256": "21536d8f44f839bbb8c106211c185a2db2bac2135a1f4e055fa57b3af6ba2928"
+  },
+  "foods/shrimp.json": {
+   "sha256": "8fdd00d1704cdc164beffbcf6c35ef0dfb252d0f6cb00c1c680fa26947d5c622"
+  },
+  "foods/milk.json": {
+   "sha256": "3d4c117264bd8f555efeb1691c2036468babb4efec9d5074489f5085bdb31e67"
+  },
+  "foods/eggs.json": {
+   "sha256": "eff553ff8bd4e68f0de5c66dd081c9636a941e1e62bf1476d7b6dc476a756d45"
+  },
+  "foods/butter.json": {
+   "sha256": "e200cdd0ffdac461c0c30af5e361260779394005d48bf10437aed7ac7c052c2e"
+  },
+  "foods/cheese.json": {
+   "sha256": "7c0b8ba6188445915b0cce1bc500219de56f123a87be75cf5e7c16873012daea"
+  },
+  "foods/yogurt.json": {
+   "sha256": "be38e8d70a24ad595860798d8390a94514297e2067807d2ef485d09b9959cf23"
+  },
+  "foods/margarine.json": {
+   "sha256": "c37f7f6baba2b5db9813f00b3ced6754e908cc5405b6dd4d1a983fe600f73ada"
+  },
+  "foods/cream.json": {
+   "sha256": "54078b6eec062bbf85a5f6919c99fe8dbb84c5508bd0ced7e96d6895daeae6fe"
+  },
   "foods/tofu.json": {
    "sha256": "ef9f7b7922c1c6b8af3b5f438d032e4479872fe663064b410930c48f7b4a94ca"
+  },
+  "foods/soy-milk.json": {
+   "sha256": "95875146c45665f5c5c315157d0f5ddd63c94119dec57aba2da6dad4a17dbb94"
+  },
+  "foods/nut-milk.json": {
+   "sha256": "f6a6be0f3214401fc7ebda0180b6c401e840c0a2c25717686ef71ce9c07fbf75"
+  },
+  "foods/meatless-burgers.json": {
+   "sha256": "ce81cc0298eaaf8d7a695959829c52dc65e3faae24d7df569fb73af6cb860900"
+  },
+  "foods/hummus.json": {
+   "sha256": "74d885af4d44dd2e2656dc83b416790ab7570c79dc9fb6f6d98e6316edce1425"
   },
   "foods/bread.json": {
    "sha256": "75d9b9eb3e32e18676bcf6dafe7be491007c59d3344370e7d42891d9d4df950d"
   },
-  "foods/rice.json": {
-   "sha256": "1e6e613b3c5c68b4190e1a24ad68ad9607451f72b8625c9bb920176e9de14ab9"
+  "foods/dinner-rolls.json": {
+   "sha256": "78be41e97058afded60ec242621b343477b742cfb769155a24dcd5b11fb8bb4c"
+  },
+  "foods/pita.json": {
+   "sha256": "4dd6f517e4224a6f458fd998765fae0782186431992350417e49e2863820be52"
+  },
+  "foods/cereal.json": {
+   "sha256": "21c26b930fb10f7f5e54ec94ca939fcfe973e7f7b6c917b71c81e9470f7f264a"
+  },
+  "foods/oats.json": {
+   "sha256": "0b647c0727d9a3b26fc7c7513416ea4a9cb838a0351b00630bf65f12b049c274"
+  },
+  "foods/peanut-butter.json": {
+   "sha256": "1c399677bcbac274c3f945919d80620f75ebc2521badbc9147508280ffa8be16"
   },
   "foods/pasta.json": {
    "sha256": "dbb9f3369ecd146d571ff5ff80ed14e4972ed46f9cff2f4ae0bf81b67322ea45"
   },
-  "foods/flour.json": {
-   "sha256": "5794e57a3435730fc6d58839c16bbc67648d1839e3a14ef13382044e8825abaa"
+  "foods/rice.json": {
+   "sha256": "1e6e613b3c5c68b4190e1a24ad68ad9607451f72b8625c9bb920176e9de14ab9"
+  },
+  "foods/brown-rice.json": {
+   "sha256": "f3ec3951dd67126d845cc14fa026af7b6c637005dd32c8709dbce86d73fd796f"
+  },
+  "foods/lentils.json": {
+   "sha256": "5d9dbc7e2d238bfaa266e8c7530e7386bb4ee517c3e4a660917ab6c57f2a9b4d"
+  },
+  "foods/dried-beans.json": {
+   "sha256": "f29f512181b23c332c74b5db98913d11f226b6ef700e0581d3e153b6796c016f"
   },
   "foods/canned-tuna.json": {
    "sha256": "7f15540c9f6ab5d234c4658c8660f01f2ffdf3b86955016b8d586e1a9aa5f183"
@@ -803,20 +1638,77 @@
   "foods/baked-beans.json": {
    "sha256": "9e514ce7aa82468405bde5cae8d0cd5731917b04302d91487cd8d49d78965177"
   },
-  "foods/lentils.json": {
-   "sha256": "5d9dbc7e2d238bfaa266e8c7530e7386bb4ee517c3e4a660917ab6c57f2a9b4d"
+  "foods/canned-beans.json": {
+   "sha256": "596a5c5862d4295ff6e3d0b2bb01bbc2d2f5f9a16d38233acb18f02501bb5adc"
   },
-  "foods/dried-beans.json": {
-   "sha256": "f29f512181b23c332c74b5db98913d11f226b6ef700e0581d3e153b6796c016f"
+  "foods/canned-corn.json": {
+   "sha256": "8235dc6f52d66d59fc05732ff92a2964b58a4c624b9c1459bb600bd364adbfb4"
   },
-  "foods/peanut-butter.json": {
-   "sha256": "1c399677bcbac274c3f945919d80620f75ebc2521badbc9147508280ffa8be16"
+  "foods/canned-peaches.json": {
+   "sha256": "70251700cebad11712ab4568ff9cd2e614b899d86475eb34a7ff7a003e736f31"
+  },
+  "foods/canned-pears.json": {
+   "sha256": "61aa01eaeaa02a5f3223a1f7b76f35a5b66ef4b24052e7ab6ee5053671330f47"
+  },
+  "foods/canned-soup.json": {
+   "sha256": "d3ac8408e533ff1f992434e271b53c0c4182ec6c862a2151858c1e163a61d2aa"
+  },
+  "foods/flour.json": {
+   "sha256": "5794e57a3435730fc6d58839c16bbc67648d1839e3a14ef13382044e8825abaa"
   },
   "foods/sugar.json": {
    "sha256": "6ac5313e00cedac892e7a3a1fd3ae20ef074aeb505954632385327fb5d09f131"
   },
+  "foods/vegetable-oil.json": {
+   "sha256": "c6dd152d54b2e779de254f2abe795c8b25601cbf7792d1dac275fde2cde039a8"
+  },
+  "foods/canola-oil.json": {
+   "sha256": "20278fdb94f6d13acbf8753d4f959e5ffd926ae0b320cae7f93b457ef9d5e599"
+  },
+  "foods/olive-oil.json": {
+   "sha256": "1a10525b6456c18009c6f4c5d73365f23fee30237205304dd7d54817779b5c2f"
+  },
+  "foods/pasta-sauce.json": {
+   "sha256": "1d61d1520868fe5f23a7637f9b09a7aac38d4cecb64a6cd2f440a5a2099e5ed3"
+  },
+  "foods/ketchup.json": {
+   "sha256": "67f2ff405b43152a5b9b21444b45f9c6a5e2f8dc3fa4647e920c4171aa05e5da"
+  },
+  "foods/mayonnaise.json": {
+   "sha256": "46d34f870785937ec5b950e960de05ac34acfaedafe25af448168988e0ca0dc5"
+  },
+  "foods/salad-dressing.json": {
+   "sha256": "3ea98b06487dc68c9242454152914a052ed1c86337a13c66a16dddc582bb8735"
+  },
+  "foods/salsa.json": {
+   "sha256": "5cbce79b547d7f16f9da371993cb4fbb91233e67927bd0e28d78af792806ad85"
+  },
+  "foods/crackers.json": {
+   "sha256": "771578af396c343c89b5d1b954c7aa25a2662af3e694e2413965241c3ce8a8bf"
+  },
+  "foods/cookies.json": {
+   "sha256": "08d67903e6603bcb78b32ff2b1ec202de5eaab528ba4f678c342c5915e83fd0c"
+  },
+  "foods/almonds.json": {
+   "sha256": "e8a319f1e43af9dc706fa06aa40ef2d4db214ac89e14ff4c6032deafe58f2f5d"
+  },
+  "foods/peanuts.json": {
+   "sha256": "8115b0539bd11cfd1fae27debd16b21b487bb22bc59d5353e14f79ce32352b84"
+  },
+  "foods/sunflower-seeds.json": {
+   "sha256": "ace0aa707028d7c69a9c202c0dacc5058f705c7902c05ee55f045f7eee8ea7b0"
+  },
   "foods/coffee.json": {
    "sha256": "162c4b815aa79e79e6c537c2143f440ddd5064406a88cd2172283ea26021157c"
+  },
+  "foods/tea.json": {
+   "sha256": "09d602adc8d2a15e8ae260762a32f350507b5cee2d0249cf1ff8ebca9ae4f3aa"
+  },
+  "foods/orange-juice.json": {
+   "sha256": "800ffa68ac2a5b257c790d1edc6850c45f40259dcbac617a564d0a630344826a"
+  },
+  "foods/apple-juice.json": {
+   "sha256": "1b8fb098badf78f76230cdb18e2f55f828908b35375fec7840154c33ad52c07c"
   },
   "foods/mixed-vegetables.json": {
    "sha256": "ce86618e871577431d95eb1bc6630a59a0c68971eda3a3a0fa09cc117141dae3"
@@ -830,8 +1722,29 @@
   "foods/chicken-nuggets.json": {
    "sha256": "db5730736a19945af581ac88ed25e65c29c27cd18ebdbe7f42a5070f2d6ffc84"
   },
+  "foods/frozen-spinach.json": {
+   "sha256": "cda90f4a4b7847468f99511316ed9561c968177ae19e25260bccda31f92c90e3"
+  },
+  "foods/frozen-broccoli.json": {
+   "sha256": "b0c80a44e614e68fb998041cc0d2bbd73d79b260e17beaf4815b835fa6e2ae57"
+  },
+  "foods/frozen-green-beans.json": {
+   "sha256": "844e82312fe87ec1e6996695948bf5d18ee9c445801fef2164813958dd13a87f"
+  },
+  "foods/frozen-corn.json": {
+   "sha256": "d7962b5c487842256496fa2ec760f2da4cec7ec970d832476888bb7d1bd0dc40"
+  },
+  "foods/frozen-strawberries.json": {
+   "sha256": "8808da30ad04bf842a39b154349df3b4fe166af8071042261575d7f1646db5f9"
+  },
+  "foods/frozen-pizza.json": {
+   "sha256": "4350f5a65481f9ae628d9c646e3ee5673f390fac0c033e1379bd56fd10460719"
+  },
   "regions/canada.json": {
    "sha256": "82050464aad2797c2c9ef614abc032e73445e3bf61d1304b730677456d0979a8"
+  },
+  "regions/newfoundland-and-labrador.json": {
+   "sha256": "5dee174811c65871a819aee51874898032009b348d5b6ad460b425dad890274f"
   },
   "regions/prince-edward-island.json": {
    "sha256": "7b3bcfc90e2ec1e871be254a7c68c6ae7621a75ae5346cd8cef714ff45cbef5d"
@@ -862,9 +1775,6 @@
   },
   "regions/yukon.json": {
    "sha256": "a7e763c6f0f543c8e24c1434741b6a27d54f94fc59471e7d60f0845f8513e73d"
-  },
-  "regions/newfoundland-and-labrador.json": {
-   "sha256": "5dee174811c65871a819aee51874898032009b348d5b6ad460b425dad890274f"
   },
   "regions/northwest-territories.json": {
    "sha256": "62497cf2d4f14d6e604b2151ce2b38868b451a79965197650556ae08e0a6cc0c"
