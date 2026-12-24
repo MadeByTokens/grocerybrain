@@ -39,6 +39,8 @@ Newest last. "Owner" = decided or asked for by the project owner. "Proposed" = i
 | 32 | Open Food Facts is the main source for products, and we send people there to add prices and labels | Owner | Do not redo their work; what people add helps everyone |
 | 33 | Cover Health Canada's National Nutritious Food Basket (2019), checked by a test; sections like a supermarket's aisles | Owner asked for a standard basket and aisles; this list and these sections are proposed | An official list, not our taste: [source](https://www.canada.ca/en/health-canada/services/food-nutrition/food-nutrition-surveillance/national-nutritious-food-basket/contents.html), read 2026-12-24 |
 | 34 | Food without an official average price (fresh spinach, white fish, oats, ground turkey, beef round roast, dinner rolls) shows usual online store prices by type | Proposed | Better than leaving it out; the page says where the prices come from |
+| 35 | When Statistics Canada has an average for a food, every type, brand and product page of it shows that average, in the same unit. When it has none, the page says so | Owner | People need the average to judge one brand's price |
+| 36 | The item is the centre: each has its dated prices from every source, each with its label, never blended into one number | Owner | Stores differ item by item, so people track the item and choose for themselves |
 
 ## Corrections to things said earlier
 - **Project Hammer does state terms.** We first noted "no licence, ask permission". Its

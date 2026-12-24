@@ -316,17 +316,27 @@ const helpBox = p => h("div", { className: "box" }, h("h2", {}, "🤝 Help keep 
   h("ul", { className: "list" }, h("li", {}, away(`${OPEN}/prices/add/single?code=${P2.barcode(p.code)}`, "💲 Add the price you saw")),
     h("li", {}, p.label || p.unsure ? away(`${OFF}/product/${P2.barcode(p.code)}`, "🏷️ See or fix the label") : away(`${OFF}/cgi/product.pl`, "🏷️ Add the missing label"))),
   !p.label && !p.unsure && h("p", {}, "They will ask for the barcode: ", h("strong", {}, P2.barcode(p.code)), "."), h("p", { className: "small" }, link("#/help", "What to know before you add something", "")));
+/** The official average, in the same unit as the prices beside it. On every type, brand and product page of a food; "price" is this product's, for the same amount. */
+function average(d, { all = [], price, grams = 100 } = {}) {
+  const [x, where] = pick(d.price), unit = grams === 1000 ? "1 kg" : `${grams} g`;
+  if (!x) { const m = P2.middleOnline(all); return h("div", { className: "box" }, p("Statistics Canada has no average price for this food", Object.keys(d.price).length > 0 && ` in ${place(region)}`, "."), m && p(`The middle online price of the ${m.count} products we have is ${money(m.price)} for 100 g.`)); }
+  const same = x.average / d.pack.amount * grams, is = !old(x.month) && P2.lower(price, same);
+  return h("div", { className: "box" }, p(`Average in ${where}: `, h("strong", {}, `${money(same)} for ${unit}`), d.pack.amount !== grams && `, worked out from ${money(x.average)} for ${t(d.pack.label)}`, "."),
+    is && p(is === "same" ? "This product costs about the same as this average." : `This product costs ${is === "a" ? "less" : "more"} than this average.`),
+    old(x.month) && p("This average is old. Prices may have changed."),
+    h("p", { className: "small" }, `${when(x.month)}. Pack size, brand and type can change the price.`), source(x.source));
+}
 /** Usual price for 1 kg of each type, for food without barcodes. Packs only: one column. */
 function weights(d, files) {
   const w = files.offers.by_weight, get = (id, how) => { const x = w.find(x => x.type === id && x.how === how); return x ? money(x.per_kg) : "We don't know"; }, best = id => Math.min(...w.filter(x => x.type === id).map(x => x.per_kg));
   const packs = w.every(x => x.how === "pack"), hows = packs ? ["pack"] : ["loose", "bag"];
-  return [p("Price for 1 kg, lowest first."), table(["Type", ...(packs ? ["For 1 kg"] : ["Loose", "In a bag"])], [...d.types].sort((a, b) => best(a.id) - best(b.id)).map(x => [t(x.name), ...hows.map(how => get(x.id, how))]), packs ? "" : "three"),
+  return [average(d, { grams: 1000 }), p("Price for 1 kg, lowest first."), table(["Type", ...(packs ? ["For 1 kg"] : ["Loose", "In a bag"])], [...d.types].sort((a, b) => best(a.id) - best(b.id)).map(x => [t(x.name), ...hows.map(how => get(x.id, how))]), packs ? "" : "three"),
     h("p", { className: "small" }, online(files), " Middle price of at least 3 stores."), d.types.length > 1 && p("We don't know how the nutrition differs between types."), source(files.offers.source)];
 }
 function types(d) {
   const name = t(d.name); return productsOf(d).then(({ files, all }) => {
     if (files.offers.by_weight) return [`Types of ${name.toLowerCase()}`, h("h1", {}, `Types of ${name.toLowerCase()}`), weights(d, files)];
-    return [`Types of ${name.toLowerCase()}`, h("h1", {}, `${name}: which type?`), h("ul", { className: "list" }, d.types.map(x => [x, all.filter(p => p.type === x.id).length]).sort(([a, n], [b, m]) => (a.id === "other") - (b.id === "other") || m - n).map(([x, n]) => h("li", {}, link(`#/food/${d.id}/type/${x.id}`, `${t(x.name)} (${n})`))), h("li", {}, link(`#/food/${d.id}/type/all`, `All types (${all.length})`))),
+    return [`Types of ${name.toLowerCase()}`, h("h1", {}, `${name}: which type?`), average(d, { all }), h("ul", { className: "list" }, d.types.map(x => [x, all.filter(p => p.type === x.id).length]).sort(([a, n], [b, m]) => (a.id === "other") - (b.id === "other") || m - n).map(([x, n]) => h("li", {}, link(`#/food/${d.id}/type/${x.id}`, `${t(x.name)} (${n})`))), h("li", {}, link(`#/food/${d.id}/type/all`, `All types (${all.length})`))),
       h("p", { className: "small" }, "We sort products by the words in their name. The ingredients on the pack tell you more."), missing(d)]; });
 }
 const missing = d => h("p", {}, "Your product is not here? ", link("#/packs", "Type its label yourself", ""), ", or ", link("#/help", "help add it", ""), ".");
@@ -346,7 +356,7 @@ function browse(d, all, start, go) {
 async function type(d, id) {
   const { files, all } = await productsOf(d), of = all.filter(p => id === "all" || p.type === id), name = `${t(d.name)}: ${typeName(d, id).toLowerCase()}`;
   const rows = ["per100", ...P2.NUTRIENTS].map(k => [k, P2.spread(of, k)]).filter(([, s]) => s).map(([k, s]) => [NUTRIENT[k][0], `${amountOf(s.low, k)} to ${amountOf(s.high, k)}`]);
-  return [name, h("h1", {}, name), rows.length > 0 && [h("h2", {}, "What most of them have in 100 g"), table(null, rows), h("p", { className: "small" }, "The lowest and highest 1 in 10 are left out.")],
+  return [name, h("h1", {}, name), average(d, { all }), rows.length > 0 && [h("h2", {}, "What most of them have in 100 g"), table(null, rows), h("p", { className: "small" }, "The lowest and highest 1 in 10 are left out.")],
     h("h2", {}, "Choose a product"), browse(d, all, id, p => `#/food/${d.id}/product/${p.code}`), h("p", { className: "small" }, online(files)), files.offers && source(files.offers.source), files.labels && source(files.labels.source)];
 }
 async function product(d, code) {
@@ -354,7 +364,7 @@ async function product(d, code) {
   const cost = x.stores.map(s => s.price), lo = Math.min(...cost), hi = Math.max(...cost), size = sizeOf(x);
   return [x.title, h("h1", {}, x.title), p(`${t(d.name)}, ${typeName(d, x.type).toLowerCase()}${size && `. Size: ${size}`}.`),
     h("ul", { className: "list" }, h("li", {}, link(`#/food/${d.id}/pick/${code}`, "⚖️ Compare with another product", "btn main")), h("li", {}, link(`#/packs/${d.id}/${code}`, "✍️ Compare with a pack I have here"))),
-    h("h2", {}, "Price"), x.online ? [h("p", { className: "big" }, lo === hi ? money(lo) : `${money(lo)} to ${money(hi)}`, size && ` for ${size}`), x.per100 && p(`About ${money(x.per100)} for 100 g.`), x.stores.length > 1 && table(null, x.stores.map(s => [s.name, money(s.price)])), h("p", { className: "small" }, x.stores.length === 1 && `Seen at ${x.stores[0].name}. `, online(files)), source(files.offers.source)] : p("We don't have an online price for this product."),
+    h("h2", {}, "Price"), x.online ? [h("p", { className: "big" }, lo === hi ? money(lo) : `${money(lo)} to ${money(hi)}`, size && ` for ${size}`), x.per100 && p(`About ${money(x.per100)} for 100 g.`), x.stores.length > 1 && table(null, x.stores.map(s => [s.name, money(s.price)])), h("p", { className: "small" }, x.stores.length === 1 && `Seen at ${x.stores[0].name}. `, online(files)), source(files.offers.source)] : p("We don't have an online price for this product."), average(d, { all, price: x.per100 }),
     h("h2", {}, "Prices people saw on the shelf"), x.seen.length ? [h("ul", {}, x.seen.map(s => h("li", {}, h("strong", {}, money(s.price)), `${s.sale ? " on sale" : ""}${s.store ? ` at ${s.store}` : ""}${s.city ? `, ${s.city}` : ""}, ${day(s.day)}`))), source(files.seen.source)] : p("Nobody has added one in Canada yet."),
     h("h2", {}, "On the label, in 100 g"), x.label ? [table(null, [...P2.NUTRIENTS, "saturated_fat_g", "energy_kcal"].map(k => k === "saturated_fat_g" ? ["Saturated fat", x.label[k] == null ? "We don't know" : `${x.label[k]} g`] : k === "energy_kcal" ? ["Calories", x.label[k] ?? "We don't know"] : [NUTRIENT[k][0], amountOf(x.label[k], k)])),
       p(h("strong", {}, "Check the label."), ` People typed these numbers in${x.changed ? `, last changed ${day(x.changed)}` : ""}. The product may have changed.`), source(files.labels.source)] : p("We don't have numbers we can trust from this label yet."),
@@ -363,7 +373,7 @@ async function product(d, code) {
 const gone = d => ["Not found", h("h1", {}, "We don't have this product any more"), link(`#/food/${d.id}/types`, "Choose another one")];
 async function pickSecond(d, code) {
   const { files, all } = await productsOf(d), x = all.find(p => p.code === code); if (!x) return gone(d);
-  return ["Choose the second product", h("h1", {}, "Choose the second product"), p("You are comparing it with: ", h("strong", {}, x.title), "."), browse(d, all.filter(p => p !== x), x.type, y => `#/food/${d.id}/two/${code}/${y.code}`), h("p", { className: "small" }, online(files))];
+  return ["Choose the second product", h("h1", {}, "Choose the second product"), p("You are comparing it with: ", h("strong", {}, x.title), "."), average(d, { all }), browse(d, all.filter(p => p !== x), x.type, y => `#/food/${d.id}/two/${code}/${y.code}`), h("p", { className: "small" }, online(files))];
 }
 /** Two sets of numbers for 100 g, side by side, then the same in words. Never says which is better. */
 function sideBySide(a, b, keys = ["per100", ...P2.NUTRIENTS]) {
@@ -375,7 +385,7 @@ function sideBySide(a, b, keys = ["per100", ...P2.NUTRIENTS]) {
 async function two(d, first, second) {
   const { files, all } = await productsOf(d), [a, b] = [first, second].map(c => all.find(p => p.code === c)); if (!a || !b) return gone(d);
   const need = [a, b].filter(x => !x.label);
-  return ["Two products side by side", h("h1", {}, "Side by side"), sideBySide(a, b),
+  return ["Two products side by side", h("h1", {}, "Side by side"), sideBySide(a, b), average(d, { all }),
     h("p", {}, "Sizes: ", h("strong", {}, a.title), ` ${sizeOf(a) || "not known"}, `, h("strong", {}, b.title), ` ${sizeOf(b) || "not known"}.`), p(h("strong", {}, "Check the label."), " People typed these numbers in, and products change."),
     need.length > 0 && p(`We don't have the label of ${list(need.map(x => x.title))}. `, link("#/help", "You can help add it", ""), "."),
     h("ul", { className: "list" }, [a, b].map(x => h("li", {}, link(`#/food/${d.id}/product/${x.code}`, `See ${x.title}`))), h("li", {}, link(`#/food/${d.id}/pick/${first}`, "Change the second product"))),
@@ -393,7 +403,7 @@ function help() {
 /** Two packs of any product, from what the person types. Nothing is saved, and no data of ours is needed. */
 const NET = "https://inspection.canada.ca/en/food-labels/labelling/industry/net-quantity";
 async function packs(food, code) {
-  const from = release.foods.some(f => f.id === food) && code ? await load(`foods/${food}.json`).then(d => d.types && productsOf(d)).then(r => r?.all.find(p => p.code === code)) : null;
+  const d = release.foods.some(f => f.id === food) && code ? await load(`foods/${food}.json`) : null, all = d?.types ? (await productsOf(d)).all : [], from = all.find(p => p.code === code);
   const side = (n, name) => {
     const id = x => x + n, num = (x, eg) => h("input", { id: id(x), inputMode: "decimal", autocomplete: "off", placeholder: `For example ${eg}` });
     const price = num("price", "9.99"), count = h("input", { id: id("count"), inputMode: "numeric", autocomplete: "off", value: "1" }), amount = num("amount", "750"), more = num("more", "100");
@@ -424,7 +434,7 @@ async function packs(food, code) {
       p("Price is not everything. Check the ingredients too."),
       far && h("p", { className: "err" }, "These two are very far apart. Please check the prices and amounts.")), ...(a.label || b.label ? sideBySide(a, b, P2.NUTRIENTS) : [])); out.scrollIntoView({ block: "nearest" });
   } }, sides.map(s => s.view), h("p", {}, h("button", { type: "submit", className: "main" }, "Compare")));
-  return ["Compare two packs", h("h1", {}, "Compare two packs"), from ? p("We filled in the first pack. Type what you see on yours. If the price is different in your store, change it.") : p("Works for any product. Look at the price and the amount on each pack."), p("If a label gives two amounts, such as food and sauce, type only the amount of the food you want."), form, out,
+  return ["Compare two packs", h("h1", {}, "Compare two packs"), from ? p("We filled in the first pack. Type what you see on yours. If the price is different in your store, change it.") : p("Works for any product. Look at the price and the amount on each pack."), p("If a label gives two amounts, such as food and sauce, type only the amount of the food you want."), from && average(d, { all }), form, out,
     h("p", { className: "small" }, "The rules let some labels give one amount for food and sauce together. Source: ", link(NET, "Canadian Food Inspection Agency", ""), ". Checked December 2026."),
     h("p", { className: "small" }, "What you type here is not saved.")];
 }

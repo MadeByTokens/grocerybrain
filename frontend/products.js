@@ -27,6 +27,8 @@ export function spread(products, key) {
   const a = products.map(p => value(p, key)).filter(v => v != null).sort((x, y) => x - y); if (a.length < 5) return null;
   const cut = Math.floor(a.length / 10); return { low: a[cut], high: a[a.length - 1 - cut], count: a.length };
 }
+/** The middle online price for 100 g, for a food without an official average. Null for fewer than 5 products. */
+export function middleOnline(products) { const a = products.filter(p => p.online && p.per100).map(p => p.per100); return a.length < 5 ? null : { price: middle(a), count: a.length }; }
 /** In order; what we don't know always goes last. */
 export const order = (products, key, most) => [...products].sort((a, b) => { const x = value(a, key), y = value(b, key); return (x == null) - (y == null) || (most ? y - x : x - y) || a.title.localeCompare(b.title); });
 
