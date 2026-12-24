@@ -83,6 +83,25 @@ Statistics Canada has one price for all apples. What we measured on 2026-12-23 (
   the middle half ran from 17% cheaper to 63% dearer. Western cities only. Do not show an origin effect.
 - Do not turn these into "the average Honeycrisp price in Ontario": the sources and methods differ from Statistics Canada's.
 
+## Proposed, waiting for the owner's yes: types and brands, starting with bread
+The owner's point: without types and brands, comparing packaged food (price and nutrition) is almost useless. "We have only white
+bread": it is the only sliced bread Statistics Canada prices.
+- **Design:** food, then type (white, whole wheat, whole grain, rye), then product (brand). The person can stop at any level. Pick two
+  products and see price, sugar, salt, fibre and protein side by side. If a product is missing, type its label into "Compare two
+  packs". Later the barcode scanner opens the right product.
+- **Pilot: bread only,** tried by the owner on their computer before publishing. If it works with older testers: yogurt, cereal,
+  peanut butter, nuggets.
+- **Data, 2026-12-23:** nutrition from Open Food Facts, prices from Project Hammer, joined by barcode (compare them without leading
+  zeros). Both found for 36 breads (100 of 122 read), 58 peanut butters (100 of 342) and 18 nuggets (59 of 59).
+- **Spread, low to high without the outer 10%:** bread $6 to $27 per kg, sugar 0 to 7 g, sodium 260 to 500 mg, protein 7 to 13 g per
+  100 g. Peanut butter $6 to $20, 7 to 13 g, 0 to 430 mg, 20 to 27 g. Nuggets $7 to $24, 0 to 2 g, 320 to 530 mg, 9 to 15 g.
+  The price groups were found by words in the name, so they are rough.
+- **Limits:** prices are online and mostly from around Toronto, not for every province. Nutrition is typed in by volunteers: say
+  "Check the label". Bakery bread is mostly missing.
+- **Licences:** Open Food Facts is ODbL (share alike), Project Hammer is informal: keep each in its own file, and credit both.
+- **Trap:** the Open Food Facts search often answers 503. Ask for 100 products at a time, one request at a time, and try again.
+  Files are in `data/raw/openfoodfacts/kinds/`. Yogurt and cereal never answered.
+
 ## On hold: scan a barcode
 Paused by the owner on 2026-12-23. What we know so far:
 - **Use:** the barcode is the product's unique number. The person names it once; later scans bring back their saved prices and the

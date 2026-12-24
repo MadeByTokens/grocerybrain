@@ -12,6 +12,9 @@ data/raw/infohort/weekly-wholesale-55-weeks.csv,16609975,2026-12-23,a721247798cb
 data/raw/lowtein/ca-prices.csv,4401,2026-12-23,fb794fe879d2c017615902723a901b779f54c4ad1e2601f6dfd32faf870fccd0
 data/raw/lowtein/ca-tracker.csv,5583,2026-12-23,8f3cb1e7d876eef0b59db04887a5e2755ae666bd9d4361d93c2539fe2d384e0d
 data/raw/openfoodfacts/ca-top100.json,307617,2026-12-23,6937802c189c824b6118a2593e8301a24bab97f97219a86a05666996766d0d0f
+data/raw/openfoodfacts/kinds/chicken-nuggets.json,125255,2026-12-23,69cd4e605a89746d4fa4901618f5276299924b5379fb37badd3331ff38a3db11
+data/raw/openfoodfacts/kinds/peanut-butters.json,277388,2026-12-23,ae7b8bd151107a9aa013bc8cfc29ed27e5bc9631017e3d76c30d1cb6c4dc4784
+data/raw/openfoodfacts/kinds/sliced-breads.json,334890,2026-12-23,0a2a1e7da41c59361704875d2b26b83f068fc41df18f3931d8cba7e9668021e7
 data/raw/openprices/cad-prices.json,3284990,2026-12-23,d180fb186cb25a4176e1ba1ba0e4c37fbb83c471c8da124b74d204c0f8e96c01
 data/raw/research-agents/dl/ar.txt,103903,2026-12-23,953cdea45352e92524e094be853af9add6d3b5975b00c8dffbfb18f1d424987f
 data/raw/research-agents/dl/get.sh,733,2026-12-23,c98b18ab72ae005620bc4dfb7d98443dc9fb4584f043e4c1bae9f951ceb67c4e

@@ -11,6 +11,8 @@ Last updated 2026-12-23. **Read this first when picking the work up again**, the
 - The history before the public version is kept in `private/` on the maintainer's computer, out of git: **needs a backup**.
 - **Next: 3 to 5 older people try the website** on a phone.
 
+- **Next, if the owner says yes:** types and brands, with a bread pilot ([HELPFUL_EXTRAS.md](HELPFUL_EXTRAS.md)).
+
 ## The website so far
 Pick a province and a food; see the average price, compare a price you see, what you get for $1, price history, foods usually
 cheaper this month, the "wrong price at the till" card, a comparison of any two packs (sauce left out), tips on what to watch for, and, only on the phone: saved prices, a kitchen check, a shopping list, and "I'm buying it". Still missing: French, swaps, printable sheets, the
