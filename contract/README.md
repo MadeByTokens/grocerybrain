@@ -33,7 +33,7 @@ else, change `DATA_URL` in [`frontend/config.js`](../frontend/config.js).
 |---|---|
 | `id`, `name` | Same as in `release.json` |
 | `pack` | `label` (by language), `amount`, `unit`: `g`, `ml` or `each`. Null when there is no price. Optional: `loose` (sold by weight, any amount), `one` and `many` (words for counting, e.g. egg, eggs) |
-| `price{region}` | `month`, `average` in dollars for the pack, `source`; `per_dollar`: protein, fibre, energy for $1, or null |
+| `price{region}` | `month`, `average` in dollars for the pack, `source`; optional `past{month}`: the averages of the 12 months up to `month`, a missing month is absent; `per_dollar`: protein, fibre, energy for $1, or null |
 | `movement{region}` | `source`, `month`, `year_change` (0.05 = up 5% in 12 months), `since` and `index[]` for the chart (first month = 100) |
 | `nutrition` | Null if unknown, or `source`, `described_as`, `per_100g{}`. An unknown value is null, never 0 |
 | `season{region}` | `cheapest_month`, `dearest_month`, `swing`, only when the pattern is clear. Otherwise the region is absent |

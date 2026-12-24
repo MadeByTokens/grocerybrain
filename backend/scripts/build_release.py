@@ -70,7 +70,7 @@ def main(out):
         for region, months in s["average_price"].items():
             m = max(months); p = months[m]; names[slug(short(region))] = short(region); until["prices"] = max(until["prices"], m)
             per = lambda k: None if n100[k] is None else round(n100[k] * grams / 100 / p, 1)
-            d["price"][slug(short(region))] = {"month": m, "average": p, "source": "prices", "per_dollar": {k: per(k) for k in ("protein_g", "fibre_g", "energy_kcal")} if n100 and grams else None}
+            d["price"][slug(short(region))] = {"month": m, "average": p, "source": "prices", "past": {k: months[k] for k in sorted(months) if k > f"{int(m[:4]) - 1}{m[4:]}"}, "per_dollar": {k: per(k) for k in ("protein_g", "fibre_g", "energy_kcal")} if n100 and grams else None}
         for region, months in s["cpi"].items():
             k = sorted(months); m = k[-1]; ago = f"{int(m[:4]) - 1}{m[4:]}"; names.setdefault(slug(short(region)), short(region)); until["movement"] = max(until["movement"], m)
             d["movement"][slug(short(region))] = {"source": "movement", "month": m, "since": k[0], "index": [round(100 * months[x] / months[k[0]], 1) for x in k],

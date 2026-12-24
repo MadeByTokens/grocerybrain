@@ -59,6 +59,7 @@ def check(new, old=None, today=None):
             need(set(d["price"]) | set(d["movement"]) | set(d["season"]) <= regions, f"{i}: unknown region")
             for r, p in d["price"].items():
                 need(num(p["average"]) and 0 < p["average"] < 200, f"{i}, {r}: impossible price {p['average']}"); need(MONTH.match(p["month"]) and p["source"] in src, f"{i}, {r}: price has no month or source")
+                if "past" in p: need(1 <= len(p["past"]) <= 12 and all(MONTH.match(k) and num(v) and 0 < v < 200 for k, v in p["past"].items()) and max(p["past"]) == p["month"] and p["past"][p["month"]] == p["average"] and min(p["past"]) > f"{int(p['month'][:4]) - 1}{p['month'][4:]}", f"{i}, {r}: past averages")
                 need(p["per_dollar"] is None or all(v is None or num(v) and v >= 0 for v in p["per_dollar"].values()), f"{i}, {r}: value for $1")
             for r, v in d["movement"].items():
                 need(MONTH.match(v["month"]) and MONTH.match(v["since"]) and v["source"] in src, f"{i}, {r}: movement has no month or source")

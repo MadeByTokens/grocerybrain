@@ -221,6 +221,16 @@ async function myPrices() {
     any && p(h("button", { type: "button", onclick: () => { if (confirm("Delete all your prices, your kitchen and your list? This cannot be undone.")) { mine.clear(); again(); } } }, "Delete everything"))];
 }
 
+/** The averages of the past 12 months, as a guide: for most foods it is all we have. Not a measure of price change, that is the index. */
+function guide(d, x, where) {
+  const a = Object.entries(x.past ?? {}).sort(([m], [n]) => n.localeCompare(m)); if (a.length < 6) return null;       // newest first; too few months say little
+  const low = a.reduce((b, c) => c[1] < b[1] ? c : b), high = a.reduce((b, c) => c[1] > b[1] ? c : b), at = ([m, v]) => [h("strong", {}, money(v)), ` (${when(m)})`];
+  return h("div", { className: "box" }, h("h2", {}, "Average prices, month by month"), p(`For ${t(d.pack.label)} in ${where}, in the 12 months up to ${when(x.month)}:`),
+    p("Lowest: ", ...at(low), ". Highest: ", ...at(high), "."), a.length < 12 && p(`We have only ${a.length} of these 12 months.`),
+    h("details", {}, h("summary", {}, "See every month"), table(["Month", "Average"], a.map(([m, v]) => [when(m), money(v)]))),
+    h("p", { className: "small" }, "Use this as a guide. The products in the average can change from month to month, so a small change may not be a real price change."), source(x.source));
+}
+
 async function food(d) {
   const [x, where] = pick(d.price), name = t(d.name), stores = !x && d.types && (await productsOf(d)).files, seen = stores && stores.offers.by_weight?.length && stores;     // no official price: show the stores' prices
   return [name, h("h1", {}, name),
@@ -233,7 +243,7 @@ async function food(d) {
       x && h("li", {}, h("a", { href: `#/food/${d.id}/compare`, className: "btn main" }, "🏷️ Compare with the price I see")),
       d.types && !seen && h("li", {}, h("a", { href: `#/food/${d.id}/types`, className: x ? "btn" : "btn main" }, d.product_files.length > 1 ? "🔎 Choose a type or brand" : "🔎 Compare types")),
       d.nutrition && h("li", {}, link(`#/food/${d.id}/inside`, x ? "🥄 What do I get for my money?" : "🥄 What is in it?")),
-      Object.keys(d.movement).length > 0 && h("li", {}, link(`#/food/${d.id}/history`, "📈 Did the price go up?")))];
+      Object.keys(d.movement).length > 0 && h("li", {}, link(`#/food/${d.id}/history`, "📈 Did the price go up?"))), x && guide(d, x, where)];
 }
 function compare(d) {
   const [x, where] = pick(d.price), name = t(d.name); if (!x) return [name, noData("the average price")];

@@ -20,6 +20,8 @@ CASES = {  # name: (damage, should it pass?)
  "price 100 times too high": (price(average=566.0), False), "price jumps 60%": (food(lambda x: x["price"]["ontario"].update(average=x["price"]["ontario"]["average"] * 1.6)), False),
  "price is zero": (price(average=0), False), "price is text": (price(average="5.66"), False), "price is NaN": (price(average=float("nan")), False), "price without source": (price(source="?"), False),
  "kinds note without source": (food(lambda x: x["kinds"].pop("source"), "apples"), False), "kinds without example": (food(lambda x: x["kinds"].pop("example"), "apples"), False),
+ "past average is zero": (food(lambda x: x["price"]["ontario"]["past"].update({min(x["price"]["ontario"]["past"]): 0})), False), "past average from too long ago": (food(lambda x: x["price"]["ontario"]["past"].update({"2020-01": 5.0})), False),
+ "past averages disagree with the newest": (food(lambda x: x["price"]["ontario"]["past"].update({x["price"]["ontario"]["month"]: 1.0})), False), "no past averages": (food(lambda x: x["price"]["ontario"].pop("past")), True),
  "price without month": (price(month=""), False), "older month than online": (price(month="2020-01"), False), "province disappeared": (food(lambda x: x["price"].pop("ontario")), False),
  "food disappeared": (rel(lambda r: r["foods"].pop()), False), "file missing": (lambda d: (d / "foods/eggs.json").unlink(), False), "extra file": (lambda d: (d / "photo.jpg").write_text("x"), False),
  "file changed by hand": (food(lambda x: x.update(extra=1), rehash=False), False), "new contract version": (rel(lambda r: r.update(contract=2)), False), "source without licence": (rel(lambda r: r["sources"]["prices"].update(licence="")), False),
