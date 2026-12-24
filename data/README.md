@@ -16,6 +16,7 @@ After adding files run `python3 -I tools/make_manifest.py`; to check nothing cha
 | `18100004-eng.zip` | Statistics Canada CPI, to November 2026 | StatCan Open Licence | Same |
 | `hammer/hammer-5-csv.zip` | Project Hammer, 2024-02-28 to 2026-12-21 | Free use, credit asked; not a formal licence | Same |
 | `hammer/*.parquet` | Made from the zip | Same | `import_hammer.py`, `daily_food_prices.py` |
+| `infohort/*.csv` | Weekly wholesale produce prices, 2025-12-05 to 2026-12-11 | Open Government Licence | URL in DATA_SOURCES.md |
 | `lowtein/*.csv` | Lowtein, 2026-12-23 | CC BY 4.0 | Same |
 | `openfoodfacts/ca-top100.json` | 100 most-scanned Canadian products | ODbL | Search API |
 | `openprices/cad-prices.json` | All 979 prices in Canadian dollars, contributor names removed | ODbL | API |

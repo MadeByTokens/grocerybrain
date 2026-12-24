@@ -70,6 +70,15 @@ price tool alone could mislead. Sources, and the tips left out: [WATCH_OUT.md](W
 5. **Help for someone you care for.** Prepare a short list, then print it or share it as a link. No names in the link.
 6. **Monthly public report.** What got smaller, dearer, or is in season, for local news, seniors' groups and food banks.
 
+## Proposed: "Which kind?" (from the owner: apple prices vary by variety and origin)
+Statistics Canada has one price for all apples. What we measured on 2026-12-23 ([script](../research/analysis/apple_kinds.py)):
+- **Variety matters.** Loose, for 1 kg: about $5.50 (Ambrosia, Cortland, Empire) to $8.80 (Honeycrisp). Online shelf prices of the
+  chains in Project Hammer, middle value over a year; only 3 to 8 products for each variety, so rough.
+- **Bags matter as much.** Cheaper for 1 kg than loose in 11 of 12 varieties, for example McIntosh $4.40 against $6.60.
+- **Origin: no clear answer.** Wholesale prices, same week, city and variety, 74 pairs: US apples were 25% dearer at the middle, but
+  the middle half ran from 17% cheaper to 63% dearer. Western cities only. Do not show an origin effect.
+- Do not turn these into "the average Honeycrisp price in Ontario": the sources and methods differ from Statistics Canada's.
+
 ## On hold: scan a barcode
 Paused by the owner on 2026-12-23. What we know so far:
 - **Use:** the barcode is the product's unique number. The person names it once; later scans bring back their saved prices and the

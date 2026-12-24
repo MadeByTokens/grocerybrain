@@ -61,6 +61,12 @@ terms may not allow that. Join them on the phone at display time, or get advice 
   bacon, eggs, butter).
 - **Trap:** these are the best *advertised* prices, not ordinary shelf prices. Credit: "Lowtein (lowtein.com), CC BY 4.0".
 
+## InfoHort, weekly wholesale prices (Agriculture and Agri-Food Canada)
+- [Dataset](https://open.canada.ca/data/en/dataset/b52424ca-ebb8-4847-808e-d525120b55df), Open Government Licence - Canada. CSV of the
+  last 55 weeks (17 MB) or since 2015 (166 MB). Variety, grade, country and province, package.
+- Traps: **wholesale, not shelf prices**; recent apple rows cover only Winnipeg, Calgary, Edmonton and Vancouver; about half the
+  apple rows have no weight, so no price per kg.
+
 ## Project Hammer
 - [Site](https://www.projecthammer.org/) · [download](https://www.projecthammer.org/get-the-data.html) ·
   [method and terms](https://www.projecthammer.org/methodology.html). 571 MB zipped CSV, 84 million prices.
