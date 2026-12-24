@@ -43,6 +43,7 @@ Newest last. "Owner" = decided or asked for by the project owner. "Proposed" = i
 | 36 | The item is the centre: each has its dated prices from every source, each with its label, never blended into one number | Owner | Stores differ item by item, so people track the item and choose for themselves |
 | 37 | When a food has no shop prices, the averages of the past 12 months are the guide, as lowest, highest and a list by month, with Statistics Canada's caution in plain words. Price change over time still comes from the CPI | Owner | For most foods the average is the only price we have |
 | 38 | Show Lowtein's flyer prices beside the average for one week, then hide them; link to Flipp for the newest flyers, without copying its data | Owner | Promotions are only useful while they last |
+| 39 | Collect store prices with an agent and a browser, not a fully automatic crawler: the agent finds its way, one script checks and saves. Light and honest: no hiding, stop at any block. Private trial with IGA, Sobeys, FreshCo | Owner (the agent idea); limits proposed | Automatic collectors break when a site changes |
 
 ## Corrections to things said earlier
 - **Project Hammer does state terms.** We first noted "no licence, ask permission". Its

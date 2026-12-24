@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Grocery Brain — Ottawa Price Runner</title>
+  <style>
+    body { font: 14px/1.5 system-ui, sans-serif; max-width: 720px; margin: 24px auto; padding: 0 16px; color: #1a1a1a; }
+    h1 { font-size: 20px; margin: 0 0 8px; }
+    .bar { display: flex; gap: 8px; margin: 12px 0; flex-wrap: wrap; }
+    button { padding: 9px 14px; border: 1px solid #bbb; border-radius: 6px; background: #f7f7f7; cursor: pointer; font-weight: 600; font-size: 14px; }
+    button.primary { background: #1f6f43; color: #fff; border-color: #1f6f43; }
+    button.danger { background: #fff0f0; border-color: #d88; color: #900; }
+    button:disabled { opacity: 0.5; cursor: default; }
+    #status { padding: 10px 12px; background: #f4f6f4; border: 1px solid #d7e2d7; border-radius: 6px; margin-bottom: 12px; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid #eee; }
+    .ok { color: #1f6f43; font-weight: 600; }
+    .warn { color: #b45309; font-weight: 600; }
+    .err { color: #b91c1c; font-weight: 600; }
+    #storesBox { padding: 10px 12px; background: #fffbea; border: 1px solid #f2d06b; border-radius: 6px; margin-bottom: 12px; }
+    #storesBox .bar { margin: 6px 0 0; }
+    #storesBox button { font-size: 12px; padding: 6px 10px; background: #fff; }
+    #wmDialog { display: none; padding: 12px; background: #eef6ff; border: 2px solid #2563eb; border-radius: 8px; margin-bottom: 12px; }
+    #wmDialog label { display: block; padding: 6px 8px; margin: 4px 0; background: #fff; border: 1px solid #cbd5e1; border-radius: 5px; cursor: pointer; }
+    #editBox { display: none; padding: 12px; background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 8px; margin-bottom: 12px; }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
+    .grid label { display: flex; flex-direction: column; font-size: 12px; color: #333; }
+    .grid input, .grid select { padding: 6px; border: 1px solid #bbb; border-radius: 4px; font-size: 13px; margin-top: 2px; }
+    .grid .full { grid-column: 1 / -1; }
+  </style>
+</head>
+<body>
+  <h1>Grocery Brain — Ottawa Watchlist Runner</h1>
+  <div id="storesBox">
+    <strong>Step 1 — Pick your Ottawa store once per site:</strong>
+    <div id="storeBtns" class="bar"></div>
+    <div class="bar" style="margin-top:8px;">
+      <button id="wmAutoBtn" class="primary" style="background:#0071dc;border-color:#0071dc;color:#fff;">Auto-find Walmart Ottawa (11 items, confirm each)</button>
+    </div>
+  </div>
+  <div id="wmDialog">
+    <div id="wmPrompt" style="font-weight:700;margin-bottom:6px;"></div>
+    <div id="wmChoices"></div>
+    <div class="bar">
+      <button id="wmConfirm" class="primary">Confirm &amp; Capture</button>
+      <button id="wmSkip">Skip</button>
+      <button id="wmStop" class="danger">Stop</button>
+    </div>
+  </div>
+  <div id="status">Loading watchlist...</div>
+  <div class="bar">
+    <button id="startBtn" class="primary">Start</button>
+    <button id="pauseBtn" class="danger" disabled>Pause</button>
+    <button id="downloadBtn" class="primary">Download JSON</button>
+    <button id="addBtn">+ Add product</button>
+    <button id="exportCsvBtn">Export watchlist.csv</button>
+    <button id="clearBtn">Clear captured</button>
+  </div>
+  <div id="editBox">
+    <strong id="editTitle">Add product to watchlist</strong>
+    <div class="grid">
+      <label>Store
+        <select id="fStore">
+          <option value="freshco">freshco</option>
+          <option value="sobeys">sobeys</option>
+          <option value="loblaws">loblaws</option>
+          <option value="nofrills">nofrills</option>
+          <option value="metro">metro</option>
+          <option value="walmart">walmart</option>
+          <option value="farmboy">farmboy</option>
+        </select>
+      </label>
+      <label>Store branch (exact name on page)<input id="fPlace" placeholder="e.g. FreshCo Example Branch"></label>
+      <label>Food ID (from foods.csv)<input id="fFood" placeholder="e.g. butter, eggs, milk"></label>
+      <label>Product name<input id="fProduct" placeholder="e.g. salted butter 454 g"></label>
+      <label>Amount<input id="fAmount" type="number" step="any" placeholder="e.g. 454"></label>
+      <label>Unit
+        <select id="fUnit">
+          <option value="g">g</option>
+          <option value="ml">ml</option>
+          <option value="each">each</option>
+        </select>
+      </label>
+      <label>Size words (must appear on page)<input id="fSize" placeholder="e.g. 454 g or /kg"></label>
+      <label class="full">Product URL<input id="fUrl" placeholder="https://..."></label>
+    </div>
+    <div class="bar">
+      <button id="saveItemBtn" class="primary">Save item</button>
+      <button id="cancelEditBtn">Cancel</button>
+    </div>
+  </div>
+  <div id="selectBar" class="bar" style="align-items:center;font-size:12px;">
+    <strong>Select:</strong>
+  </div>
+  <table>
+    <thead>
+      <tr><th><input type="checkbox" id="chkAll" title="Select all"></th><th>#</th><th>Store</th><th>Food</th><th>Result</th><th>Action</th></tr>
+    </thead>
+    <tbody id="rows"></tbody>
+  </table>
+  <script src="runner.js"></script>
+</body>
+</html>

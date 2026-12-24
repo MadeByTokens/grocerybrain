@@ -1,0 +1,23 @@
+{
+  "manifest_version": 3,
+  "name": "Grocery Brain — Local Price Capture",
+  "version": "0.1.0",
+  "description": "Private local helper: capture visible price, store, and stock facts from open tabs or a short watchlist and export JSON for save_prices.py.",
+  "permissions": ["tabs", "scripting", "downloads", "storage", "webRequest"],
+  "host_permissions": [
+    "https://www.freshco.com/*",
+    "https://www.sobeys.com/*",
+    "https://www.loblaws.ca/*",
+    "https://www.nofrills.ca/*",
+    "https://www.metro.ca/*",
+    "https://www.walmart.ca/*",
+    "https://www.farmboy.ca/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Grocery Brain Price Capture"
+  }
+}

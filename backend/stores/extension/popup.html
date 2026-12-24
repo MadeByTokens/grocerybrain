@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Grocery Brain — Price Capture</title>
+  <style>
+    body { font: 13px/1.4 system-ui, sans-serif; width: 320px; margin: 12px; color: #1a1a1a; }
+    h1 { font-size: 15px; margin: 0 0 8px; }
+    .box { border: 1px solid #ddd; border-radius: 6px; padding: 8px; margin-bottom: 10px; }
+    .row { display: flex; gap: 6px; margin-top: 6px; flex-wrap: wrap; }
+    button { flex: 1; padding: 8px; border: 1px solid #bbb; border-radius: 5px; background: #f7f7f7; cursor: pointer; font-weight: 600; }
+    button.primary { background: #1f6f43; color: #fff; border-color: #1f6f43; }
+    button.danger { background: #fff0f0; border-color: #d88; color: #900; }
+    button:disabled { opacity: 0.5; cursor: default; }
+    .muted { color: #555; font-size: 12px; }
+    code { font-size: 11px; background: #f2f2f2; padding: 1px 4px; border-radius: 3px; }
+    #status { margin-top: 6px; font-size: 12px; color: #222; word-break: break-word; }
+    details { margin-top: 6px; font-size: 12px; }
+    summary { cursor: pointer; color: #444; }
+  </style>
+</head>
+<body>
+  <h1>Grocery Brain — Price Capture</h1>
+
+  <div class="box">
+    <div id="wlInfo"><strong>Ottawa watchlist:</strong> loading...</div>
+    <div class="row">
+      <button id="runWl" class="primary">Run Ottawa Watchlist</button>
+      <button id="stopWl" class="danger">Pause</button>
+    </div>
+    <div id="status" class="muted">Ready.</div>
+    <details>
+      <summary>Load a different watchlist.csv</summary>
+      <input type="file" id="csvFile" accept=".csv" style="width:100%; margin-top:6px; font-size:12px;">
+    </details>
+  </div>
+
+  <div class="box">
+    <div><strong>Capture open tabs</strong> <span class="muted">(Walmart, No Frills, Metro)</span></div>
+    <div class="row">
+      <button id="capActive">Capture this tab</button>
+      <button id="capAll">Capture all store tabs</button>
+    </div>
+  </div>
+
+  <div class="box">
+    <div id="counts"><strong>Captured:</strong> 0 items</div>
+    <div class="row">
+      <button id="download" class="primary">Download JSON</button>
+      <button id="clear">Clear</button>
+    </div>
+    <div class="muted" style="margin-top:6px;">
+      Save: <code>python3 backend/scripts/save_prices.py ~/Downloads/read-YYYY-MM-DD-ext.json --dry</code>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

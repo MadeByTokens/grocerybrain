@@ -7,7 +7,7 @@ report and were not re-checked; get a lawyer's view before relying on them.
 | Risk | Our rule |
 |---|---|
 | Calling a sale fake could be defamatory | Publish observations with dates and counts. Offer a corrections address |
-| Store website terms (personal use only; Walmart bans agents) | No crawling of stores without legal advice, even offline |
+| Store website terms (personal use only; Walmart bans agents) | No crawling of whole stores. Since 2026-12-24 the owner allows a small private trial: a short list, once a week, results not published ([skill](../backend/skills/collect-store-prices/SKILL.md)). Sobeys, IGA and FreshCo terms: personal, non-commercial use, no re-posting of content. Get legal advice before publishing |
 | Bypassing blocks or logins | Never |
 | Mixing licences (ODbL, CC BY, informal) | Separate files per source; credit on every number and a "Thanks to" page |
 | Suggesting that Statistics Canada, a store or a politician endorses us | State the source and that it does not endorse us |

@@ -1,0 +1,4 @@
+store,place,food,product,amount,unit,size_words,url
+freshco,FreshCo Example Branch,eggs,compliments white eggs large 12 count,12,each,12 count,https://www.freshco.com/products/compliments-white-eggs-large-12-count
+sobeys,Sobeys Example Branch,butter,gay lea butter salted 454 g,454,g,454 g,https://www.sobeys.com/products/gay-lea-butter-salted-454-g
+loblaws,Loblaws Example Branch,peanut-butter,smooth peanut butter 2 kg,2000,g,2 kg,https://www.loblaws.ca/smooth-peanut-butter/p/20064825001_EA

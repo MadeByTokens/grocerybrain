@@ -4,7 +4,8 @@ Read [docs/STATUS.md](docs/STATUS.md) first. Two parts, joined only by [contract
 [frontend/](frontend/README.md) (static website) and [backend/](backend/README.md) (collects data, runs offline).
 
 Skills, usable by any agent: [update-grocery-data](backend/skills/update-grocery-data/SKILL.md),
-[add-insight](backend/skills/add-insight/SKILL.md).
+[add-insight](backend/skills/add-insight/SKILL.md),
+[collect-store-prices](backend/skills/collect-store-prices/SKILL.md) (private trial).
 
 ## Where things are
 - **Foods, sections, basic basket:** `backend/foods.csv`, `sections.csv`, `basket.csv`. One line adds a food or a section; no code changes.

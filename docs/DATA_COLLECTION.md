@@ -33,7 +33,7 @@ contributor (pseudonymous). See [TRACEABILITY.md](TRACEABILITY.md).
 
 ## Volunteers' AI agents
 - **Allowed scope at first:** the volunteer's own receipts, order emails and shelf photos; matching and checking data.
-- **Store websites: not without legal advice.** Walmart.ca's terms ban "intelligent agents", and using volunteers does not
+- **Store websites: only the owner's small private trial** (see [RISKS.md](RISKS.md#legal)); not for volunteers without legal advice. Walmart.ca's terms ban "intelligent agents", and using volunteers does not
   clearly protect the project. Never bypass blocks or logins. See [RISKS.md](RISKS.md#legal).
 
 ## Barcodes and QR codes

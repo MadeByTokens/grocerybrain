@@ -31,6 +31,7 @@ already opened work; other foods do not.
 - Raw data stays private and out of git (`data/raw/`, about 1 GB, on one computer only: **needs a backup**).
 
 ## Pick up here (left on 2026-12-24)
+- **Store price trial (private):** switched local `backend/stores/watchlist.csv` (gitignored; template in `watchlist.example.csv`) to Ottawa (10 FreshCo, 10 Sobeys, 1 Loblaws) and saved 21 Ottawa prices (31 total in `data/raw/store-prices/prices.csv`). Built a local unpacked Chrome extension in `backend/stores/extension/` (runner tab with store picker, per-row selection, diagnostics, watchlist editor, and Walmart auto-find with confirmation). See [NOTES.md](../backend/stores/NOTES.md) and [skill](../backend/skills/collect-store-prices/SKILL.md). Nothing collected is published.
 - **Next: dated prices by shop on each item** (usual, lowest in 12 months, how often). The data is good enough, except Sobeys: see the end of [DATA_SOURCES.md](DATA_SOURCES.md).
 - Flyer prices need a weekly update, or their box disappears. It is still done by hand.
 - The owner tries types and brands on a phone. Most important: does "Add the price you saw" open Open Prices with the product filled

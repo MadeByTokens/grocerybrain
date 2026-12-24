@@ -6,3 +6,6 @@
 __pycache__/
 # The full history before the public version: this computer only
 /private/
+# Personal store watchlists (keep branch locations local; see watchlist.example.csv)
+/backend/stores/watchlist.csv
+/backend/stores/extension/watchlist.csv
