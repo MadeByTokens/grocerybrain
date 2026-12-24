@@ -1,8 +1,5 @@
 <p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="brand/final/logo-on-dark.svg">
-    <img src="brand/final/logo.svg" alt="Grocery Brain logo: a smiling brain in a shopping cart" width="420">
-  </picture>
+  <img src="brand/final/logo-card.svg" alt="Grocery Brain logo: a smiling brain in a shopping cart" width="420">
 </p>
 
 <p align="center"><strong>Know your groceries.</strong><br>

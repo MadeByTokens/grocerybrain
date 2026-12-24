@@ -29,7 +29,8 @@ Not checked: unregistered business names, Google Play (no clear result), social 
 ## Logo
 **Chosen by the owner: idea 2, a smiling brain in a shopping cart.** Files are in `brand/final/`
 ([preview](../brand/final/preview.png)), made by [`brand/make_final.py`](../brand/make_final.py):
-- `logo.svg`, `logo-on-dark.svg`: picture and name. `picture.svg`: picture only.
+- `logo-card.svg`: on its own light background, readable anywhere; use this one when we do not control the page.
+- `logo.svg` (light pages only), `logo-on-dark.svg` (dark pages only): picture and name. `picture.svg`: picture only.
 - `app-icon.svg` and PNG (512, 192, 180): phone home screen. `favicon.svg`: browser tab. Both use a simpler, bolder drawing.
 
 Our own drawings; letters from Lato (open font licence). One quick web search found no similar logo; no image search was done.

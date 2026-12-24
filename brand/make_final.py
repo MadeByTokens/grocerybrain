@@ -32,6 +32,9 @@ def tile(r):  # app icon: phones cut the corners, so everything stays inside the
 
 files = {"logo": full(m.INK, m.INK, m.GREEN), "logo-on-dark": full(CREAM, CREAM, "#8fdc8f"),
          "picture": m.svg("-150 -150 300 300", cart()), "app-icon": tile(0), "favicon": tile(80)}
+# With its own background: readable on any page, light or dark (used in the README).
+head, rest = files["logo"].split(">", 1)
+files["logo-card"] = head.replace("-150 -150 723 300", "-180 -165 783 330") + '><rect x="-180" y="-165" width="783" height="330" rx="36" fill="#fffdf8"/>' + rest
 for n, s in files.items(): (OUT / f"{n}.svg").write_text(s + "\n")
 
 def png(name, size, out):
