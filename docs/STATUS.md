@@ -14,7 +14,8 @@ Last updated 2026-12-23. **Read this first when picking the work up again**, the
 ## The website so far
 Pick a province and a food; see the average price, compare a price you see, what you get for $1, price history, foods usually
 cheaper this month, the "wrong price at the till" card, a comparison of any two packs (sauce left out), tips on what to watch for, and, only on the phone: saved prices, a kitchen check, a shopping list, and "I'm buying it". Still missing: French, swaps, printable sheets, the
-"high in" limits, the lessons, a recorded voice. Not tested yet: real phones, screen readers, offline use on the real address.
+"high in" limits, the lessons, a recorded voice. Not tested yet: real phones, screen readers. Without a signal, the app and foods
+already opened work; other foods do not.
 
 ## Facts that shape everything
 - Basic foods are ready. Packaged foods lack nutrition in 28 to 50% of cases, so they start as a checked list.
