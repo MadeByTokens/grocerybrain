@@ -1,0 +1,43 @@
+{
+ "bread": {"match": "\\bbread\\b|\\bloaf\\b|\\bmiche\\b", "min": 250, "least": {"protein_g": 1, "sodium_mg": 4}, "category": "sliced-breads", "not": "unknown|\\blaon\\b|crumb|short ?bread|ginger|banana|meat|pudding|\\bmix\\b|flour|garlic|breaded|knife|maker|\\bpan\\b|cake|stick|\\bdip|sauce|cheese|zucchini|flat ?bread|pita|naan|dough|butter|machine|\\bbag|bun|bagel|roll|tortilla|crisp|cracker|cookie|pumpkin|lemon|stuffing|frozen|seasoning|chocolate|soup|corn ?bread|wrap|spread|yeast|croissant|toast\\b|brioche|matcha|taro|milk bread|bean|coconut|panettone|stollen|sweet bread|cream|lobster|egg", "types": [
+  {"id": "whole-wheat", "name": {"en": "Whole wheat"}, "match": "whole[- ]?wheat|bl[eé] entier"},
+  {"id": "white", "name": {"en": "White"}, "match": "white|italian|classico|original bread|d.?italiano original|french|blanc"},
+  {"id": "whole-grain", "name": {"en": "Whole grain or sprouted"}, "match": "whole[- ]?grain|sprouted|squirrelly|little big|big 16|ezekiel|omegamazing|stone ?milled"},
+  {"id": "multigrain", "name": {"en": "Many grains or seeds"}, "match": "grain|c[eé]r[eé]ales|cereal|seed|flax|\\boats?\\b|quinoa|chia|everything"},
+  {"id": "rye", "name": {"en": "Rye"}, "match": "\\brye\\b|pumpernickel|seigle", "first": true},
+  {"id": "raisin", "name": {"en": "Raisin or fruit"}, "match": "raisin|fruit|cinnamon|cranberr", "first": true},
+  {"id": "gluten-free", "name": {"en": "Gluten free"}, "match": "gluten[- ]?free|sans gluten", "first": true},
+  {"id": "sourdough", "name": {"en": "Sourdough"}, "match": "sourdough|levain"},
+  {"id": "other", "name": {"en": "Other bread"}, "match": "."}]},
+ "yogurt": {"match": "\\byogh?o?urt\\b|\\bskyr\\b|\\bdahi\\b", "min": 90, "category": "yogurts", "not": "snack|crunch cup|curry|\\bball\\b|drink|tube|frozen|cover|\\bbar\\b|bars|chip|raisin|pretzel|dressing|\\bdip|baby|coated|granola|cand(y|ies)|cereal|smoothie|melts|tzatziki|beverage|jelly|biscuit|cookie|cracker|noodle|flavou?r almond|dog|cat|drops|shake|soap|marinade|sauce|\\d\\s*x\\s*\\d+\\s*ml|popsicle|ice cream|kefir", "types": [
+  {"id": "plant", "name": {"en": "Made from plants (oat, soy, coconut)"}, "match": "plant|coconut milk|\\boat|\\bsoy|almond milk|cashew|dairy[- ]?free|alternative|vegan|non[- ]dairy", "first": true},
+  {"id": "greek-plain", "name": {"en": "Greek or skyr, plain"}, "match": "(greek|grec|skyr|icelandic).*(plain|natur)|(plain|natur).*(greek|grec|skyr|icelandic)", "first": true},
+  {"id": "greek-flavoured", "name": {"en": "Greek or skyr, with flavour"}, "match": "greek|grec|skyr|icelandic", "first": true},
+  {"id": "plain", "name": {"en": "Plain"}, "match": "plain|\\bnature\\b|\\bdahi\\b|natural yog"},
+  {"id": "flavoured", "name": {"en": "With fruit or flavour"}, "match": "."}]},
+ "pasta": {"match": "spaghett|penne|macaroni|fusilli|rotini|linguin|fettuc|rigatoni|lasagn|farfalle|orzo|capellini|\\bpasta\\b", "min": 200, "least": {"protein_g": 2}, "category": "dry-pastas", "not": "unknown|\\boeufs?\\b|\\begg|snack|sause|sujebi|\\bmeat|noodle|sausage|marinara|entr[eé]e|seafood|sauce|salad|cheese|dinner|meal|soup|kraft|frozen|chicken|beef|maker|squash|canned|meatball|seasoning|\\bpot\\b|tuna|fresh|ravioli|tortellini|vegetables|garlic|alfredo|bolognese|carbonara|korean|konjac|shirataki|noodles in|spoon|server|tomato basil|tomato paste|kit|skillet|bowl|cup|egg pasta|stuffed|ready|side dish|helper|cooker|cutter|fork|strainer|gnocchi|wonton|parmesan|cream", "types": [
+  {"id": "gluten-free", "name": {"en": "Gluten free"}, "match": "gluten[- ]?free|sans gluten|\\brice\\b|\\briz\\b|\\bcorn\\b|\\bma[iï]s\\b", "first": true},
+  {"id": "legume", "name": {"en": "Made from beans, peas or lentils"}, "match": "lentil|chickpea|pois|\\bpeas?\\b|bean|edamame|protein", "first": true},
+  {"id": "whole-wheat", "name": {"en": "Whole wheat or whole grain"}, "match": "whole[- ]?wheat|whole[- ]?grain|wholewheat|integrale|bl[eé] entier|grains? entiers?", "first": true},
+  {"id": "fibre", "name": {"en": "White, with added fibre or vegetables"}, "match": "smart|fibre|veggie|[eé]pinard|l[eé]gumes|spinach|ancient"},
+  {"id": "white", "name": {"en": "White (ordinary)"}, "match": "."}]},
+ "peanut-butter": {"match": "peanut butter|\\bpeanuts? .*spread", "min": 250, "least": {"protein_g": 5}, "category": "peanut-butters", "not": "l[aä]rabar|unknown|amande|biscuit|barre|chocolat|henry|hershey|m&m|reese|valley|miniature|peanut[- ]free|wow ?butter|\\bbars?\\b|cookie|cup|cereal|chocolate|cand|cracker|pretzel|granola|sandwich|ice cream|bite|snack|jam\\b|jelly|dog|treat|protein (bar|powder|shake)|sauce|puff|oat|wafer|filled|chips|cake|muffin|almond|pistachio|cashew|soy|popcorn|banana|ball|brownie|syrup|pb2|clusters|trail|pie|crunch n|fudge|egg|energy|pillow|caramel|maple|honey", "types": [
+  {"id": "powder", "name": {"en": "Powdered"}, "match": "powder|poudre", "first": true},
+  {"id": "light", "name": {"en": "Light"}, "match": "\\blight\\b|less fat|reduced|l[eé]g[eè]re?\\b", "first": true},
+  {"id": "natural", "name": {"en": "Natural or organic"}, "match": "natural|organic|only peanuts|just peanuts|juste des|unsalted|adams|naturalia|naturel|biologique|non sal[eé]"},
+  {"id": "crunchy", "name": {"en": "Ordinary, crunchy"}, "match": "crunch|chunky|croquant|croustill"},
+  {"id": "smooth", "name": {"en": "Ordinary, smooth"}, "match": "."}]},
+ "chicken-nuggets": {"match": "nugget|(chicken|poulet).*(strip|tender|popcorn|burger|finger)", "min": 300, "least": {"protein_g": 5, "sodium_mg": 4}, "category": "chicken-nuggets", "not": "squid|salmon|shrimp|rotisserie|grilled|roast|dog|cat|tofu|cheese|potato|raw|seasoning|fresh|marinat|fish|chocolate|cereal|\\bsoup|salad|jerky|snack kit|sauce|hash|corn nugget|beef|turkey|pork|seasoned grilled|bacon", "types": [
+  {"id": "plant", "name": {"en": "Made from plants"}, "match": "plant|vegan|vegetarian|meatless|chick'?n|soy|gardein|impossible|beyond|veggie", "first": true},
+  {"id": "nuggets", "name": {"en": "Chicken nuggets"}, "match": "nugget"},
+  {"id": "strips", "name": {"en": "Chicken strips and fingers"}, "match": "strip|tender|finger"},
+  {"id": "popcorn", "name": {"en": "Popcorn chicken"}, "match": "popcorn"},
+  {"id": "burgers", "name": {"en": "Chicken burgers"}, "match": "burger"}]},
+ "apples": {"by_weight": true, "match": "\\bapples?\\b", "not": "kombucha|flavou?r|\\bml\\b|water|soda|pear|organic|juice|sauce|cider|snack|chips|yogurt|drink|baby|pouch|dried|slice|candy|tea|tart|pie|cereal|bar", "types": [
+  {"id": "ambrosia", "name": {"en": "Ambrosia"}, "match": "ambrosia"}, {"id": "cortland", "name": {"en": "Cortland"}, "match": "cortland"},
+  {"id": "cosmic-crisp", "name": {"en": "Cosmic Crisp"}, "match": "cosmic crisp"}, {"id": "empire", "name": {"en": "Empire"}, "match": "empire"},
+  {"id": "envy", "name": {"en": "Envy"}, "match": "\\benvy"}, {"id": "fuji", "name": {"en": "Fuji"}, "match": "fuji"}, {"id": "gala", "name": {"en": "Gala"}, "match": "\\bgala"},
+  {"id": "golden-delicious", "name": {"en": "Golden Delicious"}, "match": "golden delicious"}, {"id": "granny-smith", "name": {"en": "Granny Smith"}, "match": "granny smith"},
+  {"id": "honeycrisp", "name": {"en": "Honeycrisp"}, "match": "honeycrisp"}, {"id": "mcintosh", "name": {"en": "McIntosh"}, "match": "mcintosh"},
+  {"id": "pink-lady", "name": {"en": "Pink Lady"}, "match": "pink lady"}, {"id": "red-delicious", "name": {"en": "Red Delicious"}, "match": "red delicious"}, {"id": "spartan", "name": {"en": "Spartan"}, "match": "spartan"}]}
+}

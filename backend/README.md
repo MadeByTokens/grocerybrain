@@ -15,9 +15,13 @@ Needs Python 3.11 or later and `curl`. No other packages.
 | `scripts/build_staples.py` | Statistics Canada and Health Canada files to `data/staples/` (our working files) |
 | `scripts/build_release.py` | Working files to the website's format |
 | `scripts/check_release.py` | Refuses anything that breaks the contract or looks wrong |
-| `scripts/import_hammer.py`, `daily_food_prices.py` | Project Hammer research files; not in the site yet (need polars) |
+| `types.json` | Types and brands: for each food, the words that put a product in it and in each type |
+| `scripts/import_hammer.py` | Unpacks Project Hammer's store prices (needs polars) |
+| `scripts/fetch_products.py` | Asks Open Food Facts for the labels of those products, and Open Prices for Canadian shelf prices (needs polars) |
+| `scripts/build_products.py`, `products.py` | Sorts products into types and writes `data/products/`, one file per source (needs polars) |
+| `scripts/daily_food_prices.py` | Research only |
 | `skills/` | Instructions for AI agents, in plain Markdown so any agent can follow them |
 | `notes/` | Insights approved by a person, one file per food |
-| `tests/` | Damages a good release in 24 ways to prove that each is caught |
+| `tests/` | Damages a good release in about 40 ways to prove that each is caught |
 
 A real price change above 40% is refused too, on purpose: a person should look at it first.

@@ -436,7 +436,7 @@
   {
    "id": "bread",
    "name": {
-    "en": "White bread"
+    "en": "Bread"
    },
    "picture": "🍞",
    "group": "grains",
@@ -615,9 +615,71 @@
    "licence": "Free to use, credit asked",
    "credit": "They do not endorse this project.",
    "data_until": null
+  },
+  "labels": {
+   "name": "Open Food Facts, labels typed in by volunteers",
+   "url": "https://world.openfoodfacts.org/",
+   "licence": "Open Database License (ODbL) 1.0",
+   "credit": "They do not endorse this project.",
+   "data_until": null
+  },
+  "seen": {
+   "name": "Open Prices, by Open Food Facts: shelf prices added by volunteers",
+   "url": "https://prices.openfoodfacts.org/",
+   "licence": "Open Database License (ODbL) 1.0",
+   "credit": "They do not endorse this project.",
+   "data_until": null
   }
  },
  "files": {
+  "offers/bread.json": {
+   "sha256": "194f0263e29588ce52ca30566644d93f5fef414f90d66287f1820ce7aa8bd76d"
+  },
+  "labels/bread.json": {
+   "sha256": "ed4322265093d643b67d2235bfc003f4f3f80a09aff71785baf3b3fa7b7b596d"
+  },
+  "seen/bread.json": {
+   "sha256": "eddc9ddd7e3f0ba47224830cebd0939e1008f6777f8f441ae9322b52ad3c820c"
+  },
+  "offers/yogurt.json": {
+   "sha256": "539af3b407011784c6e9ca33d3335364a764c6e51438572de8942fb46276093e"
+  },
+  "labels/yogurt.json": {
+   "sha256": "4e6a94895122fddafbe288ba2828fbfb43a6f669b7dec68e4bc7bb594ca11707"
+  },
+  "seen/yogurt.json": {
+   "sha256": "40916d4c95438395f0611aaaa2fd83f8a7a7ce2557b30485b1071886099806ba"
+  },
+  "offers/pasta.json": {
+   "sha256": "1647fac30966e35b125b248200d5c6a9e747cb2c7fe197fe3ec4c77dfc67bac5"
+  },
+  "labels/pasta.json": {
+   "sha256": "f4e7572c15b3d12f547517b29d2208f2b48cffb7c72fb0ff23ba727ff583bf0d"
+  },
+  "seen/pasta.json": {
+   "sha256": "99dc401c8cba4cf35c39c98d77a21ba460f66ad6a54ca6c0edd5a291a5ab243f"
+  },
+  "offers/peanut-butter.json": {
+   "sha256": "c6826f15c4bb4c05b7cb005f621d442490783f5bae07218841689a05259ec22b"
+  },
+  "labels/peanut-butter.json": {
+   "sha256": "4af5e702a240e949a2ca76beae8ee7a9e52ca5722b4559f1be8df2508cb93af7"
+  },
+  "seen/peanut-butter.json": {
+   "sha256": "43e9a66fc4fcbe422df7a9ea54ebb2a67243f06a2a3a5d994636ea24938a733c"
+  },
+  "offers/chicken-nuggets.json": {
+   "sha256": "3e12880e4f24992d630120d8f0762ec08214968d6aa7bc7e7a368378bdc11e42"
+  },
+  "labels/chicken-nuggets.json": {
+   "sha256": "53811526d82b054848353d269601c49ed195766f1bf0dd5d2435b2505822dc2b"
+  },
+  "seen/chicken-nuggets.json": {
+   "sha256": "7f4721f592fac7e711e6d43e8f1dc899b0d710ecb790cf31ad8b9bafec5bf4a1"
+  },
+  "offers/apples.json": {
+   "sha256": "8d2efd1607c1d384ba9617ec15d0c8e294a9a151f9dce6f506195f38bf730369"
+  },
   "foods/milk.json": {
    "sha256": "3d4c117264bd8f555efeb1691c2036468babb4efec9d5074489f5085bdb31e67"
   },
@@ -631,13 +693,13 @@
    "sha256": "7c0b8ba6188445915b0cce1bc500219de56f123a87be75cf5e7c16873012daea"
   },
   "foods/yogurt.json": {
-   "sha256": "c8a732f763cf44c7701ba06e77bdbb5c0d996116ace76fbd6d583ac2fab69a1d"
+   "sha256": "be38e8d70a24ad595860798d8390a94514297e2067807d2ef485d09b9959cf23"
   },
   "foods/margarine.json": {
    "sha256": "c37f7f6baba2b5db9813f00b3ced6754e908cc5405b6dd4d1a983fe600f73ada"
   },
   "foods/apples.json": {
-   "sha256": "f130bbf5c6bda025960b713a1eb0c5f8246ecc83b354b61f457dfdc13d044b9c"
+   "sha256": "92627f237c1c7683a942bb5e6129984be2432289e662a623e2686458f791ce63"
   },
   "foods/bananas.json": {
    "sha256": "fdbde88e14d645b94f911d79b0b8236e6ea2fb29d7835b545db5a852940af9e6"
@@ -718,13 +780,13 @@
    "sha256": "ef9f7b7922c1c6b8af3b5f438d032e4479872fe663064b410930c48f7b4a94ca"
   },
   "foods/bread.json": {
-   "sha256": "15c84328532cfb28e1c715f219c6484458b4e6ee515d7eb6f1b220b8e52e4924"
+   "sha256": "75d9b9eb3e32e18676bcf6dafe7be491007c59d3344370e7d42891d9d4df950d"
   },
   "foods/rice.json": {
    "sha256": "1e6e613b3c5c68b4190e1a24ad68ad9607451f72b8625c9bb920176e9de14ab9"
   },
   "foods/pasta.json": {
-   "sha256": "68fa98352a567ef9b83cb91291f02f3d70d0fbb3bf7358072283347e4212b735"
+   "sha256": "dbb9f3369ecd146d571ff5ff80ed14e4972ed46f9cff2f4ae0bf81b67322ea45"
   },
   "foods/flour.json": {
    "sha256": "5794e57a3435730fc6d58839c16bbc67648d1839e3a14ef13382044e8825abaa"
@@ -748,7 +810,7 @@
    "sha256": "f29f512181b23c332c74b5db98913d11f226b6ef700e0581d3e153b6796c016f"
   },
   "foods/peanut-butter.json": {
-   "sha256": "60e583cf622871cc53b00cb93e83f1e5f500d430bc801defc83b4065bd2caa76"
+   "sha256": "1c399677bcbac274c3f945919d80620f75ebc2521badbc9147508280ffa8be16"
   },
   "foods/sugar.json": {
    "sha256": "6ac5313e00cedac892e7a3a1fd3ae20ef074aeb505954632385327fb5d09f131"
@@ -766,7 +828,7 @@
    "sha256": "2f1886aec3693b29a65b12e0c7c1459dea2171cf4d622882c5e7a2cfe7efe826"
   },
   "foods/chicken-nuggets.json": {
-   "sha256": "72353679d96dbf6a8f27fb5c09a3132f4451bca948012c6970afaad305c9ec8f"
+   "sha256": "db5730736a19945af581ac88ed25e65c29c27cd18ebdbe7f42a5070f2d6ffc84"
   },
   "regions/canada.json": {
    "sha256": "82050464aad2797c2c9ef614abc032e73445e3bf61d1304b730677456d0979a8"

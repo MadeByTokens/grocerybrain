@@ -9,6 +9,8 @@ const T = {
   "missing or impossible input"() { assert.equal(P(NaN, 1).error, "price"); assert.equal(P(0, 1).error, "price"); assert.equal(P(1, 0).error, "amount"); assert.equal(P(1, 100, "known", NaN).error, "extra"); assert.equal(P(1, 100, "known", 100).error, "too much extra"); },
   "3 for $5"() { near(k.pack({ cost: 5, count: 3, amount: 500, unit: "g", extra: "no" }).per100, 1 / 3); near(k.pack({ cost: 6, count: 2, amount: 400, unit: "g", extra: "known", extraAmount: 100 }).per100, 1);
     for (const count of [0, 1.5, NaN, -1]) assert.equal(k.pack({ cost: 5, count, amount: 500, unit: "g", extra: "no" }).error, "count"); },
+  "label: one serving to 100 g"() { const l = k.label({ serving: 50, sugars_g: 2, sodium_mg: 200, fibre_g: null }); near(l.sugars_g, 4); near(l.sodium_mg, 400); assert.equal(l.fibre_g, null); assert.equal(k.label({ serving: 50, sugars_g: null }), null); near(k.label({ serving: 50, sugars_g: 0 }).sugars_g, 0); },
+  "label: missing or impossible"() { assert.equal(k.label({ serving: null, sugars_g: 2 }).error, "serving"); assert.equal(k.label({ serving: 50, sugars_g: NaN }).error, "fact"); assert.equal(k.label({ serving: 50, sugars_g: 60 }).error, "too much"); },
   "which costs less"() { const v = k.versus(P(9, 600, "known", 100), P(8.7, 600)); assert.equal(v.less, "b"); near(v.by, 1.8 / 1.45 - 1); assert.equal(k.versus(P(1, 100), P(2, 100)).less, "a"); },
   "about the same"() { assert.ok(k.versus(P(1, 100), P(1.04, 100)).same); assert.ok(k.versus(P(1, 100), P(1, 100)).same); },
   "unknown sauce in the pack that looks cheaper: we can't tell"() { assert.ok(k.versus(P(1, 100, "unknown"), P(2, 100)).unknown); assert.ok(k.versus(P(2, 100), P(1, 100, "unknown")).unknown); },

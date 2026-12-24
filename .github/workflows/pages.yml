@@ -16,6 +16,7 @@ jobs:
       - run: python3 backend/tests/test_check_release.py
       - run: node frontend/tests/kitchen.test.mjs
       - run: node frontend/tests/packs.test.mjs
+      - run: node frontend/tests/products.test.mjs
       - run: node frontend/tests/offline.test.mjs
       - run: rm -r frontend/tests
       - uses: actions/configure-pages@v5

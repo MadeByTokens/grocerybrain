@@ -10,6 +10,8 @@ NOTES = ROOT / "backend/notes"
 GROUPS = [("fruit", "Fruit", "🍎"), ("vegetables", "Vegetables", "🥕"), ("dairy", "Milk, eggs and butter", "🥛"), ("meat", "Meat, fish and tofu", "🍗"),
           ("grains", "Bread, rice and pasta", "🍞"), ("cupboard", "Cans and cupboard", "🥫"), ("frozen", "Frozen", "❄️")]
 with open(ROOT / "backend/foods.csv", encoding="utf-8") as f: FOODS = {r["id"]: r for r in csv.DictReader(f)}
+TYPES = json.loads((ROOT / "backend/types.json").read_text())    # types and brands: see build_products.py
+PRODUCTS = ROOT / "data/products"
 KINDS = json.loads((ROOT / "backend/kinds.json").read_text())   # foods sold in many kinds, which the average price mixes
 def pack(r):
     if not r["pack"]: return None
@@ -23,8 +25,10 @@ SOURCES = {
  "prices": ("Statistics Canada, average retail prices, table 18-10-0245-01", "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1810024501"),
  "movement": ("Statistics Canada, Consumer Price Index, table 18-10-0004", "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1810000401"),
  "nutrition": ("Health Canada, Canadian Nutrient File", "https://food-nutrition.canada.ca/cnf-fce/"),
- "kinds": ("Project Hammer, online prices at some large stores, mostly around Toronto, December 2025 to December 2026", "https://www.projecthammer.org/")}
-LICENCE = {"nutrition": "Open Government Licence - Canada", "kinds": "Free to use, credit asked"}
+ "kinds": ("Project Hammer, online prices at some large stores, mostly around Toronto, December 2025 to December 2026", "https://www.projecthammer.org/"),
+ "labels": ("Open Food Facts, labels typed in by volunteers", "https://world.openfoodfacts.org/"),
+ "seen": ("Open Prices, by Open Food Facts: shelf prices added by volunteers", "https://prices.openfoodfacts.org/")}
+LICENCE = {"nutrition": "Open Government Licence - Canada", "kinds": "Free to use, credit asked", "labels": "Open Database License (ODbL) 1.0", "seen": "Open Database License (ODbL) 1.0"}
 slug = lambda s: re.sub(r"[^a-z]+", "-", s.lower()).strip("-")
 short = lambda r: r.split(", ")[-1] if ", " in r else r       # "Whitehorse, Yukon" -> "Yukon"
 
@@ -84,6 +88,13 @@ def main(out):
     season = seasonal_foods(tables); by_id = {slug(short(r)): v for r, v in season.items()}; files = {}
     def write(path, d):
         b = json.dumps(d, separators=(",", ":"), ensure_ascii=False).encode(); (out / path).write_bytes(b); files[path] = {"sha256": hashlib.sha256(b).hexdigest()}
+    if TYPES.keys() - foods.keys(): raise SystemExit(f"backend/types.json has unknown foods: {TYPES.keys() - foods.keys()}")
+    for fid, rule in TYPES.items():
+        parts = {k: json.loads(p.read_text()) for k in ("offers", "labels", "seen") if (p := PRODUCTS / k / f"{fid}.json").exists()}
+        if "offers" not in parts: continue
+        used = {x["type"] for part in parts.values() for x in part["products"] + part.get("by_weight", [])}
+        foods[fid]["types"] = [{"id": x["id"], "name": x["name"]} for x in rule["types"] if x["id"] in used]; foods[fid]["product_files"] = list(parts)
+        for k, part in parts.items(): (out / k).mkdir(exist_ok=True); write(f"{k}/{fid}.json", part)
     for fid, d in foods.items(): write(f"foods/{fid}.json", d)
     for rid in names: write(f"regions/{rid}.json", {"id": rid, "source": "prices", "usually_cheaper": by_id.get(rid, {str(m): [] for m in range(1, 13)})})
     release = {"contract": 1, "release": dt.date.today().isoformat(), "languages": ["en"], "regions": [{"id": i, "name": {"en": n}} for i, n in names.items()],

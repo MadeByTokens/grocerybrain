@@ -83,24 +83,30 @@ Statistics Canada has one price for all apples. What we measured on 2026-12-23 (
   the middle half ran from 17% cheaper to 63% dearer. Western cities only. Do not show an origin effect.
 - Do not turn these into "the average Honeycrisp price in Ontario": the sources and methods differ from Statistics Canada's.
 
-## Proposed, waiting for the owner's yes: types and brands, starting with bread
-The owner's point: without types and brands, comparing packaged food (price and nutrition) is almost useless. "We have only white
-bread": it is the only sliced bread Statistics Canada prices.
-- **Design:** food, then type (white, whole wheat, whole grain, rye), then product (brand). The person can stop at any level. Pick two
-  products and see price, sugar, salt, fibre and protein side by side. If a product is missing, type its label into "Compare two
-  packs". Later the barcode scanner opens the right product.
-- **Pilot: bread only,** tried by the owner on their computer before publishing. If it works with older testers: yogurt, cereal,
-  peanut butter, nuggets.
-- **Data, 2026-12-23:** nutrition from Open Food Facts, prices from Project Hammer, joined by barcode (compare them without leading
-  zeros). Both found for 36 breads (100 of 122 read), 58 peanut butters (100 of 342) and 18 nuggets (59 of 59).
-- **Spread, low to high without the outer 10%:** bread $6 to $27 per kg, sugar 0 to 7 g, sodium 260 to 500 mg, protein 7 to 13 g per
-  100 g. Peanut butter $6 to $20, 7 to 13 g, 0 to 430 mg, 20 to 27 g. Nuggets $7 to $24, 0 to 2 g, 320 to 530 mg, 9 to 15 g.
-  The price groups were found by words in the name, so they are rough.
-- **Limits:** prices are online and mostly from around Toronto, not for every province. Nutrition is typed in by volunteers: say
-  "Check the label". Bakery bread is mostly missing.
-- **Licences:** Open Food Facts is ODbL (share alike), Project Hammer is informal: keep each in its own file, and credit both.
-- **Trap:** the Open Food Facts search often answers 503. Ask for 100 products at a time, one request at a time, and try again.
-  Files are in `data/raw/openfoodfacts/kinds/`. Yogurt and cereal never answered.
+## Done, not published yet: types and brands
+The owner's point: without types and brands, comparing packaged food (price and nutrition) is almost useless.
+- **Screens:** food, then type, then product; two products side by side (price, sugar, salt, fibre, protein for the same 100 g, then
+  the same in words, never "better"); a product against a pack at home, with its label typed into "Compare two packs".
+- **How it works:** start from products with a store price, then ask Open Food Facts for those barcodes, 100 at a time. That found a
+  label for 195 of 225 breads, against 36 when we started from their bread category. So any food with barcodes can be added: write
+  its rules in `backend/types.json` and run the steps in the
+  [update skill](../backend/skills/update-grocery-data/SKILL.md).
+- **Size, 2026-12-23:** 1,329 products: 277 breads, 371 yogurts, 390 pastas, 159 peanut butters, 132 nuggets, and 12 types of apples.
+  1,185 have a label. Some are only at Open Food Facts, with no price yet (Kirkland, Compliments). Its yogurt catalogue and the last
+  peanut butter pages did not answer that day: run `fetch_products.py` again.
+- **Open Food Facts first** (the owner's goal: use it as much as possible, and send people there). Each product says that we depend
+  on it and links to "Add the price you saw" and "See or fix the label". When a label is missing, or a number looks wrong, the page
+  says so and asks for help. "Help improve prices and labels" explains the account, and that photos and usernames are public.
+- **Prices:** Project Hammer: per store, the middle price of the last 90 days. Open Prices: each price as seen, with store, city
+  and day, never as an average. Loose apples: middle price for 1 kg by type, when at least 3 stores have it.
+- **Checks on labels:** left out when calories do not fit fat, carbohydrate and protein, when the parts pass 100 g, or when sugar is
+  more than all carbohydrate. Numbers too low for that food are dropped,
+  with limits per food in `types.json` (a bread with 0.3 mg of sodium, a peanut butter with no protein; but plain pasta has almost
+  no sodium).
+- **Limits:** prices are online and mostly from around Toronto. Types come from words in the name, so some are in the wrong one.
+  Numbers rounded on the label for a small serving are rough for 100 g. Loblaws, Walmart and Voilà lack many barcodes.
+- **Not planned:** sending prices from inside our app: it would need people's passwords or keys, and moderation.
+- **To ask Open Prices:** a "Canada" challenge (only their admins create them), and tell them how we use their data.
 
 ## On hold: scan a barcode
 Paused by the owner on 2026-12-23. What we know so far:

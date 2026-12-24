@@ -3,15 +3,18 @@ import datetime as dt, hashlib, json, pathlib, shutil, sys, tempfile
 ROOT = pathlib.Path(__file__).resolve().parents[2]; sys.path.insert(0, str(ROOT / "backend/scripts")); from check_release import check
 GOOD = ROOT / "frontend/data"; TODAY = dt.date.fromisoformat(json.loads((GOOD / "release.json").read_text())["release"])
 NOTE = {"text": {"en": "x"}, "source_url": "https://example.org", "source_name": "x", "regions": [], "from": "2026-01-01", "until": "2026-02-01", "written_by": "agent", "approved_by": "Person"}
-def food(change, fid="butter", rehash=True):
+def food(change, fid="butter", rehash=True, part="foods"):
     def run(d):
-        f = d / f"foods/{fid}.json"; x = json.loads(f.read_text()); change(x); f.write_text(json.dumps(x))
-        if rehash: rel(lambda r: r["files"][f"foods/{fid}.json"].update(sha256=hashlib.sha256(f.read_bytes()).hexdigest()))(d)
+        f = d / f"{part}/{fid}.json"; x = json.loads(f.read_text()); change(x); f.write_text(json.dumps(x))
+        if rehash: rel(lambda r: r["files"][f"{part}/{fid}.json"].update(sha256=hashlib.sha256(f.read_bytes()).hexdigest()))(d)
     return run
 def rel(change):
     def run(d): f = d / "release.json"; r = json.loads(f.read_text()); change(r); f.write_text(json.dumps(r))
     return run
 price = lambda **k: food(lambda x: x["price"]["ontario"].update(**k))
+part = lambda name, change: food(change, "bread", part=name)      # damage one product file of bread
+first = lambda name, **k: part(name, lambda x: x["products"][0].update(**k))
+def orphan(d): x = d / "seen/butter.json"; x.write_text("{}"); rel(lambda r: r["files"].update({"seen/butter.json": {"sha256": hashlib.sha256(b"{}").hexdigest()}}))(d)
 CASES = {  # name: (damage, should it pass?)
  "untouched": (lambda d: None, True), "approved note": (food(lambda x: x["notes"].append(NOTE)), True),
  "price 100 times too high": (price(average=566.0), False), "price jumps 60%": (food(lambda x: x["price"]["ontario"].update(average=x["price"]["ontario"]["average"] * 1.6)), False),
@@ -22,7 +25,11 @@ CASES = {  # name: (damage, should it pass?)
  "file changed by hand": (food(lambda x: x.update(extra=1), rehash=False), False), "new contract version": (rel(lambda r: r.update(contract=2)), False), "source without licence": (rel(lambda r: r["sources"]["prices"].update(licence="")), False),
  "broken file": (lambda d: (d / "release.json").write_text("{"), False), "note not approved": (food(lambda x: x["notes"].append({**NOTE, "approved_by": None})), False),
  "note approved by its writer": (food(lambda x: x["notes"].append({**NOTE, "approved_by": "agent"})), False), "note without source": (food(lambda x: x["notes"].append({**NOTE, "source_url": ""})), False),
- "missing nutrient key": (food(lambda x: x["nutrition"]["per_100g"].pop("sodium_mg")), False), "name missing": (rel(lambda r: r["foods"][0]["name"].clear()), False), "field missing": (food(lambda x: x.pop("movement")), False)}
+ "missing nutrient key": (food(lambda x: x["nutrition"]["per_100g"].pop("sodium_mg")), False), "name missing": (rel(lambda r: r["foods"][0]["name"].clear()), False), "product of unknown type": (first("offers", type="?"), False), "product price is zero": (first("offers", stores=[{"name": "x", "price": 0}]), False), "product without size": (first("offers", amount=None), False), "product without stores": (first("offers", stores=[]), False),
+ "same barcode twice": (part("labels", lambda x: x["products"].append(x["products"][0])), False), "barcode is a word": (first("labels", code="abc"), False), "sugar over 100 g": (part("labels", lambda x: x["products"][0]["per_100g"].update(sugars_g=101)), False),
+ "label source unknown": (part("labels", lambda x: x.update(source="?")), False), "shelf price without day": (part("seen", lambda x: x["products"][0]["prices"][0].update(day="")), False), "shelf price links elsewhere": (part("seen", lambda x: x["products"][0]["prices"][0].update(link="https://example.org")), False),
+ "most products disappeared": (part("offers", lambda x: x["products"].clear()), False), "product file no food uses": (orphan, False), "food forgets its product files": (food(lambda x: [x.pop("types"), x.pop("product_files")], "bread"), False), "apple type price is zero": (food(lambda x: x["by_weight"][0].update(per_kg=0), "apples", part="offers"), False),
+ "field missing": (food(lambda x: x.pop("movement")), False)}
 wrong = 0
 for name, (damage, ok) in CASES.items():
     with tempfile.TemporaryDirectory() as t:

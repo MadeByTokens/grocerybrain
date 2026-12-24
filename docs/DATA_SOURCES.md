@@ -78,10 +78,22 @@ terms may not allow that. Join them on the phone at display time, or get advice 
 ## Open Prices
 - [Site](https://prices.openfoodfacts.org/) · [API docs](https://prices.openfoodfacts.org/api/docs) ·
   [bulk data guide](https://openfoodfacts.github.io/open-prices/guides/data/).
-- Read: `https://prices.openfoodfacts.org/api/v1/prices?currency=CAD&size=100`. Writing needs an Open Food Facts account [agent].
+- **Reuse (checked 2026-12-23):** licence ODbL (credit, share alike); proof photos CC BY-SA. They ask, but do not require, that we
+  tell them how we reuse it (reuse@openfoodfacts.org).
+- **For our backend:** daily files, no key: `https://prices.openfoodfacts.org/data/{prices,products,locations,proofs}.jsonl.gz`
+  (24, 22, 1 and 10 MB). Join `prices` to `locations` and keep country `CA`. Same prices on
+  [Hugging Face](https://huggingface.co/datasets/openfoodfacts/open-prices).
+- **API, for small questions:** `/api/v1/prices?location__osm_address_country_code=CA&size=100`. 2 requests a second on average. Reading
+  needs no key, writing needs an Open Food Facts account. It accepts requests from our website's address.
 - Useful fields: `product_code`, `price`, `price_per`, `price_is_discounted`, `price_without_discount`, `discount_type`,
   `origins_tags`, `location_osm_id`, `date`, `proof_id`, `duplicate_of`.
-- **Trap:** only 979 prices in Canadian dollars, 78% from two people [agent].
+- **Send someone to add a price:** `https://prices.openfoodfacts.org/prices/add/single?code=BARCODE` fills in the product, and
+  signing in returns to that page (read in their code, not tried with an account).
+- **In Canada, 2026-12-23:** 978 prices from 59 people, 78% from two of them; 79% from five cities around Vancouver, 14 prices from
+  Toronto; 354 dated 2026, 261 of those from December. 738 products, 340 also in Project Hammer. Every price has a photo of a tag or
+  receipt. About 3 in 10 are marked as discounted.
+- **Traps:** the photo, date, store and username are public, and receipts can show personal details. Test writing on their test site
+  (prices.openfoodfacts.net), never on the real one. Do not send them Project Hammer prices.
 
 ## Official "high in" limits
 Canada's front-of-package rules for saturated fat, sugars and sodium:

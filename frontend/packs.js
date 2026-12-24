@@ -24,3 +24,11 @@ export function versus(a, b) {
   if (low.atLeast || (high.atLeast && by <= SAME)) return { unknown: true };
   return by <= SAME ? { same: true } : { less, by, atLeast: high.atLeast };
 }
+
+/** What a label says for one serving, turned into 100 g. Empty is null (unknown). Gives the numbers, null when nothing was typed, or { error }. */
+export function label({ serving, ...n }) {
+  const typed = Object.entries(n).filter(([, v]) => v != null); if (!typed.length) return null;
+  if (typed.some(([, v]) => !(v >= 0))) return { error: "fact" }; if (!(serving > 0)) return { error: "serving" };
+  if (typed.reduce((t, [k, v]) => t + (k.endsWith("_mg") ? v / 1000 : v), 0) > serving * 1.05) return { error: "too much" };
+  return Object.fromEntries(Object.entries(n).map(([k, v]) => [k, v == null ? null : v / serving * 100]));
+}

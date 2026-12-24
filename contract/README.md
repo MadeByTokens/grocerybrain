@@ -8,6 +8,9 @@ data/
   release.json          what this release holds: read first
   foods/<food>.json     one file per food
   regions/<region>.json one file per region: seasonal foods for each month
+  offers/<food>.json    optional: online store prices by product, or by type for loose food
+  labels/<food>.json    optional: what the labels say (Open Food Facts)
+  seen/<food>.json      optional: shelf prices people added (Open Prices)
 ```
 
 **To plug in new data:** replace the whole `frontend/data/` folder. No code changes and no build step. To read data from somewhere
@@ -35,11 +38,27 @@ else, change `DATA_URL` in [`frontend/config.js`](../frontend/config.js).
 | `nutrition` | Null if unknown, or `source`, `described_as`, `per_100g{}`. An unknown value is null, never 0 |
 | `season{region}` | `cheapest_month`, `dearest_month`, `swing`, only when the pattern is clear. Otherwise the region is absent |
 | `kinds` | Optional: the average mixes several kinds. `example` (by language) of how to describe one; optional `note` (by language) with its `source` |
+| `types[]` | Optional: `id`, `name` (by language), in the order to show |
+| `product_files[]` | With `types`: which of `offers`, `labels`, `seen` exist for this food. `offers` always does |
 | `notes[]` | Insights: `text` (by language), `source_url`, `source_name`, `regions[]`, `from`, `until`, `written_by`, `approved_by` |
 
 ## regions/&lt;region&gt;.json
 `id`, `source`, and `usually_cheaper{month 1-12}`: a list of `name`, `below` (0.12 = usually 12% below its own average for the year),
 `years_agree`, `years`.
+
+## offers, labels and seen/&lt;food&gt;.json
+One file per source, because each has its own licence: never merge them. Join them by `code`. A product can be in one, two or all three.
+
+| Field | Meaning |
+|---|---|
+| `id`, `source` | The food; a source in `release.json` |
+| `from`, `until` (offers), `read` (others) | Dates of the data, `YYYY-MM-DD` |
+| `products[]` | `code` (barcode without leading zeros), `type`, `brand` and `name` (as the source writes them, can be empty outside offers), `amount` in grams or null |
+| in offers | `stores[]`: `name`, `price` (the middle price between `from` and `until`) |
+| in labels | `per_100g{}` as in foods, `changed` (when the label was last edited), optional `left_out` (true when we dropped a number that looks wrong) |
+| `unsure[]` (labels) | Barcodes the source has, but without numbers we can use |
+| in seen | `prices[]`, newest first: `price`, `sale`, `store`, `city`, `day`, `link` |
+| `by_weight[]` (offers) | Loose food without brands: `type`, `how` (`loose` or `bag`), `per_kg`, `stores` (how many, at least 3) |
 
 ## Rules
 - Every number has a source and a month. Missing means missing: null or absent.
