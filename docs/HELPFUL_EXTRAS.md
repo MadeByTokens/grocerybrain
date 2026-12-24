@@ -83,7 +83,7 @@ Statistics Canada has one price for all apples. What we measured on 2026-12-23 (
   the middle half ran from 17% cheaper to 63% dearer. Western cities only. Do not show an origin effect.
 - Do not turn these into "the average Honeycrisp price in Ontario": the sources and methods differ from Statistics Canada's.
 
-## Done, not published yet: types and brands
+## Done: types and brands
 The owner's point: without types and brands, comparing packaged food (price and nutrition) is almost useless.
 - **Screens:** food, then type, then product; two products side by side (price, sugar, salt, fibre, protein for the same 100 g, then
   the same in words, never "better"); a product against a pack at home, with its label typed into "Compare two packs".

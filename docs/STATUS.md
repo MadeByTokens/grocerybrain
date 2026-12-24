@@ -11,7 +11,7 @@ Last updated 2026-12-23. **Read this first when picking the work up again**, the
 - The history before the public version is kept in `private/` on the maintainer's computer, out of git: **needs a backup**.
 - **Next: 3 to 5 older people try the website** on a phone.
 
-- **Built, waiting for the owner to try it before it is pushed:** types and brands for bread, yogurt, pasta, peanut butter and
+- **Live, the owner is trying it:** types and brands for bread, yogurt, pasta, peanut butter and
   nuggets, and types of apples ([HELPFUL_EXTRAS.md](HELPFUL_EXTRAS.md)).
 - **Next, if the owner says yes:** the same for more foods, by adding rules to `backend/types.json`.
 
@@ -28,6 +28,15 @@ already opened work; other foods do not.
 - "Usual price" from Project Hammer works, for online prices around Toronto. 81% of sales look genuine by our 50% rule.
 - Facts with source, place and date; never "fake", "good deal" or a health score.
 - Raw data stays private and out of git (`data/raw/`, about 1 GB, on one computer only: **needs a backup**).
+
+## Pick up here (left on 2026-12-23)
+- The owner tries types and brands on a phone. Most important: does "Add the price you saw" open Open Prices with the product filled
+  in after signing in? We only read that in their code.
+- Project Hammer's prices store by store are now public on the test site, with credit. Suggested: tell them. Draft offered, not written.
+- Run `python3 backend/scripts/fetch_products.py` again: the yogurt list and part of the peanut butter list did not answer. Then
+  rebuild (see the [update skill](../backend/skills/update-grocery-data/SKILL.md)).
+- Ideas waiting for a yes: more foods with brands (cheese, crackers), a "Canada" challenge at Open Prices.
+- On hold: the barcode scanner. Ask the owner before each push.
 
 ## Waiting for the owner
 1. Try the website and say what to change.
