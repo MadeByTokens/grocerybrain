@@ -28,8 +28,9 @@ SOURCES = {
  "kinds": ("Project Hammer, online prices at some large stores, mostly around Toronto, December 2025 to December 2026", "https://www.projecthammer.org/"),
  "labels": ("Open Food Facts, labels typed in by volunteers", "https://world.openfoodfacts.org/"),
  "seen": ("Open Prices, by Open Food Facts: shelf prices added by volunteers", "https://prices.openfoodfacts.org/"),
+ "shelf": ("Shelf prices from contributor store photos (date and store chain only)", "https://github.com/MadeByTokens/grocerybrain/blob/main/CONTRIBUTING.md"),
  "flyers": ("Lowtein, best prices in store flyers in Canadian cities", "https://lowtein.com/data")}
-LICENCE = {"nutrition": "Open Government Licence - Canada", "kinds": "Free to use, credit asked", "labels": "Open Database License (ODbL) 1.0", "seen": "Open Database License (ODbL) 1.0", "flyers": "CC BY 4.0"}
+LICENCE = {"nutrition": "Open Government Licence - Canada", "kinds": "Free to use, credit asked", "labels": "Open Database License (ODbL) 1.0", "seen": "Open Database License (ODbL) 1.0", "shelf": "CC0 1.0 (facts)", "flyers": "CC BY 4.0"}
 slug = lambda s: re.sub(r"[^a-z]+", "-", s.lower()).strip("-")
 short = lambda r: r.split(", ")[-1] if ", " in r else r       # "Whitehorse, Yukon" -> "Yukon"
 
@@ -57,13 +58,31 @@ def seasonal_foods(tables):
         for l in months.values(): l.sort(key=lambda x: -x["below"])
     return out
 
+def load_shelf():
+    """Dated shelf prices from backend/shelf_prices.csv (date + store chain only, newest first per food)."""
+    p = ROOT / "backend/shelf_prices.csv"
+    if not p.exists(): return {}
+    out = C.defaultdict(list)
+    with p.open(encoding="utf-8", newline="") as f:
+        for r in csv.DictReader(f):
+            fid = r["food"].strip()
+            if fid not in FOODS: continue
+            sz = f"{r['amount']} {r['unit']}".strip() if r.get("amount") and r.get("unit") else ""
+            row = {"day": r["day"].strip(), "store": r["store"].strip() or "Store not shown", "product": r["product"].strip(), "price": round(float(r["price"]), 2)}
+            if sz: row["size"] = sz
+            if r.get("regular"): row["regular"] = round(float(r["regular"]), 2)
+            if r.get("deal"): row["deal"] = r["deal"].strip()
+            out[fid].append(row)
+    for l in out.values(): l.sort(key=lambda x: (x["day"], x["store"], x["product"]), reverse=True)
+    return out
+
 def main(out):
     out = pathlib.Path(out); (out / "foods").mkdir(parents=True, exist_ok=True); (out / "regions").mkdir(exist_ok=True)
     tables = C.defaultdict(lambda: C.defaultdict(dict)); z = zipfile.ZipFile(AVG)
     with z.open(next(n for n in z.namelist() if "Meta" not in n)) as f:
         for r in csv.DictReader(io.TextIOWrapper(f, "utf-8-sig")):
             if r["VALUE"]: tables[r["Products"].strip()][r["GEO"]][r["REF_DATE"]] = float(r["VALUE"])
-    foods, names, until = {}, {}, {"prices": "", "movement": ""}
+    foods, names, until, shelf_by = {}, {}, {"prices": "", "movement": ""}, load_shelf()
     for fid, r in FOODS.items():
         name, grams = r["name"], int(r["grams"] or 0)
         s = json.loads((ROOT / f"data/staples/{fid}.json").read_text()); n100 = (s["nutrition"] or {}).get("per_100g")
@@ -82,6 +101,7 @@ def main(out):
             if x and x["swing"] >= CLEAR_SWING and x["low_agree"][0] >= AGREE * x["low_agree"][1]:
                 d["season"][slug(short(region))] = {"cheapest_month": x["low"], "dearest_month": x["high"], "swing": x["swing"]}
         if fid in KINDS: d["kinds"] = KINDS[fid]
+        if fid in shelf_by: d["shelf"] = {"source": "shelf", "prices": shelf_by[fid]}
         note = NOTES / f"{fid}.json"
         if note.exists(): d["notes"] = json.loads(note.read_text())
         foods[fid] = d

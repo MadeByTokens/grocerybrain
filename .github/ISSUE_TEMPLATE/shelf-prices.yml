@@ -1,0 +1,56 @@
+name: Shelf price photo
+description: Share 1 to 5 supermarket shelf-tag photos to add dated prices to Grocery Brain
+title: "[Shelf prices] "
+labels: ["shelf-prices"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for sharing food prices! **Please upload shelf tags and food packages only** — no faces, no people, and no receipts with personal or payment details. GitHub automatically strips EXIF/GPS metadata from uploaded images.
+  - type: input
+    id: day
+    attributes:
+      label: Date taken (YYYY-MM-DD)
+      description: Since GitHub strips photo EXIF dates, please tell us when the photos were taken.
+      placeholder: "2026-12-24"
+    validations:
+      required: true
+  - type: dropdown
+    id: store
+    attributes:
+      label: Supermarket chain (no branch address needed)
+      options:
+        - Store not shown
+        - Walmart
+        - Metro
+        - FreshCo
+        - Sobeys
+        - Loblaws
+        - No Frills
+        - Real Canadian Superstore
+        - Independent
+        - Farm Boy
+        - Food Basics
+        - Giant Tiger
+        - Costco
+        - IGA
+        - Maxi
+        - Save-On-Foods
+        - Other (write in notes below)
+    validations:
+      required: true
+  - type: textarea
+    id: photos
+    attributes:
+      label: Shelf-tag photos (or typed product + price lines)
+      description: Drag and drop 1 to 5 shelf-tag photos here, or list product, size, and CAD price.
+      placeholder: "Drop photos here..."
+    validations:
+      required: true
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: Privacy & sharing check
+      options:
+        - label: My photos show only shelf tags / food packages (no people, faces, or personal receipt details), and I agree these price facts may be published openly on Grocery Brain.
+          required: true

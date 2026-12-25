@@ -71,6 +71,11 @@ def check(new, old=None, today=None):
             if "types" in d or "product_files" in d:
                 told |= {f"{k}/{i}.json" for k in d["product_files"]}
                 if need(set(d["product_files"]) <= set(PARTS) and "offers" in d["product_files"] and told <= extra, f"{i}: product files missing"): count[i] = products(new, i, d, src, text, need)
+            if "shelf" in d:
+                sh = d["shelf"]; need(sh.get("source") in src and isinstance(sh.get("prices"), list) and len(sh["prices"]) > 0, f"{i}: shelf source or list")
+                for s in sh.get("prices", []):
+                    need(DAY.match(str(s.get("day", ""))) and str(s.get("store", "")).strip() and str(s.get("product", "")).strip() and num(s.get("price")) and 0 < s["price"] < 200, f"{i}: shelf price")
+                    need("regular" not in s or num(s["regular"]) and 0 < s["regular"] < 200, f"{i}: shelf regular price")
             for a in d["notes"]:
                 need(text(a["text"]) and str(a.get("source_url", "")).startswith("https://") and a.get("source_name"), f"{i}: note without text or source")
                 need(str(a.get("approved_by") or "").strip() and a.get("approved_by") != a.get("written_by"), f"{i}: note not approved by a person")

@@ -1,0 +1,160 @@
+day,store,food,brand,product,amount,unit,price,regular,deal
+2023-12-16,Loblaws / PC,almonds,No Name,No Name Pecan Halves,400,g,16.99,,
+2023-11-18,Food Basics,apple-juice,Rougemont,Rougemont Apple Juice,2000,ml,4.00,,2 for $8.00
+2023-10-04,Walmart,apples,,Honeycrisp Apples,1360,g,7.99,,New lower price
+2026-01-10,Walmart,apples,Your Fresh Market,Your Fresh Market Ambrosia Apples,1362,g,5.97,,
+2026-06-13,Walmart,apples,,Organic Ambrosia Apples,908,g,3.90,,
+2026-06-28,Walmart,apples,,Organic Ambrosia Apples,908,g,3.90,,
+2026-11-14,Loblaws / PC,apples,,Apple Pink Lady,454,g,2.99,,
+2023-10-22,Walmart,bacon,Schneiders,Schneiders Applewood Smoked Original Ham,700,g,13.97,,
+2023-11-05,Walmart,bacon,Great Value,Great Value Boneless Smoked Ham,1400,g,14.97,,
+2023-11-12,Walmart,bacon,Great Value,Great Value Thick-Cut Bacon,375,g,4.97,,
+2023-11-03,Walmart,baked-beans,Heinz,Heinz Beans,398,ml,2.00,2.79,2 for $4.00
+2023-11-12,Walmart,baked-beans,Heinz,Heinz Beans (Maple / Various),398,ml,1.97,,3 for $5
+2026-04-04,Farm Boy,bananas,,Organic Bananas,454,g,0.68,,
+2023-11-05,Walmart,bread,Milano,Milano Panettone Traditional Cake,,,7.00,,
+2023-11-05,Walmart,bread,Sun-Maid,Sun-Maid Cinnamon Swirl Raisin Bread,450,g,5.47,,SAVE $1
+2025-05-10,Walmart,bread,Sun-Maid,Sun-Maid Raisin Cinnamon Swirl Bread,454,g,3.47,4.87,Rollback
+2025-10-26,Walmart,bread,Granducale,Granducale Panettone Classico,908,g,12.46,,
+2023-11-05,Walmart,brown-rice,Great Value,Great Value Long Grain Brown Rice,2000,g,5.47,,
+2023-11-12,Walmart,brown-rice,Ben's Original,Ben's Original Wholegrain Brown Rice,2270,g,8.97,,
+2025-01-11,Farm Boy,brown-rice,Farm Boy,Farm Boy Ancient Quinoa Sprouted Blend,225,g,7.99,,
+2025-09-27,Walmart,brown-rice,Great Value,Great Value Long Grain Brown Rice,2000,g,4.67,,
+2023-11-05,Walmart,butter,Great Value,Great Value Churned Butter Sticks Unsalted,454,g,7.78,,
+2023-11-11,Metro,butter,Selection,Selection Unsalted Butter,454,g,6.49,,
+2023-11-18,No Frills,canned-soup,No Name,No Name Chicken Flavour Instant Noodle Soup,85,g,0.50,,6 for $3.00
+2025-03-08,Metro,canned-soup,Sprague,Sprague Petite Soup Chicken Rice,284,ml,2.27,,
+2023-11-12,Walmart,canned-tuna,Great Value,Great Value Solid White Albacore Tuna in Water,170,g,2.97,,
+2025-11-04,Walmart,canned-tuna,Great Value,Great Value Flaked Light Tuna Skipjack in Water,170,g,1.24,,Everyday Low Price
+2023-11-03,Walmart,cereal,Kashi,Kashi Cocoa Cereal Bar / Nature Valley,175,g,4.49,4.99,"NEW LOWER PRICE, SAVE 50C"
+2023-11-05,Walmart,cereal,Great Value,Great Value Raisin Bran Cereal,755,g,4.97,,
+2023-11-10,Store not shown,cereal,Jordans,Jordans Morning Crisp Cereal,400,g,7.49,,
+2023-11-10,Store not shown,cereal,Quaker,Quaker Harvest Crunch / Croque Nature Cereal,480,g,3.50,,
+2023-11-11,Food Basics,cereal,Jordans,Jordans Morning Crisp Cereal,400,g,6.99,7.49,
+2023-11-11,Food Basics,cereal,Kellogg's,Kellogg's Raisin Bran Cereal,625,g,5.49,7.99,
+2023-11-11,Food Basics,cereal,Quaker,Quaker Harvest Crunch Canadian Maple Cereal,475,g,5.99,,
+2023-11-11,Food Basics,cereal,Selection,Selection Bran Flakes Cereal,775,g,5.49,5.99,
+2023-11-12,Walmart,cereal,Fibre 1,Fibre 1 Original Cereal,500,g,5.47,,
+2023-11-12,Walmart,cereal,Great Value,Great Value Bran Flakes Cereal,765,g,6.97,,
+2023-11-12,Walmart,cereal,Jordan's,Jordan's Morning Crisp Cereal,400,g,6.47,,
+2023-11-12,Walmart,cereal,Post,Post Shreddies Honey Cereal,440,g,3.97,4.97,
+2023-11-18,No Frills,cereal,Quaker,Quaker Oatmeal Squares Crunchy Oat Cereal,500,g,3.50,,
+2024-01-07,Store not shown,cereal,Quaker,Quaker Crunchy Oat Cereal Squares,500,g,3.50,,
+2025-09-27,Walmart,cereal,Great Value,Great Value Ancient Grains,900,g,6.97,,
+2022-10-07,Metro,cheese,Black Diamond,Black Diamond Extra Old Cheddar Cheese,400,g,4.99,8.49,SAVE $3.50
+2023-10-19,Metro,cheese,Selection,Selection Light Grated Parmesan Cheese,250,g,7.99,8.49,SAVE $0.50
+2023-11-05,Walmart,cheese,Armstrong,Armstrong Pizza Mozzarella Cheese,400,g,3.97,7.78,PRICE DROP
+2023-11-05,Walmart,cheese,Great Value,Great Value Mozzarella Cheese Slice,210,g,4.97,,
+2024-12-15,Farm Boy,cheese,Farm Boy,Farm Boy Double Cream Brie,200,g,6.99,7.99,SAVE $1.00
+2025-01-05,Walmart,cheese,Armstrong,Armstrong Pizza Mozzarella Natural Cheese,400,g,4.97,7.97,
+2025-10-04,Walmart,cheese,Cracker Barrel,Cracker Barrel Extra Old Cheddar Cheese,400,g,5.98,6.64,Was $6.64
+2025-10-04,Walmart,cheese,Great Value,Great Value Mozzarella Cheese Slices,210,g,4.98,,
+2025-10-04,Walmart,cheese,Great Value,Great Value Pizza Mozzarella Cheese,400,g,5.48,,
+2025-10-11,Walmart,cheese,Armstrong,Armstrong Old-Fort Cheddar Cheese,400,g,7.97,,
+2026-02-15,Walmart,cheese,Cracker Barrel,Cracker Barrel Extra Old White Cheddar Cheese,400,g,7.48,,
+2026-02-15,Walmart,cheese,Great Value,Great Value Pizza Mozzarella Cheese,400,g,5.48,,
+2026-05-10,Walmart,cheese,Cracker Barrel,Cracker Barrel Cheese Bar,400,g,5.97,6.68,Rollback
+2023-10-22,Walmart,chicken-nuggets,Great Value,Great Value Crispy Chicken Wings Original,850,g,11.98,,
+2025-05-04,Walmart,chicken-thighs,Prime,Prime Raised Without Antibiotics Chicken Thighs,1100,g,14.00,,
+2025-08-17,Walmart,coffee,Nescafe,Nescafe Rich French Vanilla Instant Coffee,100,g,6.97,,
+2025-11-01,Walmart,coffee,Nescafé,Nescafé Encore Instant Coffee with Chicory,100,g,7.97,,
+2022-11-26,Metro,cookies,Bear Paws,Bear Paws Brownie Cookies,,,3.89,,
+2022-11-26,Metro,cookies,Simple Pleasures,Simple Pleasures Digestive Cookies,300,g,6.00,4.49,2 for $6.00
+2023-09-26,Walmart,cookies,Two-Bite,Two-Bite Variety Pack Donut Assortment,,,4.97,,
+2023-11-11,Food Basics,cookies,Voortman,Voortman Chocolate Wafers,300,g,3.00,3.49,2 for $6.00
+2023-11-11,Metro,cookies,Dare,Dare Bear Paws Cookies,216,g,5.50,,2 for $5.50
+2023-11-11,Metro,cookies,Leclerc,Leclerc Celebration Butter Cookies,240,g,3.99,4.49,NEW LOWER PRICE
+2023-11-12,Walmart,cookies,Voortman,Voortman Strawberry Wafers,300,g,5.00,5.78,2 for $5
+2025-01-05,Walmart,cookies,Dare,Dare Bear Paws Brownie Cookies,240,g,1.97,3.48,Rollback
+2025-01-05,Walmart,cookies,Dare,Dare Bear Paws Brownie Cookies,480,g,4.98,,
+2025-01-25,Store not shown,cookies,Dare,Dare Bear Paws Banana Bread,240,g,2.50,,
+2025-01-25,Walmart,cookies,Dare,Dare Bear Paws Banana Bread,240,g,2.97,,
+2025-01-25,Walmart,cookies,Dare,Dare Bear Paws Banana Bread,480,g,4.98,,
+2025-01-25,Walmart,cookies,Nabisco,Nabisco Oreo Chocolate Sandwich Cookies,530,g,3.98,4.98,Rollback
+2025-09-29,Walmart,cookies,Two Bite,Two Bite Brownies,340,g,5.96,,
+2025-10-26,Walmart,cookies,Dare,Dare Supreme Lemon Crème Cookies,290,g,2.75,,
+2025-10-26,Walmart,cookies,Lotus,Lotus Biscoff Cookies,250,g,3.50,,
+2026-06-28,Walmart,cookies,Dare,Dare Bear Paws Banana Bread Cookies,210,g,2.98,,
+2026-06-28,Walmart,cookies,Great Value,Great Value Shortcake Cookies,350,g,2.77,,
+2026-06-28,Walmart,cookies,Leclerc,Leclerc Celebration Cookies,240,g,2.98,3.98,Rollback
+2026-06-28,Walmart,cookies,Lotus,Lotus Biscoff Cookies,250,g,4.18,,
+2026-06-28,Walmart,cookies,Voortman,Voortman Wafers,300,g,2.48,3.28,Rollback
+2026-10-24,Loblaws / PC,cookies,President's Choice,President's Choice Belgian Chocolate Biscuit Collection,500,g,13.99,17.99,SAVE $4.00
+2026-11-14,Store not shown,cookies,Dare,Dare Ultimate Lemon Crème Cookies,290,g,3.00,,
+2026-11-14,Store not shown,cookies,Lotus,Lotus Biscoff Cookies,250,g,3.50,,
+2026-11-15,Loblaws / PC,cookies,Our Finest,Our Finest Mini Biscotti Pistachio & Cranberry,120,g,3.48,,
+2026-12-23,Loblaws / PC,cookies,Dare,Dare Bear Paws Birthday Cake,168,g,5.49,,2 / $9 or $5.49 EA
+2025-02-08,Store not shown,crackers,Christie,Christie Premium Plus Crackers Salted Tops,225,g,2.50,,
+2023-11-11,Metro,cream,Eagle Brand,Eagle Brand Sweetened Condensed Milk,300,ml,3.79,4.49,NEW LOWER PRICE
+2026-12-13,Farm Boy,cream,,English Clotted Cream,170,g,8.49,9.99,SAVE $1.50
+2026-12-13,Farm Boy,cream,Gay Lea,Gay Lea Real Whipped Cream Regular,225,g,5.49,,
+2026-12-13,Farm Boy,cream,Neilson,Neilson 35% Whipping Cream,473,ml,5.09,,
+2026-06-28,Walmart,cucumbers,Inspired Flavor,Inspired Flavor Mini Cucumbers,454,g,0.75,,
+2026-06-28,Walmart,cucumbers,,Seedless Cucumbers,,,0.84,,
+2023-10-29,Walmart,flour,Betty Crocker,Betty Crocker Chocolate Chunk Brownie Mix,440,g,3.77,3.97,LOWER PRICE
+2023-11-05,Walmart,flour,Betty Crocker,Betty Crocker Chocolate Chunk Brownie Mix,440,g,2.97,3.97,Was $3.97
+2023-11-10,Store not shown,flour,Betty Crocker,Betty Crocker SuperMoist Cake Mix,432,g,1.75,,
+2023-11-11,Metro,flour,Aurora,Aurora Polenta Tradizionale,1000,g,3.39,,
+2023-11-12,Walmart,flour,Bob's Red Mill,Bob's Red Mill Tapioca Flour,454,g,5.47,,
+2025-12-16,Walmart,flour,Mr. Goudas,Mr. Goudas Corn Meal,2000,g,2.97,,
+2025-12-16,Walmart,flour,P.A.N.,P.A.N. Pre-cooked Yellow Corn Meal,1000,g,3.47,,
+2026-04-19,Walmart,flour,Great Value,Great Value All-Purpose Flour Unbleached,2500,g,3.77,,
+2026-11-03,Walmart,flour,Great Value,Great Value Almond Flour 100% Super Fine,907,g,19.34,,
+2023-11-05,Walmart,french-fries,McCain,McCain Superfries Sweet Potato,454,g,2.77,4.77,PRICE DROP
+2023-11-11,Metro,french-fries,McCain,McCain Superfries Rosemary & Garlic,650,g,4.99,5.99,SAVE $1.00
+2023-11-11,Metro,french-fries,McCain,McCain Superfries Sweet Potato Plank Cut,454,g,4.99,5.99,gsave $1.00
+2025-01-04,Walmart,frozen-peas,Great Value,Great Value Frozen Peas Family Size,2000,g,5.98,,
+2026-11-03,Store not shown,grapes,,Green Seedless Grapes,454,g,3.98,,
+2023-11-11,Metro,mayonnaise,Hellmann's,Hellmann's Real Mayonnaise,890,ml,6.99,7.99,NEW LOWER PRICE
+2026-09-20,Metro,mayonnaise,Maille,Maille Mayonnaise with a Hint of Mustard Dijon,330,ml,9.49,,
+2023-12-23,No Frills,milk,Eagle Brand,Eagle Brand Sweetened Condensed Milk,300,ml,3.79,4.49,SAVE 70¢
+2023-11-02,Walmart,mixed-vegetables,McCain,McCain Medleys Italian-Style Roasted Potatoes & Veggies,400,g,5.97,,
+2025-10-26,Walmart,oats,Quaker,Quaker Instant Oatmeal Low Sugar Apples & Cinnamon,232,g,3.00,,
+2025-10-26,Walmart,oats,Quaker,Quaker Instant Oatmeal Maple & Brown Sugar,344,g,3.00,,
+2023-11-05,Walmart,olive-oil,Gallo,Gallo Extra Virgin Olive Oil,1000,ml,12.97,,
+2023-11-05,Walmart,olive-oil,Saporito,Saporito Extra Virgin Olive Oil,1000,ml,13.97,,
+2023-11-11,Metro,olive-oil,Bertolli,Bertolli Extra Virgin Olive Oil,1000,ml,17.99,19.79,NEW LOWER PRICE
+2023-11-11,Metro,olive-oil,Molisana,Molisana Extra Virgin Olive Oil,1000,ml,14.99,17.99,NEW LOWER PRICE
+2023-11-12,Walmart,olive-oil,Saporito,Saporito Extra Virgin Olive Oil,1000,ml,13.97,,
+2023-11-15,Giant Tiger,olive-oil,Gallo,Gallo Extra Virgin Olive Oil,1000,ml,12.97,,
+2023-11-18,No Frills,olive-oil,Bertolli,Bertolli Extra Virgin Olive Oil,750,ml,8.99,10.79,NEW LOWER PRICE
+2023-11-05,Walmart,orange-juice,Notre Excellence,Notre Excellence 100% Pure Orange Juice,2500,ml,4.98,,
+2023-11-05,Walmart,orange-juice,Simply Orange,Simply Orange Pulp Free Orange Juice,2630,ml,5.97,6.98,PRICE DROP
+2026-06-28,Walmart,pasta,Catelli,Catelli Protein+ Penne Pasta,,,3.97,,Everyday Low Price
+2026-09-20,Loblaws / PC,pasta,Catelli,Catelli Spaghettini Protein+,340,g,3.99,,
+2026-12-12,Walmart,pasta,Catelli,Catelli Spaghetti Protein+ Pasta,340,g,2.97,,
+2023-11-10,Store not shown,pasta-sauce,Hunt's,Hunt's Thick & Rich Pasta Sauce,680,ml,2.00,,
+2025-03-15,Loblaws / PC,pasta-sauce,Classico,Classico Pasta Sauce / President's Choice Alfredo Sauce,650,ml,5.99,,2 for $10
+2026-12-04,Walmart,pasta-sauce,Classico,Classico Pasta Sauce,650,ml,2.99,3.99,NEW LOWER PRICE
+2023-10-22,Walmart,peanut-butter,Nutella,Nutella Hazelnut Spread,725,g,5.47,,Save Now
+2024-03-30,Walmart,peanut-butter,Nature's Nuts,Nature's Nuts Smooth Almond Butter,340,g,3.87,,
+2026-04-19,Walmart,peanut-butter,Great Value,Great Value Natural Peanut Butter Smooth,750,g,4.27,,
+2026-06-28,Walmart,peanut-butter,Great Value,Great Value Natural Crunchy Peanut Butter,750,g,4.27,,
+2026-11-07,Walmart,peanut-butter,Nuts to You,Nuts to You Plus Peanut Butter + Pistachio and Pecan Crunch,365,g,5.27,6.97,Rollback
+2023-11-12,Giant Tiger,peanuts,Wonderful Pistachios,Wonderful Pistachios Roasted & Salted,200,g,5.98,,
+2023-11-05,Walmart,peppers,Your Fresh Market,Your Fresh Market 3ct Rainbow Pepper,3,each,5.47,,
+2023-10-29,Walmart,pita,Casa Mendosa,Casa Mendosa 50/50 Corn & Wheat Tortillas,204,g,3.47,,
+2023-11-11,Metro,pork-ribs,Swiss Chalet,Swiss Chalet Pork Back Ribs,600,g,16.99,,
+2025-11-01,Walmart,pork-ribs,Great Value,Great Value Honey Garlic Pork Back Ribs,500,g,8.46,,
+2023-11-05,Walmart,salad-dressing,Kraft,Kraft Rancher's Choice Dressing,475,ml,3.77,,2 for $6
+2022-11-26,Metro,salad-greens,,Spring Lettuce Mix,,,6.49,,
+2026-12-23,Loblaws / PC,shrimp,President's Choice,President's Choice Gluten Free Breaded Shrimp,340,g,9.49,,
+2023-11-05,Walmart,spinach,Your Fresh Market,Your Fresh Market Baby Spinach,454,g,6.97,,
+2025-11-15,Walmart,squash,,Chayote Squash,,,1.27,,
+2023-10-19,Walmart,sugar,Redpath,Redpath Sugar Cubes Turbinado,500,g,3.99,,
+2026-11-07,Walmart,sugar,Redpath,Redpath Dark Brown Sugar (Cassonade Foncée),1000,g,2.77,3.77,Rollback
+2023-11-12,Walmart,sunflower-seeds,Great Value,Great Value Roasted & Salted Sunflower Seeds,300,g,2.97,,
+2023-11-10,Metro,tea,Yorkshire Gold,Yorkshire Gold Black Tea,250,g,9.99,,
+2023-11-12,Walmart,tea,Tim Hortons,Tim Hortons Vanilla Black Tea,40,g,3.97,,
+2023-11-12,Walmart,tea,Yorkshire Gold,Yorkshire Gold Black Tea,250,g,8.47,,
+2025-01-05,Walmart,tea,Twinings,Twinings Herbal Tea Peppermint & Creamy Vanilla,20,each,3.97,5.27,Rollback
+2025-09-27,Walmart,tea,Twinings,Twinings Nightly Calm Herbal Tea,18,each,5.97,,
+2025-11-01,Walmart,tea,Twinings,Twinings Calme Nocturne Herbal Tea (Spiced Apple & Vanilla),27,g,5.97,,
+2026-11-07,Walmart,tea,Tetley,Tetley Camomile Vanilla with Manuka Honey Tea Bags,20,each,2.97,,
+2023-11-05,Walmart,white-fish,Great Value,Great Value Wild Caught Breaded Haddock Fillets,585,g,6.97,7.97,PRICE DROP
+2025-01-05,Walmart,white-fish,Great Value,Great Value Wild Caught English Style Fish Fillets,600,g,9.97,,
+2025-01-05,Walmart,white-fish,High Liner,High Liner Signature Cuts English Style Battered Haddock Fillets,425,g,9.97,15.47,
+2025-01-06,Loblaws / PC,white-fish,PC,PC Haddock & Hops Battered Wild Haddock Fillets,550,g,16.99,,
+2025-03-15,Walmart,white-fish,Great Value,Great Value Wild Caught Breaded Haddock Fillets,585,g,8.97,,
+2026-12-23,Loblaws / PC,white-fish,President's Choice,President's Choice Cod Bites Battered Wild Cod Fillets,454,g,14.69,,
+2023-11-11,Metro,yogurt,Astro,Astro Original Balkan Yogurt,650,g,4.99,,

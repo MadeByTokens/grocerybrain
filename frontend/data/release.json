@@ -1354,6 +1354,13 @@
    "credit": "They do not endorse this project.",
    "data_until": null
   },
+  "shelf": {
+   "name": "Shelf prices from contributor store photos (date and store chain only)",
+   "url": "https://github.com/MadeByTokens/grocerybrain/blob/main/CONTRIBUTING.md",
+   "licence": "CC0 1.0 (facts)",
+   "credit": "They do not endorse this project.",
+   "data_until": null
+  },
   "flyers": {
    "name": "Lowtein, best prices in store flyers in Canadian cities",
    "url": "https://lowtein.com/data",
@@ -1430,16 +1437,16 @@
    "sha256": "3602d5b49849774977df46f9d7c3400d06016d3a695cefae152e10cbf9ab0099"
   },
   "foods/apples.json": {
-   "sha256": "41cae2d037141d15248eafc9a2b9eaed2a85035317ee446cda5c8065191200aa"
+   "sha256": "08955a74c54817ebd108b24d7d8f9c05b233629d6aa9d804f8689bd778633003"
   },
   "foods/bananas.json": {
-   "sha256": "ec9dcd2a4ea7ca23c5a4c6ee8599e3a79be55deb1927720a3f2f90482e9e3521"
+   "sha256": "483980e6d22343931147b37247afbfba06c48f444451dfed89199b3d949f5577"
   },
   "foods/oranges.json": {
    "sha256": "76ed8674cb9a847de37f9dcce4e6976352a9da54a83b98a89d777111c125e8fc"
   },
   "foods/grapes.json": {
-   "sha256": "d70253ba02136c48a927e9bdf76d91789e85de7bfc725a49930ea45af3df1944"
+   "sha256": "eebd00abac779f1e5ee60f998113378627dd03a7a27d3b4bd76e33ef5ba346f0"
   },
   "foods/pears.json": {
    "sha256": "eb93785e4747381f18b18e7fb0523b0742f37558797849bd0c0b48f745ccb14c"
@@ -1475,7 +1482,7 @@
    "sha256": "f356ac7ff2ff07dfdbb200a29cf909049c3da73c6bff535732ff040fa92d8c32"
   },
   "foods/peppers.json": {
-   "sha256": "4647e24191e9b8ac2a10a078b4b15c398af09fddaa8d4e9ed9f8de58de109f5c"
+   "sha256": "eadf596bf0961256fa46307c84177e592661e104d4d6f4ff8ebfca42814ad1c9"
   },
   "foods/broccoli.json": {
    "sha256": "cb7f9ae17b5d82776d88d087b0ec314ed790debb2ec05e42fef07c30149d7628"
@@ -1487,13 +1494,13 @@
    "sha256": "cc2e70b923384d16f25a1b95b14e677ecb38d48c6f999dbfe5fe541631dfa928"
   },
   "foods/cucumbers.json": {
-   "sha256": "e4c8c352e805ea3f16d1ff9274f6a0962ddfc2dbe0e8cc217a36ee1d74c4bc4a"
+   "sha256": "d95c6d27bd75d3c8ced0ca560ddddfbd93a71113fb4a74fcd99ef59c37126529"
   },
   "foods/mushrooms.json": {
    "sha256": "c9a8d353e33c28691c764c72d20a7fa3f0f6a81122830849e120e64ed38fc146"
   },
   "foods/squash.json": {
-   "sha256": "740c4a8e561df7f63284f8a84fc87ac3ff0b551bfdd234d7af8f88d0c6722e98"
+   "sha256": "83522f94d8f11b16d07d97197f9468caed9b7d138f9f246c9e6e898086d08c9f"
   },
   "foods/lettuce.json": {
    "sha256": "c138b640d54f8f18268726fbc87a386062b6cd9d4643d67e3a55867c0084f043"
@@ -1502,10 +1509,10 @@
    "sha256": "cb188573b2deeb828ed5dbd72410188e51e2e5f171d95712b71b7899f51f31e7"
   },
   "foods/salad-greens.json": {
-   "sha256": "922b9c75616228cb0c413e58cf23b400c0def6e88792d92bf0e65182c893a054"
+   "sha256": "c107a83b132d82c3103be596438c4fa27710fbfab10c0d2872e1b67e46c335a0"
   },
   "foods/spinach.json": {
-   "sha256": "458513f09df9c5895afb429a142fb717b7a7c16e1a6bde6d91cdc8bbbf6fdff6"
+   "sha256": "ba8780e96aa3baee42037d6c440265c8281efe9aea5a00dd3a4bc266c4388b2a"
   },
   "foods/ground-beef.json": {
    "sha256": "6dd8d3e19da225bd915ac1ce5735d419054d200292901abbdec19b9276e6a0e0"
@@ -1532,10 +1539,10 @@
    "sha256": "57d146c455597d2618b94bfd9aa877176741711416bc844c2a3c5388009c946e"
   },
   "foods/pork-ribs.json": {
-   "sha256": "ad0c529f0582cf3ab6e4bde9d8fb75ec926acab291cfe4f70047809032f97203"
+   "sha256": "a6ede0d3176832d5d45729762a5567e8f8d6c94654aeb098f279f8dd437c16bd"
   },
   "foods/bacon.json": {
-   "sha256": "37abaef631349ad30cae1ad7f15c096a09016f50accfc2dcdf55d27373c2df5c"
+   "sha256": "4f2ce60a2ee04680d465ed903dd20c8a764b51ed6a11ebac28ade6a922ca1d8d"
   },
   "foods/wieners.json": {
    "sha256": "c57fca984987668955b4855f2af29c94ac945786583ae6a1ba4c3f4322072e6d"
@@ -1544,7 +1551,7 @@
    "sha256": "fc4d466d20a13d7d81724b2e96222ae7870ef2f97d1fce4536da1ddd7b590efa"
   },
   "foods/chicken-thighs.json": {
-   "sha256": "e999fd14ebe13740fd3b741d832c4d8a4d567f2545f9444157959b2bc65e1338"
+   "sha256": "c3e627a964d10e2543daea44fd7846538d311863adc0861f01217854d0be717b"
   },
   "foods/chicken-drumsticks.json": {
    "sha256": "d1e3116970929ed23cf55dcd01d98252972f567efecee46967bc321678a4afe4"
@@ -1559,31 +1566,31 @@
    "sha256": "6638d89176f2c6df1c5fe4f3e82f81af8bf9b6367bb0cfa8c894c07e30f74533"
   },
   "foods/white-fish.json": {
-   "sha256": "21536d8f44f839bbb8c106211c185a2db2bac2135a1f4e055fa57b3af6ba2928"
+   "sha256": "dbf144c973e2668f06df486a9d27b3e1f8abe45acfbeeb84139131fb4c562fd2"
   },
   "foods/shrimp.json": {
-   "sha256": "3f3b2a8cc49408138d31881abd83decbe242ca139f753e196c4f2a08bfdafc5d"
+   "sha256": "3dfeffc1feb75ad745ce567b391984b753a241bf1a4794800fd912077f65fd70"
   },
   "foods/milk.json": {
-   "sha256": "339095b543693ed37b616f5b61d7382b5eb1cffb3044105f14d369a2c57bf559"
+   "sha256": "ff00ae9d58c7df22d17e676725c2a8278ee5e114e390cab9e0bb6dce50e93639"
   },
   "foods/eggs.json": {
    "sha256": "189a242dd16dcc99e719597ba672f1b1f1380f4c33dce3c669bcd50d630a64a9"
   },
   "foods/butter.json": {
-   "sha256": "840277bd5a660eea73f8bc41420564ff5dda68763170217b716074066f785581"
+   "sha256": "bd2f66eb15e23ec148d505830f874814569875e418c7b6e665ae2857044e3493"
   },
   "foods/cheese.json": {
-   "sha256": "516ad30bd3eed118b89e62c7230d23d712e0a8d6006747c06aebf3f7abc8adbe"
+   "sha256": "c16c0d5bf49fe536ec4caf031bb3aaf46a2c60d747c057ac668c6a385d4bd76d"
   },
   "foods/yogurt.json": {
-   "sha256": "7874afd363b0eb723add1e61bb4062b05ec2eb48d12d99cb2ba477cea7f66453"
+   "sha256": "82c553ef881d6031b5fcd45bf25865edae4e0c64c0623ce09613d022c20a8f46"
   },
   "foods/margarine.json": {
    "sha256": "8ee19d182c9a3713afc90538597eaf56b1c7a2ea3611faa68081d4b9bcd6db08"
   },
   "foods/cream.json": {
-   "sha256": "f20c32a9efef960f55ba4db4361b91f3c964d323526cc5f910fe03ccf22cb6e3"
+   "sha256": "e2dc30dd3dba10ef2abaa692009120dce09826331bd75c5d33b731c66faa3ad7"
   },
   "foods/tofu.json": {
    "sha256": "7a77d97fd3d2d8c203804475f3cbe579cfdece4bf293be3ff1a242e39b0b5c0c"
@@ -1601,31 +1608,31 @@
    "sha256": "6139304de916da886de6851ed7dac8c1fe0696217c8fcce5609b4c1d82987dde"
   },
   "foods/bread.json": {
-   "sha256": "45fee23bd92fb05c224ef229ddbf82160bd3698df3c8b2e871d6d338bb58ee26"
+   "sha256": "b31834893eda81b90b42b90b162bee606e0224f7c4aa54f7d388f7687ffd103a"
   },
   "foods/dinner-rolls.json": {
    "sha256": "78be41e97058afded60ec242621b343477b742cfb769155a24dcd5b11fb8bb4c"
   },
   "foods/pita.json": {
-   "sha256": "052357966f2c1dc739e8f044d27bcb4429c8e79191226a8a0b146fc9cf84c25a"
+   "sha256": "0ad4cde91ca7ffdd57dee5c76cc45b56344ff7191b69b016b59a52225a3407a6"
   },
   "foods/cereal.json": {
-   "sha256": "6d30616fb67c2010a1601905cc2defe884992c14e2ffb6cdd54a6e7dd9fe5ff6"
+   "sha256": "a65e263428da2a7a0ab1dbc43db132bde57457bb798436821ccafb5beba772a5"
   },
   "foods/oats.json": {
-   "sha256": "0b647c0727d9a3b26fc7c7513416ea4a9cb838a0351b00630bf65f12b049c274"
+   "sha256": "4680758d0b15298aa41b9dd307a5ee8af87362bfa3dae2f19a507310d64fceb2"
   },
   "foods/peanut-butter.json": {
-   "sha256": "03ba22d6d45d4272d24bdb0616597c5438559b55aee539fb932827951d0bc573"
+   "sha256": "2135ce150aa7354f5d59b71fe51af220de240817e9919a758dda37d027700377"
   },
   "foods/pasta.json": {
-   "sha256": "d3ce1e78980dd74f651148167c1a5ad86f04d20110992df7cf8c39633bd190fd"
+   "sha256": "d9b9f46c207516883796fa373526b98c3690f92e98105944becc2408adebce0f"
   },
   "foods/rice.json": {
    "sha256": "7debfc7d8d908e12223a320b8fd96d2271080434cf701048d15aa2d162650a0a"
   },
   "foods/brown-rice.json": {
-   "sha256": "f3424398436aa982ce9dd842e403925d705673fa593b58f7adf97b9d906471a7"
+   "sha256": "dd87f0b33ddd0e8171cfed3d886c8421a0730c676b11a27a442f05cf6317c593"
   },
   "foods/lentils.json": {
    "sha256": "3bac831ee9878a30db7c5a19225e261b2fbc7adbf5a19610a50ddaa0888a3c44"
@@ -1634,7 +1641,7 @@
    "sha256": "c6368ff20adedf1071b5c426847621415dd22e08a3050058477a63f5c8857227"
   },
   "foods/canned-tuna.json": {
-   "sha256": "6900ef3176430d6cd88ec59599c9fd53eeb07c2d275b9e9d9c77daa730d2af29"
+   "sha256": "801c81661ee7e668d8f0f30f5a437ce690d4a6cae2feee4cb5f4b21f73b926a0"
   },
   "foods/canned-salmon.json": {
    "sha256": "7754699887defe4c8746050d57a7285b5232959e87d093e538e3589dc1af9949"
@@ -1643,7 +1650,7 @@
    "sha256": "7894d53c0a922cb3355b30b47789286c63a61318eb545c911b0e74b2545751e2"
   },
   "foods/baked-beans.json": {
-   "sha256": "8a6b6928ee7edf1aad2adeb6f20842c2134cf99f038cda5f2e1205c357ba2175"
+   "sha256": "d94721c383eab68cc5f78bcb9dd06ba21fda19eefaf114160fe8a41b84aab69d"
   },
   "foods/canned-beans.json": {
    "sha256": "d519488bca3719d376041e211523805a9bd69e2451a73316748f04d64c9cc5e6"
@@ -1658,13 +1665,13 @@
    "sha256": "b95d08cd7dc84163907c8c7b9f0182172a4b75cebb31a4c3e54b1e8b071bcdac"
   },
   "foods/canned-soup.json": {
-   "sha256": "8171cb23d3d2d1f95b99cf96314d760f31495bd9a122c523b46a4b3b165d4a85"
+   "sha256": "20b160acb29b69e75e0829f07344bcf9f275f7623899c80fe1c363a70ca6a31c"
   },
   "foods/flour.json": {
-   "sha256": "1963d59684aac07797c509c7e0256e1707fa4a4e446d8ebb96ad821637101a2d"
+   "sha256": "ad7e273fa5d34aac47533f263706cc16d37d95696d1fd7a0ffa73dee3ecb868e"
   },
   "foods/sugar.json": {
-   "sha256": "5940166a2e719c6f2218b5e9723dd567cea2e31eb2d7e28211e69e2070999fea"
+   "sha256": "332b8102c2bc8bebcd01b189d0a61813d719f90383f1749348eda65a859842e0"
   },
   "foods/vegetable-oil.json": {
    "sha256": "664f192e732304caf05faee0abd54f57da7affce10602e8636ea62d6f6f69a74"
@@ -1673,61 +1680,61 @@
    "sha256": "ff3bb03dc1acd8992553be2398a5b775ecccbe2c4baab6761d03445cfab11e43"
   },
   "foods/olive-oil.json": {
-   "sha256": "069dec3036f814190375047b74568c553c2542808e31d929ffaed162f9f795bc"
+   "sha256": "3c466f9e80b28059dac7c2bca96125e3b3ba899ac48c0461ee18aac345d93ea3"
   },
   "foods/pasta-sauce.json": {
-   "sha256": "7569da99f49329b3d7d148982457f180d5622cfcbf1408ff5135045a2203f000"
+   "sha256": "612e9fb9619de38be69f5692de7763f19afc867a62cd76c49e7b2451b5d62115"
   },
   "foods/ketchup.json": {
    "sha256": "fb48cb99951a3c9a08275f7704219c8e9795d4b6a67fce662efc58a9144c6cb3"
   },
   "foods/mayonnaise.json": {
-   "sha256": "1f9e5a9b4b76614418898bd77ad540766e7e8f237e9c63f581ed8baeecc4e530"
+   "sha256": "2769d670b21315e8970673488d2ba2f9bca57a37d9f4ff1a0acfa315914d6ac5"
   },
   "foods/salad-dressing.json": {
-   "sha256": "b7ee3a281e8c8c6869887c7cfb19cbfd24824dca611e0b78fb0f1d5ccd864bdf"
+   "sha256": "e4d112d521697ac1840f1f278c9105e5662bbf124b7b2c32a33f58ec9ca2ac37"
   },
   "foods/salsa.json": {
    "sha256": "ca677de1bd59a983dabffb263c61f6fc572980eed9b8b88598bda83339d95fea"
   },
   "foods/crackers.json": {
-   "sha256": "fed0ecaf1892d9610226c2c01fd09b8fb46ee1578dcb9c082de94160c7c31f24"
+   "sha256": "3a8a8b9ff83c0f50cc350d3ddefa0089759d242faf7f61f9f97e165c79132797"
   },
   "foods/cookies.json": {
-   "sha256": "a335034a83f21974cd9e0b6717ac084faa710ff9b993290dca5e80e0ada4357b"
+   "sha256": "baef38c840623f8d007f3be74d4ef95c1a7caac8b34ab931b923559028f56f1d"
   },
   "foods/almonds.json": {
-   "sha256": "f853d285f4e4e438d65124345a13cb8e7952879835505d9943f3d75b37d0c109"
+   "sha256": "a01a65eccfd3808d958f97c3949b0e075639460aac4ff551cc35707cddd58311"
   },
   "foods/peanuts.json": {
-   "sha256": "ed1364aa399ef24a732e422e43d1651b81f96899406c290c8726940739e1e320"
+   "sha256": "ee21cbc5a9444b7c6f7d3335116de704c714ce192aaf1382f4619659848d7c41"
   },
   "foods/sunflower-seeds.json": {
-   "sha256": "34a057effeef5c9c680a6be796dd61cfa18c3ff9358b032fa273b01750e22d69"
+   "sha256": "b6bcc584bf0edd0c045a0a0c2762b0685395ab5231e14845683b42f566076b47"
   },
   "foods/coffee.json": {
-   "sha256": "9c0ed29c5bdc51cbcc5330efc37897a7b37a6d0279cf58084a9c5a44cbfc9f18"
+   "sha256": "c35f4c9c904982c7de51ffa76efab4728b6e50736aa5b30147618a7c9916a8e1"
   },
   "foods/tea.json": {
-   "sha256": "af8fa1e886f15d2c3f09d2cdb75e173f06e9c3d73e32978a40ab15d6a69d4163"
+   "sha256": "98511fb57244c49debdc73c93758cb2e0203095c97a0a7e6a5d7f66edaf284f8"
   },
   "foods/orange-juice.json": {
-   "sha256": "5821405964d789d8ee375bcb5cb3ca4fa604eeb5970716510c3153369b7055a3"
+   "sha256": "32f861f157f06155f51ee9bb4913a3cb8f5b0c02f88e5594d32cb410d558fb12"
   },
   "foods/apple-juice.json": {
-   "sha256": "c0b5d1f6a6bd0d79ead6e0d74c7e73f8f1550af8601f308c1f981454269b412c"
+   "sha256": "e196f703f90e4d49d2de7c3a8b7cddc6fc58a85adf856cdfb9df7195aef71cdb"
   },
   "foods/mixed-vegetables.json": {
-   "sha256": "7998cc21237cbe1a9f7e956f45c5d251f66d9d724689cdc0c0539a3e76829feb"
+   "sha256": "91ff657d5e727833c639abc174f5e6e76beee91297149b3a8dba05883304f9c1"
   },
   "foods/frozen-peas.json": {
-   "sha256": "a954ead2ba572e1bcd79ef572662eb14d307dff7cd16cc0daf19a0d99844c83a"
+   "sha256": "1b7410137bc4f5be83cb6bed20f8320605b1ac94a2e2ab35f11cec94441854dc"
   },
   "foods/french-fries.json": {
-   "sha256": "8dc683794274d2a73a9e4f7765f47ce43794b262025c34bb4c64f38c8bc2dfe9"
+   "sha256": "1797b630d48946a67106602bf02367a2c908976ff1773e2bfdafc3bf121f9715"
   },
   "foods/chicken-nuggets.json": {
-   "sha256": "db5730736a19945af581ac88ed25e65c29c27cd18ebdbe7f42a5070f2d6ffc84"
+   "sha256": "9f99164802b281e3e337ab8f575384583dfce58f5730b9a2c34b2d4e16d67cae"
   },
   "foods/frozen-spinach.json": {
    "sha256": "b46bb77f171a3b6a3685f4218d03f4d793a0f48fd36c66cc73e10fa2b33d05ee"

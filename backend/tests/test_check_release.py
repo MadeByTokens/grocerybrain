@@ -37,6 +37,7 @@ CASES = {  # name: (damage, should it pass?)
  "same barcode twice": (part("labels", lambda x: x["products"].append(x["products"][0])), False), "barcode is a word": (first("labels", code="abc"), False), "sugar over 100 g": (part("labels", lambda x: x["products"][0]["per_100g"].update(sugars_g=101)), False),
  "label source unknown": (part("labels", lambda x: x.update(source="?")), False), "shelf price without day": (part("seen", lambda x: x["products"][0]["prices"][0].update(day="")), False), "shelf price links elsewhere": (part("seen", lambda x: x["products"][0]["prices"][0].update(link="https://example.org")), False),
  "most products disappeared": (part("offers", lambda x: x["products"].clear()), False), "product file no food uses": (orphan, False), "food forgets its product files": (food(lambda x: [x.pop("types"), x.pop("product_files")], "bread"), False), "apple type price is zero": (food(lambda x: x["by_weight"][0].update(per_kg=0), "apples", part="offers"), False),
+ "shelf photo price is zero": (food(lambda x: x["shelf"]["prices"][0].update(price=0), "butter"), False), "shelf photo without day": (food(lambda x: x["shelf"]["prices"][0].update(day=""), "butter"), False),
  "field missing": (food(lambda x: x.pop("movement")), False)}
 wrong = 0
 for name, (damage, ok) in CASES.items():

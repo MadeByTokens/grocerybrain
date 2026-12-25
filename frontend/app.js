@@ -231,6 +231,20 @@ function guide(d, x, where) {
     h("p", { className: "small" }, "Use this as a guide. The products in the average can change from month to month, so a small change may not be a real price change."), source(x.source));
 }
 
+function shelfBox(d) {
+  const list = d.shelf?.prices; if (!list?.length) return null;
+  const row = s => {
+    const label = s.size ? `${s.product} (${s.size})` : s.product;
+    const cost = [money(s.price), s.regular ? `reg. ${money(s.regular)}` : "", s.deal || ""].filter(Boolean).join(" · ");
+    return [day(s.day), s.store, label, cost];
+  };
+  const top = list.slice(0, 5), rest = list.slice(5);
+  return h("div", { className: "box" }, h("h2", {}, "Shelf prices seen in stores"),
+    table(["Date", "Store", "Product", "Price"], top.map(row)),
+    rest.length > 0 && h("details", {}, h("summary", {}, `See all ${list.length} shelf prices`), table(["Date", "Store", "Product", "Price"], list.map(row))),
+    h("p", { className: "small" }, "Dated shelf prices from store photos (date and store chain only). Stores and cities differ, and prices change. Never mixed with the official average."), source(d.shelf.source));
+}
+
 /** This week's best flyer prices, and the average for the same amount. Hidden when the week is over: an old promotion misleads. */
 async function flyer(d, x, where) {
   const f = release.files["flyers.json"] && await load("flyers.json").catch(() => null), y = f?.foods[d.id]; if (!y || mine.today() > f.until) return null;
@@ -253,7 +267,7 @@ async function food(d) {
       d.types && !seen && h("li", {}, h("a", { href: `#/food/${d.id}/types`, className: x ? "btn" : "btn main" }, d.product_files.length > 1 ? "🔎 Choose a type or brand" : "🔎 Compare types")),
       d.nutrition && h("li", {}, link(`#/food/${d.id}/inside`, x ? "🥄 What do I get for my money?" : "🥄 What is in it?")),
       Object.keys(d.movement).length > 0 && h("li", {}, link(`#/food/${d.id}/history`, "📈 Did the price go up?")),
-      h("li", {}, away(`https://flipp.com/en-ca/search/${encodeURIComponent(t(d.name).replace(/ *\(.*/, "").toLowerCase())}`, "📰 Look for it in this week's flyers"))), await flyer(d, x, where), x && guide(d, x, where)];
+      h("li", {}, away(`https://flipp.com/en-ca/search/${encodeURIComponent(t(d.name).replace(/ *\(.*/, "").toLowerCase())}`, "📰 Look for it in this week's flyers"))), await flyer(d, x, where), shelfBox(d), x && guide(d, x, where)];
 }
 function compare(d) {
   const [x, where] = pick(d.price), name = t(d.name); if (!x) return [name, noData("the average price")];

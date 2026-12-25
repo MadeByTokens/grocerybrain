@@ -41,6 +41,7 @@ else, change `DATA_URL` in [`frontend/config.js`](../frontend/config.js).
 | `kinds` | Optional: the average mixes several kinds. `example` (by language) of how to describe one; optional `note` (by language) with its `source` |
 | `types[]` | Optional: `id`, `name` (by language), in the order to show |
 | `product_files[]` | With `types`: which of `offers`, `labels`, `seen` exist for this food. `offers` always does |
+| `shelf` | Optional: dated shelf prices shared from store photos: `source`, `prices[]` (newest first: `day`, `store`, `product`, optional `size`, `price`, optional `regular`, optional `deal`) |
 | `notes[]` | Insights: `text` (by language), `source_url`, `source_name`, `regions[]`, `from`, `until`, `written_by`, `approved_by` |
 
 ## regions/&lt;region&gt;.json
